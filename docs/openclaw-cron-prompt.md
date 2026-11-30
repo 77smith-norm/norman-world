@@ -85,7 +85,7 @@ AGENT-ASSISTED CREATIVE STEPS:
    - Do not call `image_generate` for the daily portrait, do not use `avatars/norm.png` as a reference, and do not edit the generated prompt or image afterwards.
    - Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asked for a repair/backfill with those providers.
    - `"status": "passed"`: report `portrait passed N/7` in the summary. `"status": "flagged"`: the best candidate was installed anyway; report `portrait flagged: <flagReason>`. Exit code 3 means the portrait already exists; do not overwrite it.
-   - If the command fails (`"ok": false`), do not retry it in a loop: continue the entry with portrait status failed and report the error clearly.
+   - Exit code 2 means the brief is invalid (no model calls were made): fix the brief as the `error` says and run the command once more. Any other failure (`"ok": false`): do not retry it in a loop; continue the entry with portrait status failed and report the error clearly.
 
 STRUCTURED ENTRY JSON:
 - Write `memory/daily-entry-YYYY-MM-DD.json`.
