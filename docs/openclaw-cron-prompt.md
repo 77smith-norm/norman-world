@@ -69,10 +69,12 @@ AGENT-ASSISTED CREATIVE STEPS:
      "light": "light source, direction and colour",
      "focalPoint": "where the eye should land",
      "keyObject": "the poem's key object, which Norm must never cover",
+     "normPlacement": "REQUIRED: where Norm physically is, as a verb phrase after 'Norm', e.g. 'sits on the bow railing of the towed hull, right where the towline is made fast'",
      "normAction": "optional: what Norm is doing, physically tied to the scene"
    }
    ```
    - Design the shot without Norm first: `setting` must not mention Norm.
+   - `normPlacement` is required (the tool rejects the brief without it). Norm must sit or stand on the poem's key object, or on a part of the setting named in `setting` — never on anything the scene doesn't name. Describe each key object in `setting` with its kind, condition and count (e.g. "exactly two vessels: one small working tug and one huge derelict hull with no wheelhouse"), so the scorer can check the scene matches.
    - Pick the `mood` that fits the poem. Only `playful` allows his usual :3 smile; endings, losses and quiet days are `quiet`, `wistful`, `watchful` or `solemn`.
    - Do not choose the camera angle or Norm's position, role or facing. The tool rotates those daily so the portraits don't all look alike.
 
