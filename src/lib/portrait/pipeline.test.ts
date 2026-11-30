@@ -138,6 +138,22 @@ describe("content:portrait pipeline (mocked models)", () => {
     expect(meta.width).toBe(meta.height);
   });
 
+  it("starts no regeneration round once the wall-time budget is used", async () => {
+    const { generator, prompts } = mockGenerator([["paste", "paste", "paste", "paste"], ["good", "good"]]);
+    const result = await runPortraitCommand(
+      {
+        repoRoot: tmp,
+        briefPath: portraitPaths("2026-11-29").brief,
+        mode: "dry-run",
+        normTxtPath: normTxt,
+        budget: { initialCount: 4, retryCount: 2, maxRounds: 3, maxImages: 8, maxWallMs: 0 }
+      },
+      { generator, judge: mockJudge().judge }
+    );
+    expect(prompts).toHaveLength(1);
+    expect(result.summary).toMatchObject({ status: "flagged", calls: { imageCalls: 1, imagesGenerated: 4 } });
+  });
+
   it("fails cleanly when generation keeps failing", async () => {
     const { generator, prompts } = mockGenerator("throw");
     const result = await run("yes", { generator, judge: mockJudge().judge });

@@ -38,9 +38,11 @@ export interface PipelineBudget {
   retryCount: number;
   maxRounds: number;
   maxImages: number;
+  /** No new regeneration round starts after this much wall time (keeps the cron turn well under OpenClaw's 15-minute quiet-tool watchdog). */
+  maxWallMs: number;
 }
 
-export const DEFAULT_BUDGET: PipelineBudget = { initialCount: 4, retryCount: 2, maxRounds: 3, maxImages: 8 };
+export const DEFAULT_BUDGET: PipelineBudget = { initialCount: 4, retryCount: 2, maxRounds: 3, maxImages: 8, maxWallMs: 300_000 };
 
 export interface CandidateRecord {
   file: string;
@@ -140,7 +142,12 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
   const prompts = new Map<number, string>();
   let feedback: string[] = [];
 
+  const startedAt = Date.now();
   for (let round = 1; round <= budget.maxRounds; round++) {
+    if (round > 1 && Date.now() - startedAt > budget.maxWallMs) {
+      log(`round ${round}: skipped, wall-time budget of ${Math.round(budget.maxWallMs / 1000)}s used`);
+      break;
+    }
     const remaining = budget.maxImages - calls.imagesGenerated;
     const count = Math.min(round === 1 ? budget.initialCount : budget.retryCount, remaining);
     if (count <= 0) break;

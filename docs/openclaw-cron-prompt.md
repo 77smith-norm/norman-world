@@ -80,7 +80,7 @@ AGENT-ASSISTED CREATIVE STEPS:
    ```bash
    bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --yes --pretty
    ```
-   - It takes about 2–5 minutes. Run it with an exec timeout of at least 600 seconds and wait for it to finish; if exec backgrounds it, poll the process until it exits. Do not start a second copy.
+   - It takes about 2–5 minutes. Run it with an exec timeout of at least 900 seconds and wait for it to finish; if exec backgrounds it, poll the process until it exits. Do not start a second copy.
    - The tool builds the full prompt (canonical description from `~/.openclaw/workspace/avatars/norm.txt`, the character sheet `portrait/norm-character-sheet.png` as an identity-only reference, and Russell's integration rules), generates 4 candidates with `xai/grok-imagine-image` pinned to 1:1 and 1K, scores each with the Norm Integration Score (7 checks plus the subtraction test, judged by the `google/gemini-4-hydrogen` vision chain), regenerates with feedback naming the failed checks when none pass (at most 8 images in total), and writes `images/YYYY-MM-DD-norm.png`, `prompts/YYYY-MM-DD-prompt.txt` and `memory/portrait-YYYY-MM-DD.json`.
    - Do not call `image_generate` for the daily portrait, do not use `avatars/norm.png` as a reference, and do not edit the generated prompt or image afterwards.
    - Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asked for a repair/backfill with those providers.

@@ -56,7 +56,7 @@ export function parseCliJson(stdout: string): Record<string, any> {
   return JSON.parse(stdout.slice(start));
 }
 
-export function grokImagineGenerator(runner: Runner = spawnRunner, timeoutMs = 360_000): ImageGenerator {
+export function grokImagineGenerator(runner: Runner = spawnRunner, timeoutMs = 240_000): ImageGenerator {
   return {
     async generate({ prompt, referenceFile, count, outputBase }) {
       const args = [
@@ -82,7 +82,7 @@ export function grokImagineGenerator(runner: Runner = spawnRunner, timeoutMs = 3
   };
 }
 
-export function geminiJudge(runner: Runner = spawnRunner, chain: readonly string[] = JUDGE_MODEL_CHAIN, timeoutMs = 180_000): VisionJudge {
+export function geminiJudge(runner: Runner = spawnRunner, chain: readonly string[] = JUDGE_MODEL_CHAIN, timeoutMs = 90_000): VisionJudge {
   return {
     async ask({ prompt, files }) {
       const errors: string[] = [];

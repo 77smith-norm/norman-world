@@ -45,7 +45,7 @@ The vision judge is the `agents.defaults.imageModel` chain: `google/gemini-4-hyd
 
 ## Cost per day
 
-Typical (a round-1 pass): 1 image call (4 images) + 8 vision calls (about $0.006 each). Worst case: 3 image calls (8 images) + 16 vision calls. Before 2026-11-30 the daily portrait was 1 image and no vision calls. Wall time is about 1.5 minutes for one round and about 4 minutes for three.
+Typical (a round-1 pass): 1 image call (4 images) + 8 vision calls (about $0.006 each). Worst case: 3 image calls (8 images) + 16 vision calls. Before 2026-11-30 the daily portrait was 1 image and no vision calls. Wall time is about 1.5 minutes for one round and about 4 minutes for three. No regeneration round starts after 5 minutes (`maxWallMs`), generation calls time out at 240 s and judge calls at 90 s per model, which keeps the cron turn well under OpenClaw's 15-minute quiet-tool watchdog.
 
 ## Outputs
 
