@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { planPortrait } from "./plan";
+import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { computeAutoMetrics, scoreCandidate } from "./score";
+import { brief } from "./testkit";
+
+const NORM_TXT = "Norm is a small, round, plump white creature with a thick black outline.";
+
+describe("buildPortraitPrompt", () => {
+  const plan = planPortrait(brief());
+  const prompt = buildPortraitPrompt(plan, NORM_TXT);
+
+  it("puts the scene first and Norm second", () => {
+    expect(prompt.indexOf("Scene:")).toBeLessThan(prompt.indexOf("Then add exactly one Norm"));
+    expect(prompt.indexOf("flat 2D")).toBe(prompt.indexOf("A flat 2D") + 2);
+    expect(prompt).toContain(brief().sentiment);
+    expect(prompt).toContain("Keep the towline clearly visible");
+  });
+
+  it("includes Russell's integration block verbatim and the sheet label", () => {
+    expect(prompt).toContain(INTEGRATION_BLOCK);
+    expect(prompt).toContain(SHEET_LABEL);
+    expect(prompt).toContain(NORM_TXT);
+  });
+
+  it("drops the old 'like the reference image' instruction", () => {
+    expect(prompt).not.toMatch(/like the reference image/i);
+    expect(prompt).not.toMatch(/stands upright/i);
+  });
+
+  it("carries the rotation picks and mood expression", () => {
+    expect(prompt).toContain(plan.shot.prompt);
+    expect(prompt).toContain(plan.position.prompt);
+    expect(prompt).toContain(plan.facing.prompt);
+    expect(prompt).toContain(plan.expression);
+  });
+
+  it("appends feedback only on retries", () => {
+    expect(prompt).not.toContain("previous attempt");
+    expect(buildPortraitPrompt(plan, NORM_TXT, ["Check 1 (frame share) failed"])).toContain("- Check 1 (frame share) failed");
+  });
+});
+
+describe("feedbackFor", () => {
+  const plan = planPortrait(brief());
+  it("names each failed check", () => {
+    const metrics = { ...computeAutoMetrics({ x0: 0.15, y0: 0.1, x1: 0.85, y1: 0.9 }, null, null), pasteOverlap: 0.84 };
+    const score = scoreCandidate(
+      metrics,
+      { normFound: true, bbox: { x0: 0.15, y0: 0.1, x1: 0.85, y1: 0.9 }, facingCamera: true, interacting: false, lightMatch: false, blocksKeyObject: true, flat2dStyle: false, normCount: 2 },
+      { sceneCarriesPoem: true, normAddsSomething: false }
+    );
+    const fb = feedbackFor(score, plan).join("\n");
+    for (const name of ["Check 1 (frame share)", "Check 2 (off-center)", "Check 3 (not a paste)", "Check 4 (facing)", "Check 5 (action)", "Check 6 (light match)", "Check 7 (not blocking)", "Subtraction test (b)", "Style failed", "Single-Norm gate failed"]) {
+      expect(fb).toContain(name);
+    }
+    expect(fb).toContain("56%");
+    expect(fb).not.toContain("Subtraction test (a)");
+  });
+});
+
+describe("judge replies", () => {
+  it("builds prompts that ask for JSON with the key object", () => {
+    const plan = planPortrait(brief());
+    expect(buildJudgePrompt(plan)).toContain('"bbox"');
+    expect(buildJudgePrompt(plan)).toContain("the towline");
+    expect(buildSubtractionPrompt(plan)).toContain("scene_carries_poem");
+  });
+
+  it("parses fenced and prose-wrapped JSON", () => {
+    const reply = 'Sure.\n```json\n{"norm_found": true, "bbox": [600, 550, 800, 800], "facing_camera": false, "interacting": true, "light_match": true, "blocks_key_object": false, "flat_2d_style": true, "notes": "ok {fine}"}\n```';
+    const v = parseJudgeReply(reply);
+    expect(v.bbox).toEqual({ x0: 0.6, y0: 0.55, x1: 0.8, y1: 0.8 });
+    expect(v.notes).toBe("ok {fine}");
+    expect(parseSubtractionReply('{"scene_carries_poem": "yes", "norm_adds_something": false}')).toEqual({ sceneCarriesPoem: true, normAddsSomething: false, notes: undefined });
+  });
+
+  it("treats an empty box as not found and rejects malformed replies", () => {
+    const v = parseJudgeReply('{"norm_found": true, "bbox": [0,0,0,0], "facing_camera": false, "interacting": false, "light_match": false, "blocks_key_object": false, "flat_2d_style": true}');
+    expect(v.normFound).toBe(false);
+    expect(parseBox([10, 10, 5, 50])).toBeNull();
+    expect(() => parseJudgeReply("no json here")).toThrow();
+    expect(() => parseJudgeReply('{"norm_found": "maybe"}')).toThrow();
+    expect(() => extractJsonObject('{"a": 1')).toThrow();
+  });
+});

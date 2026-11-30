@@ -50,6 +50,7 @@ bun run content:publish memory/daily-entry-YYYY-MM-DD.json --yes --pretty
 - `src/lib/feed.ts`: Atom feed rendering.
 - `src/lib/month.ts`: month/index/archive transformations.
 - `src/tools/publish-entry.ts`: deterministic daily page/index/feed/validation tail.
+- `src/lib/portrait/`: scene-first portrait planning, prompt, Norm Integration Score and the generate→score→keep-best pipeline (`src/tools/portrait.ts`). Uses `sharp` for image decoding.
 - `src/tools/`: executable deterministic commands.
 - `src/app/`: React/Vite tooling preview.
 

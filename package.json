@@ -15,6 +15,7 @@
     "content:feed": "bun run src/tools/generate-feed.ts",
     "content:index": "bun run src/tools/build-index.ts",
     "content:month": "bun run src/tools/build-month-archive.ts",
+    "content:portrait": "bun run src/tools/portrait.ts",
     "content:publish": "bun run src/tools/publish-entry.ts",
     "content:rollover": "bun run src/tools/rollover-month.ts",
     "content:year": "bun run src/tools/build-year-archive.ts",
@@ -38,7 +39,8 @@
   "dependencies": {
     "@chenglou/pretext": "^0.0.2",
     "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react-dom": "^19.2.5",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/bun": "^1.3.13",

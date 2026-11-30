@@ -1,0 +1,46 @@
+/**
+ * Regression: the real scorer (sharp decode + outline segmentation + checks
+ * 1–3) on the published 2026-11-29 portrait, where Norm was norm.png pasted
+ * front-and-centre at ~half the frame, and on the integrated redo from the
+ * 2026-11-30 live dry run. Bounding boxes are the vision judge's
+ * (gemini-4-hydrogen) answers for each image, frozen as fixtures so the test
+ * needs no model calls.
+ */
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { repoRoot } from "../paths";
+import { scoringTools } from "./command";
+import { automaticChecks, computeAutoMetrics } from "./score";
+import type { Box } from "./mask";
+
+const box = (b: [number, number, number, number]): Box => ({ x0: b[0] / 1000, y0: b[1] / 1000, x1: b[2] / 1000, y1: b[3] / 1000 });
+
+async function autoChecks(file: string, bbox: Box) {
+  const tools = await scoringTools(repoRoot);
+  const figure = await tools.segment(path.join(repoRoot, file), bbox);
+  const metrics = computeAutoMetrics(bbox, figure, tools.reference);
+  return { metrics, checks: automaticChecks(metrics, true) };
+}
+
+describe("2026-11-29 regression", () => {
+  it("the published 11/29 portrait fails checks 1, 2 and 3", async () => {
+    const { metrics, checks } = await autoChecks("images/2026-11-29-norm.png", box([152, 108, 850, 900]));
+    expect(checks.map((c) => [c.number, c.pass])).toEqual([[1, false], [2, false], [3, false]]);
+    expect(metrics.frameShare).toBeGreaterThan(0.4);
+    expect(metrics.offCenter).toBeLessThan(0.05);
+    expect(metrics.pasteOverlap).toBeGreaterThan(0.75);
+  });
+
+  it("the integrated redo passes checks 1, 2 and 3", async () => {
+    const { metrics, checks } = await autoChecks("portrait/fixtures/2026-11-29-integrated.png", box([584, 474, 840, 905]));
+    expect(checks.every((c) => c.pass)).toBe(true);
+    expect(metrics.frameShare).toBeLessThan(0.15);
+    expect(metrics.pasteOverlap).toBeLessThan(0.6);
+  });
+
+  it("the reference matched against itself is a full paste", async () => {
+    const tools = await scoringTools(repoRoot);
+    const self = computeAutoMetrics(box([0, 0, 1000, 1000]), tools.reference, tools.reference);
+    expect(self.pasteOverlap).toBeCloseTo(1, 5);
+  });
+});

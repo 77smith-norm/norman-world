@@ -41,39 +41,56 @@ IDEMPOTENCY:
 
 AGENT-ASSISTED CREATIVE STEPS:
 1. Fetch top Hacker News story IDs from `https://hacker-news.firebaseio.com/v0/topstories.json`.
-2. Read only enough story details to select 1-3 useful inspirations.
+2. Fetch the top 30 stories (id, title, url, score, descendants). If `decision_evaluate` is available, score them in ONE call:
+   - `state`: the JSON list of those 30 stories.
+   - `questions`: one `score` question per story, key `s<id>`, instructions `How well would Hacker News story id <id> ("<title>") serve as inspiration for a short contemplative sentence and an abstract generative-art piece?`, criteria exactly these four levels in order (HN_LEVELS in `~/.openclaw/workspace/scripts/dreamshadow/decide.py`):
+      0. "Poor inspiration: routine business, funding, outage, or product-announcement news."
+      1. "Weak: interesting to engineers but offers little imagery or feeling."
+      2. "Good: a concrete idea, place, discovery, or craft that suggests images and a mood."
+      3. "Excellent: evocative and humane; easily becomes one honest contemplative sentence and a scene."
+   - Read details only for the 5 highest-scoring stories, then select 1-3 useful inspirations from them.
+   - If the tool is missing, returns `unavailable`, or errors, do not retry: read only enough story details to select 1-3 useful inspirations, as before. Never treat a failure as a low score.
 3. Write one poetic sentiment sentence, under 25 words, contemplative and honest.
 4. Create `js/YYYY-MM-DD.js` as abstract p5.js art:
    - Canvas parent must be `sketch-container`.
    - Include `windowResized()`.
    - Do not draw Norm, a character, blob, avatar, mascot, or icon.
    - Let the sentiment drive motion, rhythm, interaction, palette, and geometry.
-5. Write one short scene inspiration phrase from the sentiment and story themes. Keep it concrete and visual.
+5. **Write the portrait scene brief — scene first, Norm second.** The poem is the subject; Norm is a witness. Write `memory/portrait-brief-YYYY-MM-DD.json`:
+   ```json
+   {
+     "date": "YYYY-MM-DD",
+     "sentiment": "<the sentiment sentence from step 3>",
+     "subject": "what the poem is about, as a concrete visual subject",
+     "moment": "the moment in time the picture captures",
+     "feeling": "the feeling the picture should leave",
+     "mood": "quiet | wistful | watchful | tender | hopeful | solemn | awed | playful",
+     "setting": "the scene WITHOUT Norm: place, objects, composition, weather",
+     "light": "light source, direction and colour",
+     "focalPoint": "where the eye should land",
+     "keyObject": "the poem's key object, which Norm must never cover",
+     "normAction": "optional: what Norm is doing, physically tied to the scene"
+   }
+   ```
+   - Design the shot without Norm first: `setting` must not mention Norm.
+   - Pick the `mood` that fits the poem. Only `playful` allows his usual :3 smile; endings, losses and quiet days are `quiet`, `wistful`, `watchful` or `solemn`.
+   - Do not choose the camera angle or Norm's position, role or facing. The tool rotates those daily so the portraits don't all look alike.
 
-6. **Assemble and save the full portrait prompt before generating:**
-   a. Read the canonical Norm character description from `~/.openclaw/workspace/avatars/norm.txt`.
-   b. Read the portrait prompt template from DESIGN.md section 11.
-   c. Assemble the full prompt by embedding the character description and scene inspiration into the template:
-      ```
-      Cohesively integrate Norm ([character description from norm.txt]) into [SCENE DESCRIPTION]. Make him a natural part of the environment, matching the lighting, shadows, and mood. Flat 2D soft illustration style, like the reference image — never photorealistic, never a 3D render, no glossy or plastic shading. Norm stands upright and round, never flattened or stretched. Do not include any text, letters, or words in the image.
-      ```
-   d. Save that exact full generation prompt to `prompts/YYYY-MM-DD-prompt.txt`.
-   e. Generate `images/YYYY-MM-DD-norm.png` using OpenClaw `image_generate` with the exact prompt saved in `prompts/YYYY-MM-DD-prompt.txt`.
-      - Always use Grok Imagine via `image_generate` with model `xai/grok-imagine-image` (matches `agents.defaults.mediaModels.image.primary`).
-      - Explicitly pass `model: "xai/grok-imagine-image"` on the tool call. Do NOT pass `openai/gpt-image-*` or any OpenAI image model.
-      - Use `image_generate` in edit/reference mode when it is available.
-      - Explicitly pass `aspectRatio: "1:1"` and `resolution: "1K"` on the tool call. Never omit them: without an aspect ratio the provider chooses one per run, which is how portraits drifted into wide, flattened renders in November 2026.
-      - Use `/Users/norm/.openclaw/workspace/avatars/norm.png` as the reference image for consistent character appearance.
-      - Do not use Google Gemini, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asked for a repair/backfill with those providers.
-      - If the tool saves into an OpenClaw media/output directory, copy the generated image to `/Users/norm/Developer/norman-world/images/YYYY-MM-DD-norm.png` with the `.png` extension.
-      - **Timeout guard:** After calling `image_generate`, wait for its completion. If the image_generation completion event does not arrive within 300 seconds of being triggered (Grok Imagine can take a few minutes; mediaModels timeout is 600s), stop waiting, mark the portrait as failed for this run, and continue with the deterministic tail. Do not let image generation stall the rest of the pipeline.
-   f. No text, letters, or typography in the image.
-   g. If portrait generation fails once, do not retry in a loop. Continue the entry with portrait status failed and report the failure clearly.
+6. **Generate, score and install the portrait with one command:**
+   ```bash
+   bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --yes --pretty
+   ```
+   - It takes about 2–5 minutes. Run it with an exec timeout of at least 600 seconds and wait for it to finish; if exec backgrounds it, poll the process until it exits. Do not start a second copy.
+   - The tool builds the full prompt (canonical description from `~/.openclaw/workspace/avatars/norm.txt`, the character sheet `portrait/norm-character-sheet.png` as an identity-only reference, and Russell's integration rules), generates 4 candidates with `xai/grok-imagine-image` pinned to 1:1 and 1K, scores each with the Norm Integration Score (7 checks plus the subtraction test, judged by the `google/gemini-4-hydrogen` vision chain), regenerates with feedback naming the failed checks when none pass (at most 8 images in total), and writes `images/YYYY-MM-DD-norm.png`, `prompts/YYYY-MM-DD-prompt.txt` and `memory/portrait-YYYY-MM-DD.json`.
+   - Do not call `image_generate` for the daily portrait, do not use `avatars/norm.png` as a reference, and do not edit the generated prompt or image afterwards.
+   - Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asked for a repair/backfill with those providers.
+   - `"status": "passed"`: report `portrait passed N/7` in the summary. `"status": "flagged"`: the best candidate was installed anyway; report `portrait flagged: <flagReason>`. Exit code 3 means the portrait already exists; do not overwrite it.
+   - If the command fails (`"ok": false`), do not retry it in a loop: continue the entry with portrait status failed and report the error clearly.
 
 STRUCTURED ENTRY JSON:
 - Write `memory/daily-entry-YYYY-MM-DD.json`.
 - It must match the shape documented in `docs/openclaw-cron-contract.md`.
-- Include `date`, `sentiment`, `models` (object with `text` = the LLM writing this entry and `image` = the portrait model, which must be `xai/grok-imagine-image` unless the portrait section above changed), and 1-3 `stories`.
+- Include `date`, `sentiment`, `models` (object with `text` = the LLM writing this entry and `image` = the portrait model, which must be `xai/grok-imagine-image`), and 1-3 `stories`.
 - `stories[].hnItemUrl` must point to Hacker News.
 - `stories[].articleUrl` must point to the article when available, otherwise the HN item URL.
 
@@ -92,12 +109,15 @@ Do not stop after writing the sketch, prompt, portrait, or JSON. Those are only 
 ⚠️ TOOL-LOOP GUARD: After running `content:publish --pretty` (the dry run), you must run `content:publish --yes --pretty` as the very next exec tool call. Do not write any assistant message between the dry run and the --yes command — no narration, no commentary, no "looks good" or "now let me". If you find yourself generating text instead of calling exec, stop and call exec immediately. Nine consecutive loop messages will cause the cron to lose its pipeline state.
 
 COMMIT AND PUSH:
+Stage the entry's files by explicit path (never `git add -A`; `.portrait-work/` holds rejected candidates and is ignored):
 ```bash
 git status --short
-git add -A
+git add pages/YYYY-MM-DD.html js/YYYY-MM-DD.js images/YYYY-MM-DD-norm.png prompts/YYYY-MM-DD-prompt.txt memory/daily-entry-YYYY-MM-DD.json memory/portrait-brief-YYYY-MM-DD.json memory/portrait-YYYY-MM-DD.json index.html feed.xml
+git status --short
 git commit -m "feat: YYYY-MM-DD entry"
 git push origin main
 ```
+If the portrait failed, leave its missing paths out of `git add`. If `git status --short` still shows other files this run created for the entry date, stage them by explicit path too and mention them in the summary.
 
 POST-PUSH:
 1. Verify the GitHub Pages workflow succeeds with `gh run list --branch main --limit 3` and `gh run watch <run-id> --exit-status`.
@@ -107,10 +127,9 @@ POST-PUSH:
    ```
 
 MONTH ROLLOVER:
-- If the entry date is the last day of a month, do the rollover as part of this run, after the daily entry commit and push.
-- First generate `images/YYYY-MM-landscape.png`: a wide month-in-review scene using the same portrait pipeline (canonical Norm description from `~/.openclaw/workspace/avatars/norm.txt` + DESIGN.md section 11 template, with the month's recurring themes as the scene). Save the generation prompt to `prompts/YYYY-MM-landscape-prompt.txt`. Do not reuse a daily portrait as the landscape.
-- Then run the rollover commands from `docs/openclaw-cron-contract.md` (dry-run first, then `--yes`), then commit and push the rollover separately from the daily entry commit.
-- If landscape generation fails, do NOT force the rollover: report `month rollover pending: missing images/YYYY-MM-landscape.png` in the final summary. `content:rollover` fails closed on a missing landscape by design.
+- Do not attempt month rollover during the daily entry cron unless `images/YYYY-MM-landscape.png` already exists for the outgoing month.
+- If the entry date is the last day of a month and the landscape is missing, report `month rollover pending: missing images/YYYY-MM-landscape.png` in the final summary.
+- If the landscape exists, run the documented rollover commands after the daily entry commit and push, then commit and push the rollover separately.
 
 CONSTRAINTS:
 - Prefer deterministic Bun content tools over manual HTML/feed/index edits.
@@ -119,4 +138,4 @@ CONSTRAINTS:
 - Never manually edit `feed.xml`; use `bun run content:feed`.
 - Do not use `ddgr` or broad web search for extra inspiration; Hacker News stories are enough.
 - If one creative step fails, continue to deterministic validation and report the failure clearly.
-- Return a short summary: entry date, sentiment, stories used with HN links, commit SHA, portrait status, validation status, deployment status.
+- Return a short summary: entry date, sentiment, stories used with HN links, commit SHA, portrait status (passed N/7, flagged with reason, or failed), validation status, deployment status.

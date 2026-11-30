@@ -18,6 +18,8 @@ Sketch: js/2026-05-02.js
 Portrait: images/2026-05-02-norm.png
 Prompt: prompts/2026-05-02-prompt.txt
 Entry JSON: memory/daily-entry-2026-05-02.json
+Portrait brief: memory/portrait-brief-2026-05-02.json
+Portrait record: memory/portrait-2026-05-02.json
 ```
 
 ## Deterministic Tail
@@ -30,6 +32,7 @@ After the reflective/agent-assisted generation steps produce the structured entr
 cd /Users/norm/Developer/norman-world
 
 bun run content:cron-date --pretty
+bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --yes --pretty
 bun run content:publish memory/daily-entry-YYYY-MM-DD.json --pretty
 bun run content:publish memory/daily-entry-YYYY-MM-DD.json --yes --pretty
 ```
@@ -76,11 +79,11 @@ Optional fields:
 
 ## Portrait Prompt
 
-The daily prompt file at `prompts/YYYY-MM-DD-prompt.txt` must contain the exact full prompt sent to the image generator. Do not save only the raw inspiration phrase there.
+Portraits are generated scene first, Norm second, by `bun run content:portrait` (full procedure: `docs/runbooks/portrait.md`). The poem is the subject; Norm is a small witness inside the scene, never pasted in front of it.
 
-The full prompt is assembled by reading `~/.openclaw/workspace/avatars/norm.txt`, embedding that canonical Norm description into the `DESIGN.md` section 11 portrait prompt structure, and adding the day's visual scene. Keeping the final prompt in the repo makes portrait retries and debugging deterministic.
+The agent writes only the scene brief `memory/portrait-brief-YYYY-MM-DD.json` (subject, moment, feeling, mood, setting without Norm, light, focal point, key object, optional Norm action). The tool rotates the camera shot, Norm's rule-of-thirds position, his role and his facing by date, assembles the full prompt (canonical description from `~/.openclaw/workspace/avatars/norm.txt`, Russell's integration block, the mood-matched expression), and saves the exact prompt of the chosen candidate to `prompts/YYYY-MM-DD-prompt.txt`, so retries and debugging stay deterministic.
 
-For the live OpenClaw cron, the portrait path is OpenClaw `image_generate` using Grok Imagine (`xai/grok-imagine-image`) in edit/reference mode with a Norm reference image. Use `/Users/norm/.openclaw/workspace/avatars/norm.png` when the tool does not allow repo-root `norm.png`. Do not use OpenAI, Google Gemini, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asks for a repair/backfill with those providers. The committed output path remains `images/YYYY-MM-DD-norm.png`. Every generation call must pin `aspectRatio: "1:1"` and `resolution: "1K"`; the provider omits `aspect_ratio` when the caller does, and unpinned calls drifted into wide, flattened portraits in November 2026.
+For the live OpenClaw cron, generation goes through `openclaw infer image edit` with Grok Imagine (`xai/grok-imagine-image`), using the character sheet `portrait/norm-character-sheet.png` (identity only, not pose) as the reference. Do not use `avatars/norm.png` as the generation reference: a single front-facing reference is what made the model paste Norm's exact pose front-and-centre (2026-11-29). Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asks for a repair/backfill with those providers. Every generation call pins aspect ratio `1:1` and resolution `1K`; unpinned calls drifted into wide, flattened portraits in November 2026. The committed output path remains `images/YYYY-MM-DD-norm.png`, and the score record is `memory/portrait-YYYY-MM-DD.json`.
 
 ## Agent Rules
 

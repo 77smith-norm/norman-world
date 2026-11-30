@@ -20,6 +20,7 @@ Entry slug: 2026-05-02
 Required files before the deterministic tail runs:
 
 - `memory/daily-entry-YYYY-MM-DD.json`
+- `memory/portrait-brief-YYYY-MM-DD.json` and `memory/portrait-YYYY-MM-DD.json`
 - `prompts/YYYY-MM-DD-prompt.txt`
 - `js/YYYY-MM-DD.js`
 - `images/YYYY-MM-DD-norm.png` or an accepted fallback portrait path
@@ -52,13 +53,11 @@ Optional fields:
 - `dateLong`
 - `portraitAlt`
 
-## Portrait Prompt Contract
+## Portrait Contract
 
-`prompts/YYYY-MM-DD-prompt.txt` is the full portrait generation prompt used with the image generator. It is not just the raw inspiration phrase.
+The portrait is produced by `bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --yes --pretty` from a scene brief the agent writes first (see `docs/runbooks/portrait.md`). The tool writes `images/YYYY-MM-DD-norm.png`, the exact prompt of the chosen candidate to `prompts/YYYY-MM-DD-prompt.txt`, and the Norm Integration Score record to `memory/portrait-YYYY-MM-DD.json`.
 
-Build it by reading the canonical Norm character description from `~/.openclaw/workspace/avatars/norm.txt`, embedding it into the prompt structure in `DESIGN.md` section 11, and adding the day's concrete visual scene. Save the exact assembled prompt before generating the image so failed portraits can be retried from the same prompt.
-
-For live OpenClaw daily runs, generate the portrait with OpenClaw `image_generate` using Grok Imagine (`xai/grok-imagine-image`) in edit/reference mode with `/Users/norm/.openclaw/workspace/avatars/norm.png` as the reference image. Do not use OpenAI, Google Gemini, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asks for a repair/backfill with those providers. The final portrait belongs at `images/YYYY-MM-DD-norm.png`; copy it there if the generator writes to an OpenClaw media/output directory. Explicitly pass `aspectRatio: "1:1"` and `resolution: "1K"` on the tool call. Never omit them: without an aspect ratio the provider chooses one per run, which is how portraits drifted into wide, flattened renders in November 2026.
+Generation uses Grok Imagine (`xai/grok-imagine-image`) through `openclaw infer image edit`, with the character sheet `portrait/norm-character-sheet.png` (identity only, not pose) as the reference, pinned to aspect ratio `1:1` and resolution `1K`. Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asks for a repair/backfill with those providers. Never use `avatars/norm.png` as the generation reference; it makes the model paste Norm front-and-centre.
 
 ## Steps
 
@@ -105,6 +104,7 @@ For live OpenClaw daily runs, generate the portrait with OpenClaw `image_generat
 ## Failure Handling
 
 - If `content:cron-date` returns the wrong slug, stop and inspect the machine timezone or supplied timestamp.
+- If `content:portrait` returns `"status": "flagged"`, the best candidate was installed even though it missed the publish bar; report the `flagReason` and keep going.
 - If portrait generation failed, continue only if the entry is intentionally using a known fallback and queue the portrait retry in `memory/portrait-queue.json` when available.
 - If `content:validate` fails, fix the missing page, sketch, portrait, or reference before committing.
 

@@ -8,6 +8,7 @@ This file is the agent entry point, not the full manual. For harness-engineering
 
 - OpenClaw cron contract: `docs/openclaw-cron-contract.md`
 - Daily deterministic publishing: `docs/runbooks/daily-entry.md`
+- Daily portrait (scene first, Norm second, scored): `docs/runbooks/portrait.md`
 - Month-end rollover: `docs/runbooks/month-rollover.md`
 - Content validation and repair: `docs/runbooks/content-validation.md`
 - Sketch layout repair: `docs/runbooks/sketch-layout.md`
@@ -22,7 +23,8 @@ This file is the agent entry point, not the full manual. For harness-engineering
 - `YYYY-MM.html` is a completed month archive.
 - `pages/YYYY-MM-DD.html` is a daily entry page.
 - `js/YYYY-MM-DD.js` is that day's p5.js sketch.
-- `images/YYYY-MM-DD-norm.(png|jpg)` is that day's portrait.
+- `images/YYYY-MM-DD-norm.(png|jpg)` is that day's portrait; `memory/portrait-YYYY-MM-DD.json` is its score record.
+- `portrait/` holds the character sheet and reference used by the portrait tool.
 - `feed.xml` is the Atom feed.
 - `style.css`, `js/theme.js`, `norm.svg`, and `assets/` are shared production assets.
 
@@ -43,6 +45,7 @@ bun run check
 bun run build
 bun run content:validate --pretty
 bun run content:cron-date --pretty
+bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --plan-only --pretty
 bun run content:entry path/to/entry.json --dry-run --pretty
 bun run content:publish path/to/entry.json --pretty
 bun run content:publish path/to/entry.json --yes --pretty
@@ -66,6 +69,7 @@ bun run content:rollover OUTGOING-YYYY-MM INCOMING-YYYY-MM --dry-run --pretty
 
 ## Visual Constraints
 
-- Portraits may show Norm. His usual look is the canonical small round form in `norm.png` (white body, black outline, gold-bead antenna, blush, star-highlight eyes, stubby limbs, a white circle at his core); gentle day-to-day variation in shape and proportion is fine — it doesn't need to be an exact match.
+- Portraits show Norm in the scene, not on it: a small supporting figure (under 15% of the frame), off-center on a thirds line, turned away from the camera, doing something, lit by the scene. The poem is the subject. Generate them only with `bun run content:portrait`.
+- His usual look is the canonical small round form in `norm.png` (white body, black outline, gold-bead antenna, blush, star-highlight eyes, stubby limbs, a white circle at his core); gentle day-to-day variation in shape and proportion is fine — it doesn't need to be an exact match.
 - Daily p5.js sketches are abstract art. Do not draw Norm, a character, blob, avatar, mascot, or icon in the sketch.
 - Sketches should be driven primarily by the sentiment and secondarily by the portrait palette.

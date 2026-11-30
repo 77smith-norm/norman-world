@@ -102,22 +102,41 @@ else
     slowRuns,
   });
 
-// 3. Prompt drift: live job must match the doc verbatim.
-const jobsDoc = JSON.parse(fs.readFileSync(path.join(openclaw, "cron", "jobs.json.migrated"), "utf8"));
-const jobList = Array.isArray(jobsDoc) ? jobsDoc : Object.values(jobsDoc.jobs ?? jobsDoc);
-const liveJob = jobList.find((j) => j.id === jobId);
+// 3. Prompt drift: live job must match the doc verbatim. Read the live job
+// from `openclaw cron list --all --json` (the gateway's store since the
+// 2026-10 migration); jobs.json.migrated is only a stale fallback.
+function loadLiveJob() {
+  const cli = spawnSync(fs.existsSync("/Users/norm/bin/openclaw") ? "/Users/norm/bin/openclaw" : "openclaw", ["cron", "list", "--all", "--json"], {
+    encoding: "utf8",
+    timeout: 60_000
+  });
+  if (cli.status === 0) {
+    try {
+      const doc = JSON.parse(cli.stdout.slice(cli.stdout.indexOf("{")));
+      const job = (doc.jobs ?? []).find((j) => j.id === jobId);
+      if (job) return { job, source: "openclaw cron list" };
+    } catch {
+      // fall through to the migrated file
+    }
+  }
+  const jobsDoc = JSON.parse(fs.readFileSync(path.join(openclaw, "cron", "jobs.json.migrated"), "utf8"));
+  const jobList = Array.isArray(jobsDoc) ? jobsDoc : Object.values(jobsDoc.jobs ?? jobsDoc);
+  return { job: jobList.find((j) => j.id === jobId), source: "jobs.json.migrated (stale fallback)" };
+}
+const { job: liveJob, source: liveSource } = loadLiveJob();
 const docPrompt = fs.readFileSync(path.join(repo, "docs", "openclaw-cron-prompt.md"), "utf8");
 if (!liveJob) {
-  fail("promptDrift", { reason: `job ${jobId} not found in jobs.json.migrated` });
+  fail("promptDrift", { reason: `job ${jobId} not found`, source: liveSource });
 } else if (liveJob.payload?.message !== docPrompt) {
   fail("promptDrift", {
     reason: "live cron prompt differs from docs/openclaw-cron-prompt.md",
+    source: liveSource,
     liveChars: liveJob.payload?.message?.length ?? 0,
     docChars: docPrompt.length,
-    fix: "copy the doc verbatim into the live job payload.message",
+    fix: "copy the doc verbatim into the live job payload.message"
   });
 } else {
-  pass("promptDrift", { liveChars: liveJob.payload.message.length });
+  pass("promptDrift", { liveChars: liveJob.payload.message.length, source: liveSource });
 }
 
 // 4. Missing entry days in the trailing window (reported, not fatal).

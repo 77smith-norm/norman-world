@@ -137,16 +137,21 @@ The heartbeat can check this file for explicit repair/backfill work.
 
 **Shape:** Norm's usual look is the canonical small round form in `norm.png` — white body, thick black outline, gold-bead antenna, rosy cheeks, star-highlight eyes, stubby limbs, a white circle at his core. Keep him recognizable and fairly regular, but it doesn't need to be an exact match: gentle day-to-day variation in shape and proportion is welcome.
 
-**Portrait prompt structure — always embed the canonical description like this:**
-```
-Cohesively integrate Norm (a small, round, plump white creature — usually short, squat and round like norm.png, though his shape and proportions may vary gently day to day — with a thin curved antenna on top ending in a small golden orb, large expressive dark eyes with star-shaped white highlights, rosy cheeks, a gentle "w" smile, two small stubby legs, two small stubby arms, and a thick black outline) into [SCENE DESCRIPTION]. Make him a natural part of the environment, matching the lighting, shadows, and mood. Flat 2D soft illustration style, like the reference image — never photorealistic, never a 3D render, no glossy or plastic shading. Norm stands upright and round, never flattened or stretched. Do not include any text, letters, or words in the image.
-```
+**Composition — Norm is in the scene, not on it (Russell, 2026-11-30).** The poem is the subject; Norm is a witness. Small, off-center, doing something. Never the reference pose. The scene's light falls on Norm. Every portrait prompt carries this block verbatim:
+
+> Norm is a small supporting figure, not the focal point. Place Norm off-center, on a rule-of-thirds line, taking up less than 15% of the frame. Show Norm turned away from or at an angle to the camera, doing something tied to the scene. The scene's light, shadow and weather fall on Norm. Do not copy the reference image's pose, angle, framing or expression.
+
+Norm's expression follows the poem's mood (quiet, wistful, watchful…); his :3 smile is for playful days only.
+
+**Portrait prompt structure.** `bun run content:portrait` assembles it (see `docs/runbooks/portrait.md`): flat 2D style lead → the character sheet labelled "identity only, not pose" → the poem, subject, moment, feeling and mood → the scene without Norm (camera, light, focal point, key object) → then Norm, with the canonical `norm.txt` description, a rotated role (witness, helper, passenger, stowaway), facing, thirds position, action and mood expression → the integration block above → style rules. The reference image is `portrait/norm-character-sheet.png` (front, three-quarter, side, back, from above, tiny in the distance), never the single front-facing `norm.png`.
+
+**Norm Integration Score.** Each candidate is scored on seven checks: (1) frame share 3–15%, (2) off-center ≥ 0.33 of half-width or near a thirds point, (3) not a paste (silhouette + outline overlap with norm.png < 70%), (4) not facing the camera, (5) doing something with the scene, (6) scene light on Norm with a correctly cast shadow, (7) not covering the poem's key object; plus the subtraction test (with Norm erased the poem still reads, and the picture loses something). Publish bar: 6 of 7 plus the subtraction test, a flat 2D style and a single Norm.
 
 **Output geometry is pinned:** every portrait generation (daily or backfill) passes `aspectRatio: "1:1"` and `resolution: "1K"` to `image_generate`. The xAI provider omits `aspect_ratio` from the request when the caller does not pass it, and the model then chooses a canvas per run — in November 2026 that drift produced wide, photoreal-style renders with Norm flattened into an oval. `content:validate` enforces square portraits for entries dated 2026-11-28 or later.
 
 Save the exact full prompt used for generation to `prompts/YYYY-MM-DD-prompt.txt`. The prompt file is the retry/debug artifact, so it should contain the assembled image prompt, not just the day's raw inspiration phrase.
 
-Any prompt assembly script should read from `norm.txt` at runtime and inject its contents into the Cohesively integrate Norm (...) wrapper above. Do not hard-code the character description in the script — load it from `norm.txt` so it stays in sync with the single source of truth.
+The prompt assembly (`src/lib/portrait/prompt.ts`) reads `norm.txt` at runtime. Do not hard-code the character description — load it from `norm.txt` so it stays in sync with the single source of truth.
 
 ---
 

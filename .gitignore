@@ -6,3 +6,4 @@ dist/
 nanobanana-output/
 data/entries.db
 node_modules/
+.portrait-work/
