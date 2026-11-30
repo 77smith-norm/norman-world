@@ -12,9 +12,25 @@
  * Subtraction test (vision judge, Norm erased): (a) the scene still carries
  * the poem, and (b) the picture loses something without Norm.
  *
- * Publish bar: at least 6 of 7 checks AND both subtraction parts. The
- * DESIGN.md style rule (flat 2D illustration, never photoreal/3D) is an
- * extra gate, and so is a single Norm (no duplicates).
+ * Publish bar: at least 6 of 7 checks AND both subtraction parts AND four
+ * hard gates:
+ *   style      the DESIGN.md rule: flat 2D illustration, never photoreal/3D
+ *   singleNorm exactly one Norm (no duplicates)
+ *   coherence  Norm is on/with the brief's planned key object (not an extra
+ *              or unrelated one), the scene's key objects match the brief, and
+ *              Norm's anatomy is intact (one antenna, orb attached at its tip)
+ *   depth      Norm is not the nearest major object to the camera: the judge
+ *              says so AND the automatic proxy holds (bbox bottom edge above
+ *              the bottom 12% of the frame). Shots marked `foregroundWitness`
+ *              are exempt.
+ *
+ * Coherence and depth are gates, not counted checks, because a 7/7 image
+ * with an incoherent scene or a foreground Norm (2026-11-29 redo v1) is
+ * wrong no matter what else it gets right; counting them would let a
+ * broken scene through at 7/9.
+ *
+ * Check 6 also requires a visible cast shadow whenever the judge says the
+ * scene's light is low or directional.
  */
 import { alignedIou, dilate, type Box, type FigureMasks } from "./mask";
 
@@ -25,6 +41,10 @@ export const OFF_CENTER_MIN = 0.33;
 export const THIRDS_POINT_RADIUS = 0.08;
 export const PASTE_OVERLAP_MAX = 0.7;
 export const PUBLISH_MIN_CHECKS = 6;
+/** Depth proxy: Norm's bbox bottom edge must stay above this many frame-heights from the bottom. */
+export const DEPTH_BOTTOM_MARGIN = 0.12;
+/** Ranking prefers a frame share near this value (prompt asks for 5–8%, never over 10%). */
+export const FRAME_SHARE_IDEAL = 0.065;
 /** Below this silhouette coverage of the analysed crop, the outline segmentation is unreliable. */
 export const MIN_SEGMENT_COVERAGE = 0.08;
 
@@ -51,12 +71,34 @@ export interface JudgeVerdict {
   flat2dStyle: boolean;
   /** How many Norms the judge sees (duplicates fail the single-Norm gate). */
   normCount: number;
+  /** Check 6 detail: the scene's light is low or directional (sunset, lamp, spotlight). */
+  lightLowOrDirectional: boolean;
+  /** Check 6 detail: Norm casts a visible shadow on a surface. */
+  castShadowVisible: boolean;
+  /** Coherence: Norm is on / interacting with the brief's planned key object or place, not an extra or unrelated one. */
+  onPlannedObject: boolean;
+  /** Coherence: the scene's key objects match the brief (kind, condition, count). */
+  sceneMatchesBrief: boolean;
+  /** Coherence: one antenna rising from Norm's head with the golden orb attached at its tip; body whole. */
+  anatomyIntact: boolean;
+  /** Depth: Norm is the nearest major object to the camera. */
+  nearestToCamera: boolean;
   notes?: string;
+  coherenceNotes?: string;
+}
+
+export interface ScoreContext {
+  /** The shot deliberately calls for a foreground witness (depth gate waived). */
+  foregroundWitness: boolean;
 }
 
 export interface SubtractionVerdict {
   sceneCarriesPoem: boolean;
   normAddsSomething: boolean;
+  /** Zoomed detail view re-check (second call): orb attached at the antenna tip, body whole. */
+  detailAnatomyIntact?: boolean;
+  /** Zoomed detail view re-check: a distinct shadow cast by Norm is visible. */
+  detailCastShadowVisible?: boolean;
   notes?: string;
 }
 
@@ -77,6 +119,8 @@ export interface CandidateScore {
   subtraction: { sceneCarriesPoem: boolean; normAddsSomething: boolean; pass: boolean };
   styleOk: boolean;
   singleNorm: boolean;
+  coherence: { onPlannedObject: boolean; sceneMatchesBrief: boolean; anatomyIntact: boolean; pass: boolean };
+  depth: { nearestToCamera: boolean; bottomEdge: number | null; proxyOk: boolean; waived: boolean; pass: boolean };
   publishable: boolean;
   failed: CheckId[];
   metrics: AutoMetrics;
@@ -131,6 +175,16 @@ export function computeAutoMetrics(box: Box | null, figure: FigureMasks | null, 
   return { ...base, pasteOverlap: p.overlap, silhouetteIou: p.silhouetteIou, outlineIou: p.outlineIou, segmentCoverage: figure.coverage };
 }
 
+/** Depth proxy: true when Norm's box bottom edge stays above the bottom DEPTH_BOTTOM_MARGIN of the frame. */
+export function depthProxyOk(box: Box | null): boolean {
+  return box !== null && box.y1 <= 1 - DEPTH_BOTTOM_MARGIN + 1e-9;
+}
+
+/** Check 6: tint/shadow direction match, plus a visible cast shadow when the light is low or directional. */
+export function lightCheckPasses(j: Pick<JudgeVerdict, "lightMatch" | "lightLowOrDirectional" | "castShadowVisible">): boolean {
+  return j.lightMatch && (!j.lightLowOrDirectional || j.castShadowVisible);
+}
+
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 export function automaticChecks(m: AutoMetrics, normFound: boolean): CheckResult[] {
@@ -174,12 +228,49 @@ export function judgeChecks(j: JudgeVerdict): CheckResult[] {
   return [
     { id: "notFacing", number: 4, pass: found && !j.facingCamera, detail: j.facingCamera ? "Norm looks straight at the camera" : "Norm is turned away or at an angle" },
     { id: "action", number: 5, pass: found && j.interacting, detail: j.interacting ? "Norm is doing something with the scene" : "Norm isn't touching or doing anything with the scene" },
-    { id: "lightMatch", number: 6, pass: found && j.lightMatch, detail: j.lightMatch ? "scene light tints Norm and his shadow fits" : "Norm's light/shadow doesn't match the scene" },
+    {
+      id: "lightMatch",
+      number: 6,
+      pass: found && lightCheckPasses(j),
+      detail: !j.lightMatch
+        ? "Norm's light/shadow doesn't match the scene"
+        : lightCheckPasses(j)
+          ? "scene light tints Norm and his shadow fits"
+          : "low/directional light but Norm casts no visible shadow"
+    },
     { id: "notBlocking", number: 7, pass: found && !j.blocksKeyObject, detail: j.blocksKeyObject ? "Norm covers the poem's key object" : "the key object stays visible" }
   ];
 }
 
-export function scoreCandidate(metrics: AutoMetrics, judge: JudgeVerdict, subtraction: SubtractionVerdict): CandidateScore {
+export function coherenceGate(j: JudgeVerdict): CandidateScore["coherence"] {
+  const pass = j.normFound && j.onPlannedObject && j.sceneMatchesBrief && j.anatomyIntact && j.normCount === 1;
+  return { onPlannedObject: j.onPlannedObject, sceneMatchesBrief: j.sceneMatchesBrief, anatomyIntact: j.anatomyIntact, pass };
+}
+
+export function depthGate(j: JudgeVerdict, context: ScoreContext): CandidateScore["depth"] {
+  const proxyOk = depthProxyOk(j.bbox);
+  const waived = context.foregroundWitness;
+  return {
+    nearestToCamera: j.nearestToCamera,
+    bottomEdge: j.bbox ? j.bbox.y1 : null,
+    proxyOk,
+    waived,
+    pass: j.normFound && (waived || (proxyOk && !j.nearestToCamera))
+  };
+}
+
+export function scoreCandidate(
+  metrics: AutoMetrics,
+  judge: JudgeVerdict,
+  subtraction: SubtractionVerdict,
+  context: ScoreContext = { foregroundWitness: false }
+): CandidateScore {
+  // Anatomy and the cast shadow must hold in BOTH views: the whole frame and the zoomed detail crop.
+  judge = {
+    ...judge,
+    anatomyIntact: judge.anatomyIntact && (subtraction.detailAnatomyIntact ?? true),
+    castShadowVisible: judge.castShadowVisible && (subtraction.detailCastShadowVisible ?? true)
+  };
   const checks = [...automaticChecks(metrics, judge.normFound), ...judgeChecks(judge)];
   const passed = checks.filter((c) => c.pass).length;
   const sub = {
@@ -189,35 +280,43 @@ export function scoreCandidate(metrics: AutoMetrics, judge: JudgeVerdict, subtra
   };
   const styleOk = judge.flat2dStyle;
   const singleNorm = judge.normCount <= 1;
+  const coherence = coherenceGate(judge);
+  const depth = depthGate(judge, context);
   return {
     checks,
     passed,
     subtraction: sub,
     styleOk,
     singleNorm,
-    publishable: meetsPublishBar(passed, sub.pass, styleOk && singleNorm),
+    coherence,
+    depth,
+    publishable: meetsPublishBar(passed, sub.pass, styleOk && singleNorm && coherence.pass && depth.pass),
     failed: checks.filter((c) => !c.pass).map((c) => c.id),
     metrics
   };
 }
 
-/** 6 of 7 checks + both subtraction parts + the extra gates (flat 2D style, a single Norm). */
+/** 6 of 7 checks + both subtraction parts + the hard gates (style, single Norm, coherence, depth). */
 export function meetsPublishBar(passed: number, subtractionPass: boolean, gatesOk: boolean): boolean {
   return passed >= PUBLISH_MIN_CHECKS && subtractionPass && gatesOk;
 }
 
 /**
- * Ranking key, highest first: publishable, checks passed, subtraction parts,
- * style, then the closest frame share to ~8% and the lowest paste overlap.
+ * Ranking key, highest first: publishable, coherence, depth, checks passed,
+ * subtraction parts, style + single Norm, then the frame share closest to
+ * FRAME_SHARE_IDEAL and the lowest paste overlap. A coherent 6/7 beats an
+ * incoherent 7/7.
  */
 export function rankKey(s: CandidateScore): number[] {
   const subParts = Number(s.subtraction.sceneCarriesPoem) + Number(s.subtraction.normAddsSomething);
   return [
     Number(s.publishable),
+    Number(s.coherence.pass),
+    Number(s.depth.pass),
     s.passed,
     subParts,
     Number(s.styleOk) + Number(s.singleNorm),
-    -Math.abs(s.metrics.frameShare - 0.08),
+    -Math.abs(s.metrics.frameShare - FRAME_SHARE_IDEAL),
     -(s.metrics.pasteOverlap ?? 0)
   ];
 }

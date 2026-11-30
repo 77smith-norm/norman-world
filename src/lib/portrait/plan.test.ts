@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXPRESSIONS, MOODS, NORM_FACINGS, NORM_POSITIONS, NORM_ROLES, ROTATION_WINDOW, SHOT_TYPES, fnv1a, planPortrait, rotatePick, rotationPicks, validateSceneBrief, type RotationPicks } from "./plan";
+import { EXPRESSIONS, MOODS, NORM_FACINGS, NORM_POSITIONS, NORM_ROLES, ROTATION_WINDOW, SHOT_TYPES, fnv1a, planPortrait, rotatePick, rotationPicks, validateSceneBrief, normalizePlacement, type RotationPicks } from "./plan";
 import { brief } from "./testkit";
 
 describe("validateSceneBrief", () => {
@@ -17,6 +17,19 @@ describe("validateSceneBrief", () => {
   it("rejects non-objects and bad dates", () => {
     expect(validateSceneBrief(null)).toEqual(["brief must be a JSON object"]);
     expect(validateSceneBrief({ ...brief(), date: "11/29/2026" })).toContain("date must be YYYY-MM-DD");
+  });
+});
+
+describe("normPlacement", () => {
+  it("is required and lands verbatim (minus a leading 'Norm') in the plan", () => {
+    const { normPlacement: _omit, ...rest } = brief();
+    expect(validateSceneBrief(rest)).toContain("normPlacement must be a non-empty string");
+    expect(normalizePlacement("Norm sits on the bow railing of the towed hull.")).toBe("sits on the bow railing of the towed hull");
+    expect(planPortrait(brief()).placement).toBe("sits on the bow railing of the towed hull, looking up the towline toward the tug");
+  });
+
+  it("marks only deliberate foreground-witness shots", () => {
+    expect(SHOT_TYPES.filter((s) => s.foregroundWitness).map((s) => s.id)).toEqual(["from-behind"]);
   });
 });
 

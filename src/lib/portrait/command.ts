@@ -8,7 +8,7 @@ import { segmentOutlinedFigure } from "./mask";
 import { planPortrait, rotationPicks, validateSceneBrief, type PortraitPlan, type RotationPicks, type SceneBrief } from "./plan";
 import { buildPortraitPrompt } from "./prompt";
 import { runPortraitPipeline, DEFAULT_BUDGET, type ImageGenerator, type PipelineBudget, type PipelineResult, type ScoringTools, type VisionJudge } from "./pipeline";
-import { loadRgbCrop, padBox, writeErased, writePng } from "./raster";
+import { detailBox, loadRgbCrop, padBox, writeCrop, writeErased, writePng } from "./raster";
 
 export const SHEET_PATH = "portrait/norm-character-sheet.png";
 export const REFERENCE_PATH = "portrait/norm-reference.png";
@@ -78,6 +78,9 @@ function summarizeCandidate(c: PipelineResult["candidates"][number], workDir: st
     styleOk: c.score?.styleOk ?? null,
     singleNorm: c.score?.singleNorm ?? null,
     normCount: c.judge?.normCount ?? null,
+    coherence: c.score?.coherence ?? null,
+    depth: c.score?.depth ?? null,
+    coherenceNotes: c.judge?.coherenceNotes ?? null,
     failed: c.score?.failed ?? null,
     checks: c.score?.checks ?? null,
     metrics: c.score?.metrics ?? null,
@@ -92,7 +95,7 @@ function summarizeCandidate(c: PipelineResult["candidates"][number], workDir: st
 export function buildRecord(plan: PortraitPlan, result: PipelineResult, workDir: string, budget: PipelineBudget) {
   const status = !result.chosen ? "failed" : result.publishable ? "passed" : "flagged";
   return {
-    version: 1,
+    version: 2,
     date: plan.date,
     status,
     flagged: result.flagged,
@@ -104,7 +107,9 @@ export function buildRecord(plan: PortraitPlan, result: PipelineResult, workDir:
       role: plan.role.prompt,
       facing: plan.facing.prompt,
       expression: plan.expression,
-      action: plan.action
+      action: plan.action,
+      placement: plan.placement,
+      foregroundWitness: Boolean(plan.shot.foregroundWitness)
     },
     brief: plan.brief,
     sheet: SHEET_PATH,
@@ -122,7 +127,8 @@ export async function scoringTools(repoRoot: string): Promise<ScoringTools> {
   return {
     reference,
     segment: async (file, box) => segmentOutlinedFigure(await loadRgbCrop(file, padBox(box, 0.05))),
-    erase: (file, box, outFile) => writeErased(file, padBox(box, 0.08), outFile)
+    erase: (file, box, outFile) => writeErased(file, padBox(box, 0.08), outFile),
+    crop: (file, box, outFile) => writeCrop(file, detailBox(box), outFile)
   };
 }
 
@@ -204,6 +210,8 @@ export async function runPortraitCommand(options: PortraitCommandOptions, deps: 
       subtraction: s?.subtraction.pass ?? null,
       styleOk: s?.styleOk ?? null,
       singleNorm: s?.singleNorm ?? null,
+      coherence: s?.coherence.pass ?? null,
+      depth: s?.depth.pass ?? null,
       failedChecks: s?.failed ?? null,
       picks: rotationPicks(plan),
       calls: result.calls,

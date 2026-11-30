@@ -35,6 +35,21 @@ describe("buildPortraitPrompt", () => {
     expect(prompt).toContain(plan.expression);
   });
 
+  it("carries the brief's explicit placement, anatomy, depth and shadow nudges", () => {
+    expect(prompt).toContain("Placement (exact): Norm sits on the bow railing of the towed hull");
+    expect(prompt).toContain("golden orb attached at its tip");
+    expect(prompt).toContain("never more than 10%");
+    expect(prompt).toContain("never the nearest object to the camera");
+    expect(prompt).toContain("clearly visible shadow");
+  });
+
+  it("swaps the depth line for a foreground-witness shot", () => {
+    const fg = { ...plan, shot: { id: "from-behind", prompt: "over the shoulder", foregroundWitness: true } };
+    const text = buildPortraitPrompt(fg, NORM_TXT);
+    expect(text).toContain("small foreground witness");
+    expect(text).not.toContain("never the nearest object to the camera");
+  });
+
   it("appends feedback only on retries", () => {
     expect(prompt).not.toContain("previous attempt");
     expect(buildPortraitPrompt(plan, NORM_TXT, ["Check 1 (frame share) failed"])).toContain("- Check 1 (frame share) failed");
@@ -47,11 +62,12 @@ describe("feedbackFor", () => {
     const metrics = { ...computeAutoMetrics({ x0: 0.15, y0: 0.1, x1: 0.85, y1: 0.9 }, null, null), pasteOverlap: 0.84 };
     const score = scoreCandidate(
       metrics,
-      { normFound: true, bbox: { x0: 0.15, y0: 0.1, x1: 0.85, y1: 0.9 }, facingCamera: true, interacting: false, lightMatch: false, blocksKeyObject: true, flat2dStyle: false, normCount: 2 },
+      { normFound: true, bbox: { x0: 0.15, y0: 0.1, x1: 0.85, y1: 0.9 }, facingCamera: true, interacting: false, lightMatch: false, blocksKeyObject: true, flat2dStyle: false, normCount: 2,
+        lightLowOrDirectional: true, castShadowVisible: false, onPlannedObject: false, sceneMatchesBrief: false, anatomyIntact: false, nearestToCamera: true },
       { sceneCarriesPoem: true, normAddsSomething: false }
     );
     const fb = feedbackFor(score, plan).join("\n");
-    for (const name of ["Check 1 (frame share)", "Check 2 (off-center)", "Check 3 (not a paste)", "Check 4 (facing)", "Check 5 (action)", "Check 6 (light match)", "Check 7 (not blocking)", "Subtraction test (b)", "Style failed", "Single-Norm gate failed"]) {
+    for (const name of ["Check 1 (frame share)", "Check 2 (off-center)", "Check 3 (not a paste)", "Check 4 (facing)", "Check 5 (action)", "Check 6 (light match)", "Check 7 (not blocking)", "Subtraction test (b)", "Style failed", "Single-Norm gate failed", "Scene-coherence gate failed", "Depth gate failed", "golden orb attached"]) {
       expect(fb).toContain(name);
     }
     expect(fb).toContain("56%");
@@ -65,6 +81,30 @@ describe("judge replies", () => {
     expect(buildJudgePrompt(plan)).toContain('"bbox"');
     expect(buildJudgePrompt(plan)).toContain("the towline");
     expect(buildSubtractionPrompt(plan)).toContain("scene_carries_poem");
+    for (const key of ["on_planned_object", "scene_matches_brief", "anatomy_intact", "nearest_to_camera", "cast_shadow_visible", "light_low_or_directional"]) {
+      expect(buildJudgePrompt(plan)).toContain(key);
+    }
+    expect(buildJudgePrompt(plan)).toContain("The planned placement: Norm sits on the bow railing of the towed hull");
+    expect(buildJudgePrompt(plan)).toContain(brief().setting);
+  });
+
+  it("asks the subtraction call for the detail-view re-check only when a crop is attached", () => {
+    const plan = planPortrait(brief());
+    expect(buildSubtractionPrompt(plan)).not.toContain("detail_anatomy_intact");
+    expect(buildSubtractionPrompt(plan, true)).toContain("detail_anatomy_intact");
+    expect(buildSubtractionPrompt(plan, true)).toContain("Image 3");
+    const v = parseSubtractionReply('{"scene_carries_poem": true, "norm_adds_something": true, "detail_anatomy_intact": false, "detail_cast_shadow_visible": "maybe"}');
+    expect(v).toMatchObject({ detailAnatomyIntact: false, detailCastShadowVisible: false });
+    expect(parseSubtractionReply('{"scene_carries_poem": true, "norm_adds_something": true}').detailAnatomyIntact).toBeUndefined();
+  });
+
+  it("defaults missing gate answers to failing values", () => {
+    const v = parseJudgeReply('{"norm_found": true, "bbox": [600, 550, 800, 800], "facing_camera": false, "interacting": true, "light_match": true, "blocks_key_object": false, "flat_2d_style": true}');
+    expect([v.onPlannedObject, v.sceneMatchesBrief, v.anatomyIntact, v.castShadowVisible]).toEqual([false, false, false, false]);
+    expect(v.nearestToCamera).toBe(true);
+    const full = parseJudgeReply('{"norm_found": true, "bbox": [600, 550, 800, 800], "facing_camera": false, "interacting": true, "light_match": true, "light_low_or_directional": true, "cast_shadow_visible": "yes", "blocks_key_object": false, "flat_2d_style": true, "on_planned_object": true, "scene_matches_brief": true, "anatomy_intact": true, "nearest_to_camera": false, "coherence_notes": "ok"}');
+    expect([full.onPlannedObject, full.sceneMatchesBrief, full.anatomyIntact, full.castShadowVisible, full.nearestToCamera]).toEqual([true, true, true, true, false]);
+    expect(full.coherenceNotes).toBe("ok");
   });
 
   it("parses fenced and prose-wrapped JSON", () => {

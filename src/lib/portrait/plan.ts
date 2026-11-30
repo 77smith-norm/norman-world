@@ -32,6 +32,13 @@ export interface SceneBrief {
   focalPoint: string;
   /** The poem's key object, which Norm must never cover (e.g. "the towline"). */
   keyObject: string;
+  /**
+   * Where Norm physically is, on the key object or a named part of the setting:
+   * "sits on the bow railing of the towed hull". Written as a verb phrase that
+   * follows "Norm". Required: it goes into the prompt verbatim and the judge's
+   * coherence gate checks it.
+   */
+  normPlacement: string;
   /** Optional: what Norm is doing, tied to the scene. Defaults to the role's action. */
   normAction?: string;
 }
@@ -39,6 +46,11 @@ export interface SceneBrief {
 export interface Option {
   id: string;
   prompt: string;
+}
+
+export interface ShotOption extends Option {
+  /** The shot deliberately puts Norm in the foreground as a witness (waives the depth gate). */
+  foregroundWitness?: boolean;
 }
 
 export interface PositionOption extends Option {
@@ -52,11 +64,15 @@ export interface RoleOption extends Option {
   action: string;
 }
 
-export const SHOT_TYPES: readonly Option[] = [
+export const SHOT_TYPES: readonly ShotOption[] = [
   { id: "wide-establishing", prompt: "Wide establishing shot: the setting fills the frame and the story reads at a distance." },
   { id: "low-angle", prompt: "Low camera close to the ground or water line, looking up toward the focal point." },
   { id: "high-overhead", prompt: "High view looking down on the scene, so shapes and lines carry the story." },
-  { id: "from-behind", prompt: "Camera set back behind the scene's edge, looking past the foreground toward the focal point." },
+  {
+    id: "from-behind",
+    prompt: "Over-the-shoulder witness shot: the camera sits just behind Norm, who is small at the frame's lower edge, looking past him toward the focal point.",
+    foregroundWitness: true
+  },
   { id: "side-on", prompt: "Side-on view across the scene, layered in depth like a stage seen from the wings." },
   { id: "into-the-light", prompt: "Long view into the light source, forms backlit with warm rim light and long shadows." },
   { id: "framed-through", prompt: "Shot through a natural frame in the scene (a doorway, window, branches or rigging) toward the focal point." }
@@ -102,12 +118,14 @@ export type RotationAxis = keyof typeof ROTATION_WINDOW;
 export interface PortraitPlan {
   date: string;
   brief: SceneBrief;
-  shot: Option;
+  shot: ShotOption;
   position: PositionOption;
   role: RoleOption;
   facing: Option;
   expression: string;
   action: string;
+  /** Verbatim from the brief: "sits on the bow railing of the towed hull". */
+  placement: string;
 }
 
 /** The rotation picks of a past day, as stored in `memory/portrait-YYYY-MM-DD.json`. */
@@ -148,7 +166,7 @@ export function validateSceneBrief(input: unknown): string[] {
   const errors: string[] = [];
   if (!input || typeof input !== "object") return ["brief must be a JSON object"];
   const brief = input as Record<string, unknown>;
-  for (const key of ["date", "sentiment", "subject", "moment", "feeling", "setting", "light", "focalPoint", "keyObject"]) {
+  for (const key of ["date", "sentiment", "subject", "moment", "feeling", "setting", "light", "focalPoint", "keyObject", "normPlacement"]) {
     if (typeof brief[key] !== "string" || !(brief[key] as string).trim()) errors.push(`${key} must be a non-empty string`);
   }
   if (typeof brief.date === "string" && !/^\d{4}-\d{2}-\d{2}$/.test(brief.date)) errors.push("date must be YYYY-MM-DD");
@@ -160,6 +178,11 @@ export function validateSceneBrief(input: unknown): string[] {
   return errors;
 }
 
+/** "Norm sits on the railing." → "sits on the railing" (the prompt supplies "Norm"). */
+export function normalizePlacement(text: string): string {
+  return text.trim().replace(/^norm\s+/i, "").replace(/[.\s]+$/, "");
+}
+
 export function planPortrait(brief: SceneBrief, recent: readonly RotationPicks[] = []): PortraitPlan {
   const date = brief.date;
   const shot = rotatePick("shot", SHOT_TYPES, date, recent);
@@ -167,7 +190,7 @@ export function planPortrait(brief: SceneBrief, recent: readonly RotationPicks[]
   const role = rotatePick("role", NORM_ROLES, date, recent);
   const facing = rotatePick("facing", NORM_FACINGS, date, recent);
   const action = brief.normAction?.trim() || role.action.replaceAll("{key}", brief.keyObject);
-  return { date, brief, shot, position, role, facing, expression: EXPRESSIONS[brief.mood], action };
+  return { date, brief, shot, position, role, facing, expression: EXPRESSIONS[brief.mood], action, placement: normalizePlacement(brief.normPlacement) };
 }
 
 export function rotationPicks(plan: PortraitPlan): RotationPicks {

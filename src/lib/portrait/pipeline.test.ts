@@ -76,13 +76,14 @@ function mockJudge(opts: { failFile?: string } = {}) {
       if (opts.failFile && files[0].endsWith(opts.failFile)) throw new Error("judge offline");
       const { data } = await sharp(files[0]).raw().toBuffer({ resolveWithObject: true });
       const kind: Kind = data[0] < 120 ? "paste" : "good";
-      if (prompt.startsWith("Two images are attached")) {
-        return { model: "mock", text: JSON.stringify({ scene_carries_poem: kind === "good", norm_adds_something: kind === "good", notes: kind }) };
+      if (prompt.includes("scene_carries_poem")) {
+        const good = kind === "good";
+        return { model: "mock", text: JSON.stringify({ scene_carries_poem: good, norm_adds_something: good, detail_anatomy_intact: good, detail_cast_shadow_visible: good, notes: kind }) };
       }
       const reply =
         kind === "paste"
           ? { norm_found: true, bbox: [90, 90, 910, 910], facing_camera: true, interacting: false, light_match: false, blocks_key_object: true, flat_2d_style: true, norm_count: 1, notes: "pasted" }
-          : { norm_found: true, bbox: [560, 570, 775, 775], facing_camera: false, interacting: true, light_match: true, blocks_key_object: false, flat_2d_style: true, norm_count: 1, notes: "integrated" };
+          : { norm_found: true, bbox: [560, 570, 775, 775], facing_camera: false, interacting: true, light_match: true, blocks_key_object: false, flat_2d_style: true, norm_count: 1, light_low_or_directional: true, cast_shadow_visible: true, on_planned_object: true, scene_matches_brief: true, anatomy_intact: true, nearest_to_camera: false, notes: "integrated" };
       return { model: "mock", text: "```json\n" + JSON.stringify(reply) + "\n```" };
     }
   };
@@ -100,7 +101,7 @@ describe("content:portrait pipeline (mocked models)", () => {
     expect(result.exitCode).toBe(0);
     expect(result.summary).toMatchObject({ status: "passed", flagged: false, passed: "7/7", calls: { imageCalls: 1, imagesGenerated: 4, visionCalls: 8 } });
     expect(prompts).toHaveLength(1);
-    expect(calls.filter((f) => f.length === 2)).toHaveLength(4);
+    expect(calls.filter((f) => f.length === 3)).toHaveLength(4);
 
     const workDir = path.join(tmp, portraitPaths("2026-11-29").workDir);
     const record = JSON.parse(readFileSync(path.join(workDir, "record.json"), "utf8"));
@@ -109,6 +110,7 @@ describe("content:portrait pipeline (mocked models)", () => {
     expect(paste.failed).toEqual(expect.arrayContaining(["frameShare", "offCenter", "notAPaste"]));
     expect(existsSync(path.join(workDir, "best.png"))).toBe(true);
     expect(existsSync(path.join(workDir, "round-1-3.erased.png"))).toBe(true);
+    expect(existsSync(path.join(workDir, "round-1-3.detail.png"))).toBe(true);
     // Dry run leaves production paths alone.
     for (const rel of [portraitPaths("2026-11-29").portrait, portraitPaths("2026-11-29").prompt, portraitPaths("2026-11-29").record]) {
       expect(existsSync(path.join(tmp, rel))).toBe(false);

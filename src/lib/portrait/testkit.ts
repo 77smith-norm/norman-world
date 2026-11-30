@@ -15,6 +15,7 @@ export function brief(overrides: Partial<SceneBrief> = {}): SceneBrief {
     light: "low sun setting behind the tug, warm gold light from the left, long shadows to the right",
     focalPoint: "the sagging towline between the two boats",
     keyObject: "the towline",
+    normPlacement: "sits on the bow railing of the towed hull, looking up the towline toward the tug",
     ...overrides
   };
 }

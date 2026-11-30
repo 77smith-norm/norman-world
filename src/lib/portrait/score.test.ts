@@ -2,13 +2,15 @@ import { describe, expect, it } from "vitest";
 import { alignedIou, iou, normalizeMask, segmentOutlinedFigure, maskArea, fillHoles, largestComponent, union } from "./mask";
 import {
   automaticChecks, compareScores, computeAutoMetrics, frameShare, meetsPublishBar, offCenterRatio, pasteOverlap,
-  scoreCandidate, thirdsDistance, type JudgeVerdict
+  scoreCandidate, thirdsDistance, type JudgeVerdict, depthProxyOk, lightCheckPasses, DEPTH_BOTTOM_MARGIN, coherenceGate, depthGate
 } from "./score";
 import { ellipseMask, outlinedBlob, rectMask } from "./testkit";
 
 const goodJudge: JudgeVerdict = {
   normFound: true, bbox: { x0: 0.6, y0: 0.55, x1: 0.8, y1: 0.8 }, facingCamera: false, interacting: true,
-  lightMatch: true, blocksKeyObject: false, flat2dStyle: true, normCount: 1
+  lightMatch: true, blocksKeyObject: false, flat2dStyle: true, normCount: 1,
+  lightLowOrDirectional: true, castShadowVisible: true, onPlannedObject: true, sceneMatchesBrief: true,
+  anatomyIntact: true, nearestToCamera: false
 };
 
 describe("check 1: frame share", () => {
@@ -134,5 +136,110 @@ describe("publish bar and ranking", () => {
     const fivePass = scoreCandidate(metrics, { ...goodJudge, lightMatch: false, interacting: false }, { sceneCarriesPoem: true, normAddsSomething: true });
     const fourPass = scoreCandidate(metrics, { ...goodJudge, lightMatch: false, interacting: false, facingCamera: true }, { sceneCarriesPoem: true, normAddsSomething: true });
     expect([fourPass, best, fivePass].sort(compareScores)).toEqual([best, fivePass, fourPass]);
+  });
+});
+
+/**
+ * The 2026-11-29 redo v1 (portrait/fixtures/2026-11-29-redo-v1.png) scored
+ * 7/7 under round 1 but Russell found: Norm on a third, unplanned boat; the
+ * towed hull drawn as a working ship with a wheelhouse; the antenna orb
+ * detached; no long shadow; Norm the nearest object to the camera. This is
+ * that review, as a judge verdict.
+ */
+const redoV1Judge: JudgeVerdict = {
+  ...goodJudge,
+  bbox: { x0: 0.584, y0: 0.474, x1: 0.84, y1: 0.905 },
+  lightMatch: true,
+  lightLowOrDirectional: true,
+  castShadowVisible: false,
+  onPlannedObject: false,
+  sceneMatchesBrief: false,
+  anatomyIntact: false,
+  nearestToCamera: true
+};
+const redoV1Metrics = { ...computeAutoMetrics(redoV1Judge.bbox, null, null), pasteOverlap: 0.52 };
+const passingSub = { sceneCarriesPoem: true, normAddsSomething: true };
+
+describe("depth proxy", () => {
+  it("fails when Norm's box bottom edge is inside the bottom 12% of the frame", () => {
+    expect(DEPTH_BOTTOM_MARGIN).toBe(0.12);
+    expect(depthProxyOk({ x0: 0.6, y0: 0.5, x1: 0.8, y1: 0.88 })).toBe(true);
+    expect(depthProxyOk({ x0: 0.6, y0: 0.5, x1: 0.8, y1: 0.881 })).toBe(false);
+    expect(depthProxyOk({ x0: 0.6, y0: 0.5, x1: 0.8, y1: 0.7 })).toBe(true);
+    expect(depthProxyOk(redoV1Judge.bbox)).toBe(false);
+    expect(depthProxyOk(null)).toBe(false);
+  });
+
+  it("depth gate needs the proxy AND the judge, unless the shot is a foreground witness", () => {
+    const mid = { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.75, y1: 0.6 } };
+    expect(depthGate(mid, { foregroundWitness: false }).pass).toBe(true);
+    expect(depthGate({ ...mid, nearestToCamera: true }, { foregroundWitness: false }).pass).toBe(false);
+    expect(depthGate({ ...mid, bbox: { ...mid.bbox, y1: 0.95 } }, { foregroundWitness: false }).pass).toBe(false);
+    const waived = depthGate({ ...mid, bbox: { ...mid.bbox, y1: 0.95 }, nearestToCamera: true }, { foregroundWitness: true });
+    expect(waived).toMatchObject({ pass: true, waived: true, proxyOk: false });
+  });
+});
+
+describe("check 6 shadow rule", () => {
+  it("requires a visible cast shadow when the light is low or directional", () => {
+    expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: true, castShadowVisible: false })).toBe(false);
+    expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: true, castShadowVisible: true })).toBe(true);
+    expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: false, castShadowVisible: false })).toBe(true);
+    expect(lightCheckPasses({ lightMatch: false, lightLowOrDirectional: false, castShadowVisible: true })).toBe(false);
+  });
+});
+
+describe("scene-coherence gate", () => {
+  it("fails on an unplanned object, a mismatched scene, broken anatomy or a duplicate Norm", () => {
+    expect(coherenceGate(goodJudge).pass).toBe(true);
+    expect(coherenceGate({ ...goodJudge, onPlannedObject: false }).pass).toBe(false);
+    expect(coherenceGate({ ...goodJudge, sceneMatchesBrief: false }).pass).toBe(false);
+    expect(coherenceGate({ ...goodJudge, anatomyIntact: false }).pass).toBe(false);
+    expect(coherenceGate({ ...goodJudge, normCount: 2 }).pass).toBe(false);
+    expect(coherenceGate({ ...goodJudge, normFound: false }).pass).toBe(false);
+  });
+});
+
+describe("2026-11-29 redo v1 (mocked judge)", () => {
+  const score = scoreCandidate(redoV1Metrics, redoV1Judge, passingSub);
+
+  it("now fails coherence, depth and check 6, so it is not publishable", () => {
+    expect(score.coherence).toMatchObject({ pass: false, onPlannedObject: false, sceneMatchesBrief: false, anatomyIntact: false });
+    expect(score.depth).toMatchObject({ pass: false, proxyOk: false, nearestToCamera: true });
+    expect(score.failed).toContain("lightMatch");
+    expect(score.publishable).toBe(false);
+  });
+
+  it("would still fail even if the judge had called its light and depth fine (coherence alone blocks it)", () => {
+    const s = scoreCandidate(redoV1Metrics, { ...redoV1Judge, castShadowVisible: true, nearestToCamera: false, bbox: { ...redoV1Judge.bbox!, y1: 0.8 } }, passingSub);
+    expect(s.passed).toBe(7);
+    expect(s.depth.pass).toBe(true);
+    expect(s.publishable).toBe(false);
+  });
+
+  it("ranks below a coherent mid-ground 6/7", () => {
+    const coherent = scoreCandidate(
+      computeAutoMetrics({ x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 }, null, null),
+      { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 }, facingCamera: true },
+      passingSub
+    );
+    expect(coherent.passed).toBe(6);
+    expect(coherent.publishable).toBe(true);
+    const incoherent7 = scoreCandidate(redoV1Metrics, { ...redoV1Judge, castShadowVisible: true }, passingSub);
+    expect(incoherent7.passed).toBe(7);
+    expect(compareScores(coherent, incoherent7)).toBeLessThan(0);
+  });
+});
+
+describe("detail-view re-check", () => {
+  it("anatomy and cast shadow must hold in both the full frame and the zoomed crop", () => {
+    const mid = { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 } };
+    const m = computeAutoMetrics(mid.bbox, null, null);
+    expect(scoreCandidate(m, mid, { ...passingSub, detailAnatomyIntact: true, detailCastShadowVisible: true }).publishable).toBe(true);
+    const orb = scoreCandidate(m, mid, { ...passingSub, detailAnatomyIntact: false, detailCastShadowVisible: true });
+    expect(orb.coherence).toMatchObject({ anatomyIntact: false, pass: false });
+    expect(orb.publishable).toBe(false);
+    const shadow = scoreCandidate(m, mid, { ...passingSub, detailAnatomyIntact: true, detailCastShadowVisible: false });
+    expect(shadow.failed).toEqual(["lightMatch"]);
   });
 });

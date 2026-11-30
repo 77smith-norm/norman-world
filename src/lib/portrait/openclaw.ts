@@ -29,9 +29,24 @@ export interface RunResult {
 
 export type Runner = (args: string[], stdin: string | null, timeoutMs: number) => Promise<RunResult>;
 
+/**
+ * The OpenClaw CLI prints nothing under a test runner's env (VITEST*,
+ * NODE_ENV=test), so strip those before spawning it; otherwise a live-judge
+ * test sees exit 0 with empty stdout.
+ */
+export function childEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  const out: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (key.startsWith("VITEST") || key === "TEST") continue;
+    if (key === "NODE_ENV" && value === "test") continue;
+    out[key] = value;
+  }
+  return out;
+}
+
 export const spawnRunner: Runner = (args, stdin, timeoutMs) =>
   new Promise((resolve) => {
-    const child = spawn(openclawBin(), args, { stdio: ["pipe", "pipe", "pipe"] });
+    const child = spawn(openclawBin(), args, { stdio: ["pipe", "pipe", "pipe"], env: childEnv() });
     let stdout = "";
     let stderr = "";
     const timer = setTimeout(() => child.kill("SIGTERM"), timeoutMs);

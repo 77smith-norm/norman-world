@@ -17,6 +17,16 @@ export const STYLE_LEAD =
 export const STYLE_CLOSE =
   "Keep the whole picture, scene and Norm alike, in that same flat 2D illustration style — never photorealistic, never a 3D render, no glossy or plastic shading. Norm stays round, never flattened or stretched. Do not include any text, letters, or words in the image.";
 
+export const ANATOMY_LINE =
+  "Norm's anatomy stays intact: exactly one thin curved antenna rising from the top of his head, with the small golden orb attached at its tip (never floating loose or drawn as a separate light), one round body, two small arms, two small legs.";
+
+function depthLine(plan: PortraitPlan): string {
+  if (plan.shot.foregroundWitness) {
+    return "This shot deliberately places Norm as a small foreground witness at the frame edge, with the scene stretching away beyond him.";
+  }
+  return "Depth: Norm is in the mid-ground, farther from the camera than the nearest scene elements, with water, deck, ground or scene objects between him and the lens and below him in the frame. He is never the nearest object to the camera.";
+}
+
 export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string, feedback: string[] = []): string {
   const b = plan.brief;
   const lines = [
@@ -31,10 +41,13 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     `Light: ${b.light}`,
     `Focal point: ${b.focalPoint}. Keep ${b.keyObject} clearly visible and unobstructed.`,
     "",
-    `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame. Identity: ${normDescription.trim()}`,
-    `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on something solid that belongs to it, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt}. Expression: ${plan.expression} (this overrides his default smile).`,
+    `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame and never more than 10%. Identity: ${normDescription.trim()}`,
+    `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name.`,
+    depthLine(plan),
+    `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
+    ANATOMY_LINE,
     INTEGRATION_BLOCK,
-    "His white body takes on the colour of the scene's light, with a warm rim where the light is behind him and a shadow cast away from the light source.",
+    `His white body takes on the colour of the scene's light (${b.light}), with a warm rim where the light is behind him, and he casts a clearly visible shadow on the surface under him, pointing away from the light; with low or directional light the shadow is long.`,
     STYLE_CLOSE
   ];
   if (feedback.length > 0) {
@@ -59,7 +72,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan): string[]
     notAPaste: `Check 3 (not a paste) failed: Norm copied the reference pose. Draw a new pose: ${plan.facing.prompt}.`,
     notFacing: `Check 4 (facing) failed: Norm looked straight at the camera. Turn him away: ${plan.facing.prompt}, looking toward ${b.focalPoint}.`,
     action: `Check 5 (action) failed: Norm wasn't doing anything. Have him ${plan.action}, physically touching part of the scene.`,
-    lightMatch: `Check 6 (light match) failed: Norm looked flat and pure white. Tint him with the scene light (${b.light}), add rim light, and cast his shadow away from the light.`,
+    lightMatch: `Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (${b.light}), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.`,
     notBlocking: `Check 7 (not blocking) failed: Norm covered ${b.keyObject}. Keep ${b.keyObject} fully visible and move Norm aside.`
   };
   for (const id of score.failed) out.push(messages[id]);
@@ -68,6 +81,18 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan): string[]
   }
   if (!score.subtraction.normAddsSomething) {
     out.push(`Subtraction test (b) failed: the picture lost nothing without Norm. Give him a real part in the story: ${plan.action}.`);
+  }
+  if (!score.coherence.pass) {
+    const parts: string[] = [];
+    if (!score.coherence.onPlannedObject) parts.push(`Norm wasn't where the brief puts him; Norm must ${plan.placement}, not on any other object`);
+    if (!score.coherence.sceneMatchesBrief) parts.push(`the scene's objects didn't match the brief; draw exactly what it describes (${b.keyObject}) and add nothing else`);
+    if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip");
+    out.push(`Scene-coherence gate failed: ${parts.join("; ") || "draw exactly one Norm, on the planned spot"}.`);
+  }
+  if (!score.depth.pass && !score.depth.waived) {
+    out.push(
+      `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground, ${plan.placement}, smaller (about 5–8%), with the scene between him and the camera.`
+    );
   }
   if (!score.singleNorm) out.push("Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm.");
   if (!score.styleOk) out.push("Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills.");
@@ -80,30 +105,51 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     "You are a strict art critic scoring how well a small cartoon character, Norm, is integrated into an illustration.",
     "Norm: a small round white creature with a thick black outline, a thin curved antenna ending in a golden orb, dark eyes, stubby arms and legs.",
     `The picture illustrates this poem: "${b.sentiment}". The poem's key object is: ${b.keyObject}.`,
-    "Answer only about what is actually visible. Reply with ONLY one JSON object, no prose, with exactly these keys:",
-    '{"norm_found": boolean, "bbox": [x0, y0, x1, y1], "facing_camera": boolean, "interacting": boolean, "light_match": boolean, "blocks_key_object": boolean, "flat_2d_style": boolean, "norm_count": integer, "notes": string}',
+    `The planned scene (without Norm): ${b.setting}`,
+    `The planned light: ${b.light}`,
+    `The planned placement: Norm ${plan.placement}.`,
+    "Answer only about what is actually visible. Be strict: when in doubt, answer the way that fails. Reply with ONLY one JSON object, no prose, with exactly these keys:",
+    '{"norm_found": boolean, "bbox": [x0, y0, x1, y1], "facing_camera": boolean, "interacting": boolean, "light_match": boolean, "light_low_or_directional": boolean, "cast_shadow_visible": boolean, "blocks_key_object": boolean, "flat_2d_style": boolean, "norm_count": integer, "on_planned_object": boolean, "scene_matches_brief": boolean, "anatomy_intact": boolean, "nearest_to_camera": boolean, "coherence_notes": string, "notes": string}',
     "- bbox: Norm's tight bounding box including his antenna, integers 0-1000, origin top-left; [0,0,0,0] if not found.",
     "- facing_camera: true if Norm's face looks straight at the viewer.",
     "- norm_count: how many Norm figures appear in the image (0, 1, 2, ...).",
     "- interacting: true if Norm touches, holds, sits on, leans on or clearly does something with part of the scene (merely standing and posing is false).",
-    "- light_match: true only if Norm's whites are tinted by the scene's light colour AND his shadow falls in the direction the scene's light implies.",
+    "- light_match: true only if Norm's whites are tinted by the scene's light colour AND any shadow he casts falls in the direction the scene's light implies.",
+    "- light_low_or_directional: true if the scene's light is low or clearly directional (sunset, sunrise, a lamp, a spotlight, strong sun from one side).",
+    "- cast_shadow_visible: true only if you can see a distinct shadow cast by Norm on a surface (deck, ground, water), not just shading on his body.",
+    "- on_planned_object: true only if Norm is physically on, or touching, the object/part named in the planned placement. false if he is on a different object, an extra object not in the plan, or floating.",
+    "- scene_matches_brief: true only if the scene's key objects match the planned scene in kind, condition and count (e.g. a rusted derelict hull is not a working ship with a wheelhouse; one tug means one tug), and there are no extra major objects that compete with them.",
+    "- anatomy_intact: true only if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole (no detached or floating orb, no second antenna, no missing or extra limbs).",
+    "- nearest_to_camera: true if Norm is the nearest major object to the camera (closer than every other significant scene element), i.e. he sits in the foreground rather than the mid-ground.",
+    "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
     "- flat_2d_style: true only if the WHOLE image, background included, is a flat 2D illustration with outlines and flat fills; false if the scene is photorealistic, photographic or 3D-rendered, even when Norm himself is drawn flat.",
     "- notes: one short sentence."
   ].join("\n");
 }
 
-export function buildSubtractionPrompt(plan: PortraitPlan): string {
+export function buildSubtractionPrompt(plan: PortraitPlan, withDetail = false): string {
   const b = plan.brief;
-  return [
-    "Two images are attached. Image 1 is an illustration. Image 2 is the same illustration with the small white character (Norm) roughly erased.",
+  const lines = [
+    withDetail
+      ? "Three images are attached. Image 1 is an illustration. Image 2 is the same illustration with the small white character (Norm) roughly erased. Image 3 is a zoomed crop of image 1 around Norm and the surface below him."
+      : "Two images are attached. Image 1 is an illustration. Image 2 is the same illustration with the small white character (Norm) roughly erased.",
     `The illustration is meant to carry this poem: "${b.sentiment}" (key object: ${b.keyObject}).`,
     "Reply with ONLY one JSON object, no prose:",
-    '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "notes": string}',
+    withDetail
+      ? '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "detail_anatomy_intact": boolean, "detail_cast_shadow_visible": boolean, "notes": string}'
+      : '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "notes": string}',
     "- scene_carries_poem: in image 2 (Norm erased), does the scene alone still clearly convey the poem?",
-    "- norm_adds_something: comparing image 1 with image 2, does image 1 gain something real from Norm (story, emotion, scale, a point of view)? false if Norm is a distraction or the poem reads better without him.",
-    "- notes: one short sentence."
-  ].join("\n");
+    "- norm_adds_something: comparing image 1 with image 2, does image 1 gain something real from Norm (story, emotion, scale, a point of view)? false if Norm is a distraction or the poem reads better without him."
+  ];
+  if (withDetail) {
+    lines.push(
+      "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false if the orb looks detached, the antenna is missing or doubled, or limbs are broken or extra.",
+      "- detail_cast_shadow_visible: in image 3, can you see a distinct shadow that Norm casts onto the surface he is on or beside (not just shading on his body)?"
+    );
+  }
+  lines.push("- notes: one short sentence.");
+  return lines.join("\n");
 }
 
 /** Extract the first JSON object from a model reply (tolerates code fences and prose). */
@@ -135,6 +181,14 @@ function bool(v: unknown, key: string): boolean {
   throw new Error(`judge reply: ${key} must be boolean`);
 }
 
+/** Missing/unknown gate answers default to the failing value, so a terse judge can't wave an image through. */
+function optBool(v: unknown, fallback: boolean): boolean {
+  if (typeof v === "boolean") return v;
+  if (v === "true" || v === "yes") return true;
+  if (v === "false" || v === "no") return false;
+  return fallback;
+}
+
 export function parseBox(v: unknown): Box | null {
   if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   const [x0, y0, x1, y1] = (v as number[]).map((n) => Math.min(1000, Math.max(0, n)) / 1000);
@@ -154,6 +208,13 @@ export function parseJudgeReply(text: string): JudgeVerdict {
     lightMatch: bool(o.light_match, "light_match"),
     blocksKeyObject: bool(o.blocks_key_object, "blocks_key_object"),
     flat2dStyle: bool(o.flat_2d_style, "flat_2d_style"),
+    lightLowOrDirectional: optBool(o.light_low_or_directional, false),
+    castShadowVisible: optBool(o.cast_shadow_visible, false),
+    onPlannedObject: optBool(o.on_planned_object, false),
+    sceneMatchesBrief: optBool(o.scene_matches_brief, false),
+    anatomyIntact: optBool(o.anatomy_intact, false),
+    nearestToCamera: optBool(o.nearest_to_camera, true),
+    coherenceNotes: typeof o.coherence_notes === "string" ? o.coherence_notes : undefined,
     normCount: typeof o.norm_count === "number" && Number.isFinite(o.norm_count) ? Math.max(0, Math.round(o.norm_count)) : normFound ? 1 : 0,
     notes: typeof o.notes === "string" ? o.notes : undefined
   };
@@ -161,9 +222,12 @@ export function parseJudgeReply(text: string): JudgeVerdict {
 
 export function parseSubtractionReply(text: string): SubtractionVerdict {
   const o = extractJsonObject(text);
-  return {
+  const out: SubtractionVerdict = {
     sceneCarriesPoem: bool(o.scene_carries_poem, "scene_carries_poem"),
     normAddsSomething: bool(o.norm_adds_something, "norm_adds_something"),
     notes: typeof o.notes === "string" ? o.notes : undefined
   };
+  if ("detail_anatomy_intact" in o) out.detailAnatomyIntact = optBool(o.detail_anatomy_intact, false);
+  if ("detail_cast_shadow_visible" in o) out.detailCastShadowVisible = optBool(o.detail_cast_shadow_visible, false);
+  return out;
 }

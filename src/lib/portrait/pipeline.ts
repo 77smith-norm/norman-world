@@ -2,7 +2,8 @@
  * Generate → score → keep the best, with bounded regeneration.
  *
  * Round 1 generates `initialCount` candidates from the character sheet. Each
- * candidate gets one vision-judge call (bbox + checks 4–7 + style), automatic
+ * candidate gets one vision-judge call (bbox + checks 4–7 + style, coherence
+ * and depth gates), automatic
  * checks 1–3 from the bbox and outline segmentation, and one subtraction call
  * (original + Norm-erased copy). If none meets the publish bar, the next
  * round regenerates `retryCount` candidates with feedback naming the best
@@ -30,6 +31,8 @@ export interface ScoringTools {
   /** Segment Norm inside the (padded) box; null if the crop can't be read. */
   segment(file: string, box: Box): Promise<FigureMasks | null>;
   erase(file: string, box: Box, outFile: string): Promise<void>;
+  /** Optional zoomed detail view of Norm and the surface under him (anatomy + shadow re-check). */
+  crop?(file: string, box: Box, outFile: string): Promise<void>;
   reference: FigureMasks;
 }
 
@@ -107,15 +110,21 @@ async function scoreOne(
       figure = await deps.tools.segment(file, verdict.bbox);
       const erased = file.replace(/(\.[a-z]+)?$/i, ".erased.png");
       await deps.tools.erase(file, verdict.bbox, erased);
+      const files = [file, erased];
+      if (deps.tools.crop) {
+        const detail = file.replace(/(\.[a-z]+)?$/i, ".detail.png");
+        await deps.tools.crop(file, verdict.bbox, detail);
+        files.push(detail);
+      }
       calls.visionCalls++;
-      const subReply = await deps.judge.ask({ prompt: buildSubtractionPrompt(plan), files: [file, erased] });
+      const subReply = await deps.judge.ask({ prompt: buildSubtractionPrompt(plan, files.length === 3), files });
       subtraction = parseSubtractionReply(subReply.text);
       record.subtraction = { ...subtraction, model: subReply.model };
     } else {
       record.subtraction = subtraction;
     }
     const metrics = computeAutoMetrics(verdict.bbox, figure, deps.tools.reference);
-    record.score = scoreCandidate(metrics, verdict, subtraction);
+    record.score = scoreCandidate(metrics, verdict, subtraction, { foregroundWitness: Boolean(plan.shot.foregroundWitness) });
   } catch (error) {
     record.error = error instanceof Error ? error.message : String(error);
   }
@@ -196,6 +205,8 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
     if (!chosen.score.subtraction.pass) parts.push("subtraction test");
     if (!chosen.score.styleOk) parts.push("style");
     if (!chosen.score.singleNorm) parts.push("single Norm");
+    if (!chosen.score.coherence.pass) parts.push("scene coherence");
+    if (!chosen.score.depth.pass) parts.push("depth");
     flagReason = `best candidate missed the publish bar: ${chosen.score.passed}/7; failed ${parts.join(", ")}`;
   }
   return {

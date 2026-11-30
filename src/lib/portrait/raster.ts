@@ -84,3 +84,27 @@ export async function writeErased(file: string, box: Box, outFile: string): Prom
 export async function writePng(file: string, outFile: string): Promise<void> {
   await sharp(file).png().toFile(outFile);
 }
+
+/**
+ * The detail view for the judge: Norm's box widened 60% each side, 30% above
+ * and 90% below (so the shadow under him is in frame), upscaled to `side`.
+ */
+export function detailBox(box: Box): Box {
+  const w = box.x1 - box.x0;
+  const h = box.y1 - box.y0;
+  return {
+    x0: Math.max(0, box.x0 - w * 0.6),
+    y0: Math.max(0, box.y0 - h * 0.3),
+    x1: Math.min(1, box.x1 + w * 0.6),
+    y1: Math.min(1, box.y1 + h * 0.9)
+  };
+}
+
+export async function writeCrop(file: string, box: Box, outFile: string, side = 512): Promise<void> {
+  const size = await imageSize(file);
+  const left = Math.max(0, Math.floor(box.x0 * size.width));
+  const top = Math.max(0, Math.floor(box.y0 * size.height));
+  const width = Math.max(1, Math.min(size.width - left, Math.ceil((box.x1 - box.x0) * size.width)));
+  const height = Math.max(1, Math.min(size.height - top, Math.ceil((box.y1 - box.y0) * size.height)));
+  await sharp(file).extract({ left, top, width, height }).resize({ width: side, height: side, fit: "inside", kernel: "lanczos3" }).png().toFile(outFile);
+}
