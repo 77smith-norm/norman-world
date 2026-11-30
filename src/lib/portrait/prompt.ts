@@ -24,7 +24,7 @@ function depthLine(plan: PortraitPlan): string {
   if (plan.shot.foregroundWitness) {
     return "This shot deliberately places Norm as a small foreground witness at the frame edge, with the scene stretching away beyond him.";
   }
-  return "Depth: Norm is in the mid-ground, farther from the camera than the nearest scene elements, with water, deck, ground or scene objects between him and the lens and below him in the frame. He is never the nearest object to the camera.";
+  return "Depth: Norm is in the mid-ground, at the same distance as the scene object he is on. The camera floats in the scene's open foreground (over water, ground or air): it is never mounted on a deck, dock, vessel or structure, the bottom edge of the frame shows only that open foreground, and nothing is beneath Norm but the object named in his placement. He is never the nearest object to the camera.";
 }
 
 export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string, feedback: string[] = []): string {
@@ -42,7 +42,7 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     `Focal point: ${b.focalPoint}. Keep ${b.keyObject} clearly visible and unobstructed.`,
     "",
     `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame and never more than 10%. Identity: ${normDescription.trim()}`,
-    `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name.`,
+    `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name. The foreground stays empty of platforms: no deck, dock, railing or boat edge beneath or in front of him. The whole scene fits inside the frame at once: every object the scene names is fully visible, including the entire object Norm sits on — Norm and that object are inside the picture together, never the platform the camera rests on.`,
     depthLine(plan),
     `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
     ANATOMY_LINE,
