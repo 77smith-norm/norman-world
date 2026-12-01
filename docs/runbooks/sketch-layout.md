@@ -124,3 +124,29 @@ Any file printed here is missing a `.parent(...)` call and is suspect.
 - **Canvas is parented but still appears in the wrong place.** Confirm the page has `<div id="sketch-container">` (or `canvas-container`) — the .parent call needs a real mount element. If both are present and it still misbehaves, check `style.css` rules for `#sketch-container` / `#canvas-container` near `style.css:236` and confirm the section CSS has not been overridden.
 - **Sketch uses p5 instance mode (`new p5(fn, 'sketch-container')`).** The validator accepts this. If you switch a sketch to instance mode, make sure the mount-id string is still `sketch-container`.
 - **Page works locally but flagged by validator.** Look for a non-empty body inside `<div id="sketch-container">…</div>` — the validator expects the div to be empty (only whitespace between the open and close tags). p5.js appends the canvas at runtime; any static content inside the div will throw off the regex. Match the template exactly.
+
+## Second break mode: the page scroll-locks on touch devices (2026-12-01)
+
+Symptom: the entry page loads and the sketch animates, but on a phone the
+page stops scrolling once the canvas is on screen — the whole page feels
+frozen even though nothing has crashed.
+
+Root cause: in p5 global mode, returning `false` from `touchStarted()`
+(or `touchMoved()` / `touchEnded()`) makes p5 `preventDefault()` the
+touch, which cancels the browser's scroll gesture. Entry sketches use a
+`windowWidth` × `windowHeight` canvas, so once it fills the screen every
+scroll attempt starts on the canvas and is swallowed. Desktop browsers
+never see it (wheel scrolling is not a touch event), which is how it
+shipped unnoticed. First hit: `js/2026-11-30.js`, reported by Russell
+2026-12-01; many older sketches carry the same `return false` and are
+suspect on touch even though they were never reported.
+
+Rule for every new sketch:
+
+- Never `return false` from a touch handler. A tap may still trigger the
+  sketch's click behaviour (call the same code `mousePressed()` runs).
+- In `setup()`, right after `.parent('sketch-container')`, set
+  `cnv.style('touch-action', 'pan-y')` so vertical scroll gestures that
+  begin on the canvas scroll the page.
+
+Fixed 2026-12-01 in `js/2026-11-30.js` (both halves of the rule applied).

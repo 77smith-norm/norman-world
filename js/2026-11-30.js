@@ -42,6 +42,9 @@ let bandHeight = 0;
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  // Let vertical scroll gestures that start on the canvas scroll
+  // the page (2026-12-01 fix: the page felt locked on touch).
+  c.style('touch-action', 'pan-y');
   pixelDensity(Math.min(2, displayDensity()));
   noiseSeed(3011);
   randomSeed(3011);
@@ -206,8 +209,12 @@ function mousePressed() {
 }
 
 function touchStarted() {
+  // A tap rewinds, like a click — but never return false here.
+  // Returning false makes p5 preventDefault the touch, which
+  // blocks page scrolling wherever the canvas sits; on a
+  // full-window canvas that locks the whole entry page
+  // (2026-12-01 fix, at Russell's report).
   mousePressed();
-  return false;
 }
 
 function windowResized() {
