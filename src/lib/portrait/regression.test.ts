@@ -1,6 +1,6 @@
 /**
  * Regression: the real scorer (sharp decode + outline segmentation + checks
- * 1–3 + the depth proxy) on the published 2026-11-29 portrait, where Norm
+ * 1–3 + the depth proxy) on the originally published 2026-11-29 portrait (preserved as a fixture after the 2026-11-30 round-2 re-run replaced it), where Norm
  * was norm.png pasted front-and-centre at ~half the frame, and on redo v1
  * from the first 2026-11-30 live dry run (7/7 under round 1, rejected by
  * Russell: wrong boat, detached orb, no shadow, Norm nearest the camera).
@@ -25,15 +25,15 @@ async function autoChecks(file: string, bbox: Box) {
 }
 
 describe("2026-11-29 regression", () => {
-  it("the published 11/29 portrait fails checks 1, 2 and 3", async () => {
-    const { metrics, checks } = await autoChecks("images/2026-11-29-norm.png", box([152, 108, 850, 900]));
+  it("the original published 11/29 portrait (round 1) fails checks 1, 2 and 3", async () => {
+    const { metrics, checks } = await autoChecks("portrait/fixtures/2026-11-29-published-round1.png", box([152, 108, 850, 900]));
     expect(checks.map((c) => [c.number, c.pass])).toEqual([[1, false], [2, false], [3, false]]);
     expect(metrics.frameShare).toBeGreaterThan(0.4);
     expect(metrics.offCenter).toBeLessThan(0.05);
     expect(metrics.pasteOverlap).toBeGreaterThan(0.75);
   });
 
-  it("the published 11/29 portrait also fails the depth proxy", () => {
+  it("the original published 11/29 portrait also fails the depth proxy", () => {
     expect(depthProxyOk(box([152, 108, 850, 900]))).toBe(false);
   });
 
