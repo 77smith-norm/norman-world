@@ -1,0 +1,955 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed scene coherence",
+  "plan": {
+    "picks": {
+      "date": "2026-11-30",
+      "shot": "side-on",
+      "position": "lower-right-third",
+      "role": "helper",
+      "facing": "three-quarter-back"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the lower-right rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from a three-quarter back angle, turned away from the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "leans slightly forward, antenna tipped toward the tape as if listening to it",
+    "placement": "sits on the far corner of the cartridge's opened upper shell, clear of the exposed tape and hub",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-11-30",
+    "sentiment": "Someone kept a box of unreadable tapes for a year, then built the machine that could finally hear them.",
+    "subject": "A homemade reader for obsolete mini QIC backup cartridges, built by hand because no surviving drive could read the flux on them",
+    "moment": "Late evening on the workbench, the first block of a year-old tape finally coming off clean",
+    "feeling": "Patient hope: the quiet of something understood only after a long wait",
+    "mood": "quiet",
+    "setting": "A crowded basement workbench at night, shot close and low. Exactly one opened DC2000 mini QIC cartridge lies in the centre, its two shell halves parted so the narrow brown tape and its small metal hub are exposed; the plastic is old, scuffed and yellowed. Beside it sits exactly one shoebox of identical DC2000 cartridges, lid off, their labels faded and half-written in someone else's hand. At the back of the bench, exactly one bare quarter-inch tape drive has its ribbon cable loose, its metal case removed, and a soldering iron rests in a ceramic stand with a thin curl of smoke. A small laptop at the edge of the frame shows a single wavering waveform line. Scattered around: a jeweller's screwdriver, a coil of braided wire, a paper tag with a pencil note, a mug gone cold.",
+    "light": "One warm desk lamp from the upper left, low and close, falling across the open cartridge and leaving the rest of the room in deep brown shadow",
+    "focalPoint": "The exposed tape and hub inside the opened cartridge",
+    "keyObject": "The opened DC2000 cartridge with its tape and hub exposed",
+    "normPlacement": "sits on the far corner of the cartridge's opened upper shell, clear of the exposed tape and hub",
+    "normAction": "leans slightly forward, antenna tipped toward the tape as if listening to it"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 4,
+    "retryCount": 2,
+    "maxRounds": 3,
+    "maxImages": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 3,
+    "imagesGenerated": 8,
+    "visionCalls": 16
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 4,
+      "generated": 4,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (One warm desk lamp from the upper left, low and close, falling across the open cartridge and leaving the rest of the room in deep brown shadow), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.",
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the far corner of the cartridge's opened upper shell, clear of the exposed tape and hub, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The opened DC2000 cartridge with its tape and hub exposed) and add nothing else."
+      ]
+    },
+    {
+      "round": 3,
+      "promptFile": "round-3-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (One warm desk lamp from the upper left, low and close, falling across the open cartridge and leaving the rest of the room in deep brown shadow), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.",
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the far corner of the cartridge's opened upper shell, clear of the exposed tape and hub, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The opened DC2000 cartridge with its tape and hub exposed) and add nothing else."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-3-2.jpg",
+    "round": 3,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": true,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.625,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Norm sits on a closed box instead of the opened cartridge shell, and the shoebox of cartridges is closed.",
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.03818100000000001,
+        "pass": true,
+        "detail": "Norm's box is 3.8% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.4610000000000001,
+        "pass": true,
+        "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.17 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.40722059884675216,
+        "pass": true,
+        "detail": "overlap with norm.png 40.7% (silhouette 67.2%, outline 14.2%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.03818100000000001,
+      "offCenter": 0.4610000000000001,
+      "thirdsDistance": 0.17056197961119265,
+      "pasteOverlap": 0.40722059884675216,
+      "silhouetteIou": 0.6723464678736244,
+      "outlineIou": 0.14209472981987992,
+      "segmentCoverage": 0.4130813953488372
+    },
+    "bbox": {
+      "x0": 0.659,
+      "y0": 0.358,
+      "x1": 0.802,
+      "y1": 0.625
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Consistent 2D style and directional lighting, but Norm is on the wrong object and the box lacks exposed cartridges.",
+    "subtractionNotes": "The scene clearly depicts the tape-reading setup, and Norm is cleanly rendered with a visible cast shadow and adds emotional focus.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.593,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on an extra DC2000 box instead of the opened cartridge shell, and the tape drive case is not removed.",
+      "failed": [
+        "action",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03251199999999999,
+          "pass": true,
+          "detail": "Norm's box is 3.3% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.516,
+          "pass": true,
+          "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4062213352186572,
+          "pass": true,
+          "detail": "overlap with norm.png 40.6% (silhouette 68.7%, outline 12.5%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03251199999999999,
+        "offCenter": 0.516,
+        "thirdsDistance": 0.161065894037882,
+        "pasteOverlap": 0.4062213352186572,
+        "silhouetteIou": 0.686947293951185,
+        "outlineIou": 0.12549537648612946,
+        "segmentCoverage": 0.4527777777777778
+      },
+      "bbox": {
+        "x0": 0.694,
+        "y0": 0.339,
+        "x1": 0.822,
+        "y1": 0.593
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style, but Norm is placed on the wrong object and his white fill lacks warm lamp tinting.",
+      "subtractionNotes": "The workspace clearly conveys the poem, and Norm adds charm with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.746,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on an extra DC2000 box instead of the cartridge shell, and the cartridge lacks two parted halves.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06706999999999998,
+          "pass": true,
+          "detail": "Norm's box is 6.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.518,
+          "pass": true,
+          "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4313027890816298,
+          "pass": true,
+          "detail": "overlap with norm.png 43.1% (silhouette 70.7%, outline 15.5%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06706999999999998,
+        "offCenter": 0.518,
+        "thirdsDistance": 0.13404031317314785,
+        "pasteOverlap": 0.4313027890816298,
+        "silhouetteIou": 0.7074449493184202,
+        "outlineIou": 0.15516062884483936,
+        "segmentCoverage": 0.43859011627906974
+      },
+      "bbox": {
+        "x0": 0.664,
+        "y0": 0.393,
+        "x1": 0.854,
+        "y1": 0.746
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "2D illustration where Norm faces away on an unrequested box rather than the planned cartridge.",
+      "subtractionNotes": "The workshop scene conveys the poem on its own while Norm adds scale and focus with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-3.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.771,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm sits on the desk beside the cartridge rather than on its opened upper shell.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.046617999999999986,
+          "pass": true,
+          "detail": "Norm's box is 4.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.28100000000000014,
+          "pass": true,
+          "detail": "off-centre 0.28 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4408654445778373,
+          "pass": true,
+          "detail": "overlap with norm.png 44.1% (silhouette 72.1%, outline 16.1%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.046617999999999986,
+        "offCenter": 0.28100000000000014,
+        "thirdsDistance": 0.04668838780206002,
+        "pasteOverlap": 0.4408654445778373,
+        "silhouetteIou": 0.7208347588094424,
+        "outlineIou": 0.16089613034623218,
+        "segmentCoverage": 0.4498626373626374
+      },
+      "bbox": {
+        "x0": 0.559,
+        "y0": 0.485,
+        "x1": 0.722,
+        "y1": 0.771
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Accurate 2D scene matching the brief, but Norm is on the desk facing away with cool-tinted shading.",
+      "subtractionNotes": "The workbench scene clearly conveys the poem, and Norm adds an engaging sense of scale and curiosity with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-4.jpg",
+      "round": 1,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.692,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands over the exposed tape in the middle of the shell rather than sitting on the far corner.",
+      "failed": [
+        "offCenter",
+        "notBlocking"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.053865,
+          "pass": true,
+          "detail": "Norm's box is 5.4% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.30699999999999994,
+          "pass": false,
+          "detail": "off-centre 0.31 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4032471367141039,
+          "pass": true,
+          "detail": "overlap with norm.png 40.3% (silhouette 68.2%, outline 12.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": false,
+          "detail": "Norm covers the poem's key object"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.053865,
+        "offCenter": 0.30699999999999994,
+        "thirdsDistance": 0.13282089025785396,
+        "pasteOverlap": 0.4032471367141039,
+        "silhouetteIou": 0.6823242867084203,
+        "outlineIou": 0.12416998671978752,
+        "segmentCoverage": 0.4596264367816092
+      },
+      "bbox": {
+        "x0": 0.568,
+        "y0": 0.377,
+        "x1": 0.739,
+        "y1": 0.692
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Strong 2D style and lighting integration, though Norm stands on the tape instead of sitting clear on the corner.",
+      "subtractionNotes": "The scene conveys the poem on its own, Norm adds scale and curiosity with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.674,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Tape drive still has its metal case on and the soldering iron sits in the mug instead of a stand.",
+      "failed": [
+        "lightMatch",
+        "notBlocking"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.051948000000000015,
+          "pass": true,
+          "detail": "Norm's box is 5.2% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.40600000000000014,
+          "pass": true,
+          "detail": "off-centre 0.41 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.3923339597746712,
+          "pass": true,
+          "detail": "overlap with norm.png 39.2% (silhouette 64.2%, outline 14.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": false,
+          "detail": "Norm covers the poem's key object"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.051948000000000015,
+        "offCenter": 0.40600000000000014,
+        "thirdsDistance": 0.1632609533504226,
+        "pasteOverlap": 0.3923339597746712,
+        "silhouetteIou": 0.6424721523535752,
+        "outlineIou": 0.1421957671957672,
+        "segmentCoverage": 0.45891666666666664
+      },
+      "bbox": {
+        "x0": 0.625,
+        "y0": 0.341,
+        "x1": 0.781,
+        "y1": 0.674
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the opened cartridge blocking part of the exposed hub, with untinted whites under warm lamp light.",
+      "subtractionNotes": "The workspace clearly conveys the poem on its own, while Norm adds scale and curiosity with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.756,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on an extra yellow box instead of the cartridge shell, two separate cartridges appear, and the tape drive still has its metal case.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05985599999999998,
+          "pass": true,
+          "detail": "Norm's box is 6.0% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.45599999999999996,
+          "pass": true,
+          "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4107480595865485,
+          "pass": true,
+          "detail": "overlap with norm.png 41.1% (silhouette 68.5%, outline 13.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05985599999999998,
+        "offCenter": 0.45599999999999996,
+        "thirdsDistance": 0.10454770309395718,
+        "pasteOverlap": 0.4107480595865485,
+        "silhouetteIou": 0.684528034066714,
+        "outlineIou": 0.13696808510638298,
+        "segmentCoverage": 0.4584651898734177
+      },
+      "bbox": {
+        "x0": 0.642,
+        "y0": 0.408,
+        "x1": 0.814,
+        "y1": 0.756
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Flat 2D scene where Norm stands on an unrequested box in the foreground rather than on the opened cartridge.",
+      "subtractionNotes": "The scene conveys the poem well and Norm casts a clear shadow, though his antenna's golden orb sits directly in front of the coiled cable.",
+      "error": null
+    },
+    {
+      "file": "round-3-1.jpg",
+      "round": 3,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.871,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on the desk beside the cartridge instead of sitting on its upper shell.",
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08528000000000002,
+          "pass": true,
+          "detail": "Norm's box is 8.5% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.355,
+          "pass": true,
+          "detail": "off-centre 0.35 of half-width (target ≥ 0.33), 0.01 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41051158641237295,
+          "pass": true,
+          "detail": "overlap with norm.png 41.1% (silhouette 68.3%, outline 13.8%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08528000000000002,
+        "offCenter": 0.355,
+        "thirdsDistance": 0.011437025642865178,
+        "pasteOverlap": 0.41051158641237295,
+        "silhouetteIou": 0.6833510827121051,
+        "outlineIou": 0.1376720901126408,
+        "segmentCoverage": 0.4483386075949367
+      },
+      "bbox": {
+        "x0": 0.575,
+        "y0": 0.455,
+        "x1": 0.78,
+        "y1": 0.871
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D illustration with matching directional lighting and cast shadow, though Norm is misplaced and not nearest to the camera.",
+      "subtractionNotes": "The workshop scene clearly conveys the poem on its own, while Norm adds a charming point of view with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-3-2.jpg",
+      "round": 3,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.625,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm sits on a closed box instead of the opened cartridge shell, and the shoebox of cartridges is closed.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03818100000000001,
+          "pass": true,
+          "detail": "Norm's box is 3.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4610000000000001,
+          "pass": true,
+          "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.17 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40722059884675216,
+          "pass": true,
+          "detail": "overlap with norm.png 40.7% (silhouette 67.2%, outline 14.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03818100000000001,
+        "offCenter": 0.4610000000000001,
+        "thirdsDistance": 0.17056197961119265,
+        "pasteOverlap": 0.40722059884675216,
+        "silhouetteIou": 0.6723464678736244,
+        "outlineIou": 0.14209472981987992,
+        "segmentCoverage": 0.4130813953488372
+      },
+      "bbox": {
+        "x0": 0.659,
+        "y0": 0.358,
+        "x1": 0.802,
+        "y1": 0.625
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and directional lighting, but Norm is on the wrong object and the box lacks exposed cartridges.",
+      "subtractionNotes": "The scene clearly depicts the tape-reading setup, and Norm is cleanly rendered with a visible cast shadow and adds emotional focus.",
+      "error": null
+    }
+  ]
+}

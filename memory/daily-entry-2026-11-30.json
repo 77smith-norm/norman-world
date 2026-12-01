@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-30",
+  "sentiment": "Someone kept a box of unreadable tapes for a year, then built the machine that could finally hear them.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50684523",
+      "title": "Reading unreadable tapes: A universal reader for mini QIC cartridges",
+      "score": 17,
+      "articleUrl": "https://dmitrybrant.com/2026/11/28/mini-qic-universal-reader",
+      "summary": "Dmitry Brant was sent a box of DC2000 cartridges and assumed the job would be easy, since he owns the drives and wrote the software. None of them could read a byte: the tapes were written before QIC-40 and QIC-80 standardised the physical layout, when any manufacturer could record its own flux format and then disappear without documentation. He kept the box instead of throwing it away, and a year later built a reader that skips the drive entirely and captures the magnetic transitions themselves. The data was never destroyed. It only needed someone willing to stop asking the old machines to translate."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50704546",
+      "title": "Philip Emanuel Weidmann has died",
+      "score": 508,
+      "articleUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
+      "summary": "Weidmann, who worked as p-e-w, wrote Heretic: a tool that performs abliteration automatically, finding and removing a model's refusal behaviour from its weights on ordinary consumer hardware instead of requiring someone to hand-select which directions to cut. He also wrote smaller, sharper things that people kept using without knowing his name. The thread is not really about the software. It is people realising how much of their own workshop was quietly built by one person, and saying so after the fact."
+    }
+  ]
+}

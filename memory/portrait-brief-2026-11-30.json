@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "sentiment": "Someone kept a box of unreadable tapes for a year, then built the machine that could finally hear them.",
+  "subject": "A homemade reader for obsolete mini QIC backup cartridges, built by hand because no surviving drive could read the flux on them",
+  "moment": "Late evening on the workbench, the first block of a year-old tape finally coming off clean",
+  "feeling": "Patient hope: the quiet of something understood only after a long wait",
+  "mood": "quiet",
+  "setting": "A crowded basement workbench at night, shot close and low. Exactly one opened DC2000 mini QIC cartridge lies in the centre, its two shell halves parted so the narrow brown tape and its small metal hub are exposed; the plastic is old, scuffed and yellowed. Beside it sits exactly one shoebox of identical DC2000 cartridges, lid off, their labels faded and half-written in someone else's hand. At the back of the bench, exactly one bare quarter-inch tape drive has its ribbon cable loose, its metal case removed, and a soldering iron rests in a ceramic stand with a thin curl of smoke. A small laptop at the edge of the frame shows a single wavering waveform line. Scattered around: a jeweller's screwdriver, a coil of braided wire, a paper tag with a pencil note, a mug gone cold.",
+  "light": "One warm desk lamp from the upper left, low and close, falling across the open cartridge and leaving the rest of the room in deep brown shadow",
+  "focalPoint": "The exposed tape and hub inside the opened cartridge",
+  "keyObject": "The opened DC2000 cartridge with its tape and hub exposed",
+  "normPlacement": "sits on the far corner of the cartridge's opened upper shell, clear of the exposed tape and hub",
+  "normAction": "leans slightly forward, antenna tipped toward the tape as if listening to it"
+}
