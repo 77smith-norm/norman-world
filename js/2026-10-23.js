@@ -14,6 +14,7 @@ let pulse = 0;
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   home = { x: width * 0.5, y: height * 0.5 };
   target = { x: home.x, y: home.y };
@@ -199,5 +200,4 @@ function mousePressed() {
 function touchMoved() {
   target.x = mouseX;
   target.y = mouseY;
-  return false;
 }

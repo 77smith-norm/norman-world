@@ -25,6 +25,7 @@ const AMBER = [236, 198, 142];
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(Math.min(2, displayDensity()));
   noStroke();
   seedWall();
@@ -270,7 +271,6 @@ function mousePressed() {
 
 function touchStarted() {
   cutHere();
-  return false;
 }
 
 function windowResized() {

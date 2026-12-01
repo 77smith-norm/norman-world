@@ -178,7 +178,37 @@ export function validateEntrySketch(jsSource: string, slug: string, mountIds: re
     });
   }
 
+  const blockingHandlers = touchHandlersReturningFalse(code);
+  if (blockingHandlers.length > 0) {
+    errors.push({
+      file: sketchFile,
+      message: `A p5 touch handler returns false (${formatList(blockingHandlers)}) — p5 then preventDefault()s the touch, cancelling page scrolling; on the full-window entry canvas that locks the page on phones. Run the click behaviour and return nothing, and set the canvas to touch-action: pan-y (docs/runbooks/sketch-layout.md)`
+    });
+  }
+
   return errors;
+}
+
+// p5 calls preventDefault on a touch event when the matching touch handler
+// returns false, which swallows the browser's scroll gesture.
+function touchHandlersReturningFalse(code: string): string[] {
+  const names: string[] = [];
+  const re = /function\s+(touch[A-Za-z]*)\s*\([^)]*\)\s*\{/g;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(code)) !== null) {
+    const braceStart = code.indexOf("{", match.index + match[0].length - 1);
+    let depth = 0;
+    let end = braceStart;
+    for (; end < code.length; end += 1) {
+      if (code[end] === "{") depth += 1;
+      else if (code[end] === "}") {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+    }
+    if (/\breturn\s+false\b/.test(code.slice(braceStart, end + 1))) names.push(match[1]);
+  }
+  return names;
 }
 
 function collectMountIds(sketchSectionHtml: string): string[] {

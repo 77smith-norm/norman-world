@@ -25,6 +25,7 @@ const CYCLE = 620; // frames between automatic ground stops
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(Math.min(2, displayDensity()));
   noStroke();
   seedTracks();
@@ -165,12 +166,10 @@ function mouseReleased() {
 
 function touchStarted() {
   holdWanted = true;
-  return false;
 }
 
 function touchEnded() {
   holdWanted = false;
-  return false;
 }
 
 function windowResized() {

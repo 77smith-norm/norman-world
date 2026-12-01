@@ -27,6 +27,7 @@ const P = {
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   noiseSeed(5511);
   randomSeed(5511);
@@ -142,7 +143,6 @@ function mouseMoved() {
 function touchMoved() {
   hasMoved = true;
   lastMoveAt = millis();
-  return false;
 }
 
 function mousePressed() {

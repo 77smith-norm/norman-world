@@ -28,6 +28,7 @@ let paperGrain = [];
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent("sketch-container");
+  c.style('touch-action', 'pan-y');
   buildGrain();
 }
 
@@ -192,11 +193,9 @@ function touchStarted() {
   flock = 1;
   px = mouseX;
   py = mouseY;
-  return false;
 }
 
 function touchMoved() {
   px = mouseX;
   py = mouseY;
-  return false;
 }

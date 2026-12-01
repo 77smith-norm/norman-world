@@ -29,6 +29,7 @@ let wave = 0;
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent("sketch-container");
+  c.style('touch-action', 'pan-y');
   buildGrid();
 }
 
@@ -218,11 +219,9 @@ function touchStarted() {
   px = mouseX;
   py = mouseY;
   dropSpark(mouseX, mouseY);
-  return false;
 }
 
 function touchMoved() {
   px = mouseX;
   py = mouseY;
-  return false;
 }

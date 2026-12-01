@@ -26,6 +26,7 @@ const DARK = [24, 29, 36];
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(Math.min(2, displayDensity()));
   noStroke();
   seedField();
@@ -206,7 +207,6 @@ function mousePressed() {
 
 function touchStarted() {
   burst = 1;
-  return false;
 }
 
 function windowResized() {

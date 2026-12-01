@@ -13,6 +13,7 @@ const train = { x: -140, y: 0, cars: 9, speed: 0.55 };
 function setup() {
   const canvas = createCanvas(windowWidth, windowHeight);
   canvas.parent('sketch-container');
+  canvas.style('touch-action', 'pan-y');
   train.y = height * 0.62;
 }
 
@@ -108,4 +109,4 @@ function drawGround() {
 }
 
 function mousePressed() { timeScale = 0.16; }
-function touchStarted() { timeScale = 0.16; return false; }
+function touchStarted() { timeScale = 0.16; }

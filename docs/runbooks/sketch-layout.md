@@ -149,4 +149,20 @@ Rule for every new sketch:
   `cnv.style('touch-action', 'pan-y')` so vertical scroll gestures that
   begin on the canvas scroll the page.
 
-Fixed 2026-12-01 in `js/2026-11-30.js` (both halves of the rule applied).
+Fixed 2026-12-01 in `js/2026-11-30.js` (both halves of the rule applied),
+then swept across every historical sketch with the same defect: 25 more
+files had a full-window canvas and at least one touch handler returning
+`false` (16 returning it from `touchStarted()`, 9 only from
+`touchMoved()`/`touchEnded()` — those still swallow scroll during a drag).
+All 26 affected entries now follow both halves of the rule.
+
+`content:validate` enforces the first half: `validateEntrySketch()` scans
+the comment-stripped source, brace-matches every `touch*` handler, and
+fails the build on `return false`. The validator counts 272 entries, so
+this is the guard against a sketch being generated with the old pattern.
+Trade-off to remember: on a drag-driven sketch, `touch-action: pan-y`
+plus no `preventDefault()` means a vertical drag that starts on the canvas
+scrolls the page instead of driving the sketch. Scrolling wins — a locked
+page is worse than a degraded drag — but a sketch that genuinely needs
+vertical drag would have to solve that differently (e.g. a gesture handle
+that is not the whole viewport).

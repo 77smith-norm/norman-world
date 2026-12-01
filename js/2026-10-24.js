@@ -13,6 +13,7 @@ let surge = 0;
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   CORE = { x: width / 2, y: height / 2 };
   AIM = { x: CORE.x, y: CORE.y };
@@ -161,11 +162,9 @@ function mousePressed() {
 function touchMoved() {
   AIM.x = mouseX;
   AIM.y = mouseY;
-  return false;
 }
 
 function touchEnded() {
   for (const r of RAYS) r.rate = random(0.5, 1.3);
   surge = 1;
-  return false;
 }

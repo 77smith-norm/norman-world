@@ -25,6 +25,7 @@ const WARM = [238, 206, 158];
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(Math.min(2, displayDensity()));
   noStroke();
   seedWall();
@@ -254,7 +255,6 @@ function mousePressed() {
 
 function touchStarted() {
   sealHere();
-  return false;
 }
 
 function windowResized() {

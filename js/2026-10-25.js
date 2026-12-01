@@ -19,6 +19,7 @@ const GREENS = [
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   LIGHT = { x: width * 0.5, y: height * 0.35 };
   buildSlots();
@@ -204,7 +205,6 @@ function mouseDragged() {
 function touchMoved() {
   LIGHT.x = mouseX;
   LIGHT.y = mouseY;
-  return false;
 }
 
 // pressing starts a new stem where you are — the room is never quite finished growing
@@ -217,5 +217,4 @@ function mousePressed() {
 function touchEnded() {
   if (GROWTHS.length > 26) GROWTHS.shift();
   GROWTHS.push(newGrowth(mouseX + random(-20, 20), mouseY + random(-20, 20), random(TWO_PI)));
-  return false;
 }

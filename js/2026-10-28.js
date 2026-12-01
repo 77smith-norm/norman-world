@@ -17,6 +17,7 @@ let horizon = 0;
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   buildCells();
 }
@@ -203,10 +204,8 @@ function mouseDragged() {
 
 function touchStarted() {
   holdAt(mouseX, mouseY);
-  return false;
 }
 
 function touchMoved() {
   holdAt(mouseX, mouseY);
-  return false;
 }

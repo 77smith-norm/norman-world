@@ -160,6 +160,49 @@ describe("validateEntrySketch", () => {
       { file: "js/2026-05-15.js", message: "Sketch file is empty" }
     ]);
   });
+
+  it("flags a touch handler that returns false (touch would scroll-lock the page)", () => {
+    const src = `function setup() {
+  const c = createCanvas(windowWidth, windowHeight);
+  c.parent('sketch-container');
+}
+function touchStarted() {
+  mousePressed();
+  return false;
+}`;
+    expect(validateEntrySketch(src, "2026-05-15").map((error) => error.message)).toEqual([
+      expect.stringContaining("A p5 touch handler returns false ('touchStarted')")
+    ]);
+  });
+
+  it("flags return false nested inside an if in a touch handler", () => {
+    const src = `function setup() {
+  const c = createCanvas(windowWidth, windowHeight);
+  c.parent('sketch-container');
+}
+function touchMoved() {
+  if (touches.length) {
+    pointerAt(touches[0].x, touches[0].y);
+    return false;
+  }
+}`;
+    expect(validateEntrySketch(src, "2026-05-15").map((error) => error.message)).toEqual([
+      expect.stringContaining("A p5 touch handler returns false ('touchMoved')")
+    ]);
+  });
+
+  it("accepts a touch handler that returns nothing, even when a comment mentions return false", () => {
+    const src = `function setup() {
+  const c = createCanvas(windowWidth, windowHeight);
+  c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
+}
+function touchStarted() {
+  // never return false here
+  mousePressed();
+}`;
+    expect(validateEntrySketch(src, "2026-05-15")).toEqual([]);
+  });
 });
 
 function pngBuffer(width: number, height: number): Buffer {

@@ -27,6 +27,7 @@ const P = {
 function setup() {
   const c = createCanvas(windowWidth, windowHeight);
   c.parent('sketch-container');
+  c.style('touch-action', 'pan-y');
   pixelDensity(1);
   noiseSeed(1109);
   randomSeed(1109);
@@ -226,14 +227,12 @@ function touchStarted() {
   if (touches.length) {
     pointerAt(touches[0].x, touches[0].y);
     spawnPulse(touches[0].x, touches[0].y);
-    return false;
   }
 }
 
 function touchMoved() {
   if (touches.length) {
     pointerAt(touches[0].x, touches[0].y);
-    return false;
   }
 }
 
