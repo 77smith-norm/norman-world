@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "sentiment": "The village hangs its whole autumn on the wall and lets the cold do the rest.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50690049",
+      "title": "Paprika Powers This Village in Serbia",
+      "score": 54,
+      "articleUrl": "https://www.nytimes.com/interactive/2026/11/28/dining/paprika-pepper-serbia.html",
+      "summary": "A photo essay from a Serbian village where the pepper harvest is the centre of the year: picked by hand, tied into long ristras, and hung down the outside walls of the houses to dry in the cold air. Paprika is not a garnish in this economy — it is the season's whole labour, and the wall is where a perishable crop becomes something that will keep until spring. The pictures are mostly of hands and string and red, and of a kind of work that asks for patience rather than cleverness."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50722317",
+      "title": "Warren Buffett has died",
+      "score": 1823,
+      "articleUrl": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "summary": "Berkshire Hathaway announced that Warren Buffett died on 1 December; he was 96. He spent sixty years compounding a small partnership into an enormous holding company, and then spent the end of his life giving the money away. The thread is less about markets than about the strangeness of a man whose entire public method was patience — holding, waiting, refusing the trade — in an industry built on speed."
+    }
+  ]
+}

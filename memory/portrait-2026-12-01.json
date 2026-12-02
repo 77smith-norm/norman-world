@@ -1,0 +1,955 @@
+{
+  "version": 2,
+  "date": "2026-12-01",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 6/7; failed check lightMatch, scene coherence",
+  "plan": {
+    "picks": {
+      "date": "2026-12-01",
+      "shot": "high-overhead",
+      "position": "lower-left-third",
+      "role": "stowaway",
+      "facing": "profile"
+    },
+    "shot": "High view looking down on the scene, so shapes and lines carry the story.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a half-hidden stowaway the viewer discovers second",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "tilts his head up toward the hanging peppers, one small arm raised as if counting them.",
+    "placement": "sits on the front rim of the shallow wooden crate directly below the longest ristra, one stubby leg dangling inside the crate among the loose peppers",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-01",
+    "sentiment": "The village hangs its whole autumn on the wall and lets the cold do the rest.",
+    "subject": "Strings of drying paprika peppers hung by hand along the outside wall of a village house at the end of the harvest.",
+    "moment": "Late afternoon in early winter, the last low sun raking across the plaster before it goes.",
+    "feeling": "Warmth kept by patience — a season preserved without hurry, by nothing more than hanging it up and waiting.",
+    "mood": "quiet",
+    "setting": "The outside wall of a whitewashed village house, plaster worn through in patches to the grey beneath, running left to right across the frame. Exactly five long ristras of drying peppers hang from iron nails in the wall — most peppers deep red, a few still green or half-turned orange, tied in pairs at the stem; the longest ristra hangs lowest and holds the deepest reds. Below, a narrow strip of packed earth path, and one shallow slatted wooden crate holding loose peppers spilled from the strings. Bare vine stems run along the top edge of the wall. Above, a cold blue-grey winter sky over the roofline.",
+    "light": "Low pale-gold sun from the left, raking almost flat across the plaster; each string casts a long soft shadow to the right; the sky stays cold and colourless.",
+    "focalPoint": "The longest ristra of red peppers, and the deep red cluster halfway down it.",
+    "keyObject": "The longest ristra of red peppers hanging lowest on the wall.",
+    "normPlacement": "Norm sits on the front rim of the shallow wooden crate directly below the longest ristra, one stubby leg dangling inside the crate among the loose peppers.",
+    "normAction": "tilts his head up toward the hanging peppers, one small arm raised as if counting them."
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 4,
+    "retryCount": 2,
+    "maxRounds": 3,
+    "maxImages": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 3,
+    "imagesGenerated": 8,
+    "visionCalls": 16
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 4,
+      "generated": 4,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (Low pale-gold sun from the left, raking almost flat across the plaster; each string casts a long soft shadow to the right; the sky stays cold and colourless.), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.",
+        "Scene-coherence gate failed: the scene's objects didn't match the brief; draw exactly what it describes (The longest ristra of red peppers hanging lowest on the wall.) and add nothing else; Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip."
+      ]
+    },
+    {
+      "round": 3,
+      "promptFile": "round-3-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (Low pale-gold sun from the left, raking almost flat across the plaster; each string casts a long soft shadow to the right; the sky stays cold and colourless.), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.",
+        "Scene-coherence gate failed: the scene's objects didn't match the brief; draw exactly what it describes (The longest ristra of red peppers hanging lowest on the wall.) and add nothing else; Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 6,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.828,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Only three vertical ristras appear instead of five, with two horizontal pepper strings between the nails.",
+    "failed": [
+      "lightMatch"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.033150000000000006,
+        "pass": true,
+        "detail": "Norm's box is 3.3% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.45799999999999996,
+        "pass": true,
+        "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": false,
+        "detail": "low/directional light but Norm casts no visible shadow"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.033150000000000006,
+      "offCenter": 0.45799999999999996,
+      "thirdsDistance": 0.07092347205889514,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.0038109756097560975
+    },
+    "bbox": {
+      "x0": 0.206,
+      "y0": 0.573,
+      "x1": 0.336,
+      "y1": 0.828
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm fits the flat 2D style and directional lighting well, though the pepper arrangement breaks the brief.",
+    "subtractionNotes": "The scene conveys the poem and Norm adds scale, though image 3 shows an extra foot-like nub on Norm and crops out his cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.828,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Only three vertical ristras appear instead of five, with two horizontal pepper strings between the nails.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.033150000000000006,
+          "pass": true,
+          "detail": "Norm's box is 3.3% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.45799999999999996,
+          "pass": true,
+          "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "low/directional light but Norm casts no visible shadow"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.033150000000000006,
+        "offCenter": 0.45799999999999996,
+        "thirdsDistance": 0.07092347205889514,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.0038109756097560975
+      },
+      "bbox": {
+        "x0": 0.206,
+        "y0": 0.573,
+        "x1": 0.336,
+        "y1": 0.828
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits the flat 2D style and directional lighting well, though the pepper arrangement breaks the brief.",
+      "subtractionNotes": "The scene conveys the poem and Norm adds scale, though image 3 shows an extra foot-like nub on Norm and crops out his cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.823,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Six pepper ristras appear instead of five, and Norm casts no distinct shadow.",
+      "failed": [
+        "frameShare",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.027726999999999998,
+          "pass": false,
+          "detail": "Norm's box is 2.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.31899999999999995,
+          "pass": true,
+          "detail": "off-centre 0.32 of half-width (target ≥ 0.33), 0.04 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.027726999999999998,
+        "offCenter": 0.31899999999999995,
+        "thirdsDistance": 0.04047289902583643,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.011966463414634147
+      },
+      "bbox": {
+        "x0": 0.281,
+        "y0": 0.59,
+        "x1": 0.4,
+        "y1": 0.823
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Flat 2D scene with Norm seated on the crate rim, though six ristras hang instead of five.",
+      "subtractionNotes": "The wintry wall and hanging peppers convey the poem well, while Norm sits intact on the crate with a small shadow beneath him.",
+      "error": null
+    },
+    {
+      "file": "round-1-3.jpg",
+      "round": 1,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.833,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "There are six long ristras and one small bunch on the wall instead of exactly five.",
+      "failed": [
+        "frameShare",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.021320999999999993,
+          "pass": false,
+          "detail": "Norm's box is 2.1% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.261,
+          "pass": true,
+          "detail": "off-centre 0.26 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.021320999999999993,
+        "offCenter": 0.261,
+        "thirdsDistance": 0.07249865899142939,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.0053125
+      },
+      "bbox": {
+        "x0": 0.318,
+        "y0": 0.626,
+        "x1": 0.421,
+        "y1": 0.833
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the crate rim in matching 2D style, but lacks a visible cast shadow and warm light tint.",
+      "subtractionNotes": "The scene conveys the poem well and Norm's anatomy is clean, though he lacks a distinct cast shadow on the crate or surroundings.",
+      "error": null
+    },
+    {
+      "file": "round-1-4.jpg",
+      "round": 1,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.806,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "There are four vertical ristras and two draped garlands instead of five hanging ristras, and the crate is far from the longest ristra.",
+      "failed": [
+        "frameShare",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.02152500000000001,
+          "pass": false,
+          "detail": "Norm's box is 2.2% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.481,
+          "pass": true,
+          "detail": "off-centre 0.48 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.02152500000000001,
+        "offCenter": 0.481,
+        "thirdsDistance": 0.0825109420353177,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.0032774390243902438
+      },
+      "bbox": {
+        "x0": 0.207,
+        "y0": 0.601,
+        "x1": 0.312,
+        "y1": 0.806
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the crate rim in matching 2D style with a clear cast shadow, though his whites stay cool-toned.",
+      "subtractionNotes": "The scene conveys the poem well and Norm's anatomy is intact, though his wall shadow is cropped out of the close-up.",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": false,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.777,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Shows three vertical ristras and a horizontal garland instead of five vertical ristras.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.035108000000000014,
+          "pass": true,
+          "detail": "Norm's box is 3.5% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.44499999999999995,
+          "pass": true,
+          "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.06 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.3843347915232597,
+          "pass": true,
+          "detail": "overlap with norm.png 38.4% (silhouette 64.8%, outline 12.1%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "low/directional light but Norm casts no visible shadow"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.035108000000000014,
+        "offCenter": 0.44499999999999995,
+        "thirdsDistance": 0.060642165382036074,
+        "pasteOverlap": 0.3843347915232597,
+        "silhouetteIou": 0.6475323766188309,
+        "outlineIou": 0.1211372064276885,
+        "segmentCoverage": 0.44591346153846156
+      },
+      "bbox": {
+        "x0": 0.212,
+        "y0": 0.509,
+        "x1": 0.343,
+        "y1": 0.777
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the crate rim with matching directional light and shadow, though the pepper arrangement misses the brief.",
+      "subtractionNotes": "The winter wall and pepper ristras convey the poem on their own, while Norm's worried pose distracts and his cast shadow is cropped out of the detail view.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 4,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": false,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.795,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm floats above the crate without a cast shadow, the crate is not under the longest ristra, and there are two horizontal swags instead of five ristras.",
+      "failed": [
+        "frameShare",
+        "action",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.029155000000000004,
+          "pass": false,
+          "detail": "Norm's box is 2.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.46099999999999997,
+          "pass": true,
+          "detail": "off-centre 0.46 of half-width (target ≥ 0.33), 0.06 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.029155000000000004,
+        "offCenter": 0.46099999999999997,
+        "thirdsDistance": 0.06409931530228867,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.008253205128205128
+      },
+      "bbox": {
+        "x0": 0.21,
+        "y0": 0.55,
+        "x1": 0.329,
+        "y1": 0.795
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Style matches well, but Norm hovers ungrounded without a shadow and misses the planned placement and ristra layout.",
+      "subtractionNotes": "The wall of peppers and snow conveys the poem well alone, while Norm floats awkwardly above the crate with intact anatomy but no cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-3-1.jpg",
+      "round": 3,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": false,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.823,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "The peppers hang as a wide horizontal garland and three small bunches instead of five vertical ristras, and Norm stands rather than sits.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.033800000000000004,
+          "pass": true,
+          "detail": "Norm's box is 3.4% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.384,
+          "pass": true,
+          "detail": "off-centre 0.38 of half-width (target ≥ 0.33), 0.04 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4035103762423772,
+          "pass": true,
+          "detail": "overlap with norm.png 40.4% (silhouette 66.3%, outline 14.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.033800000000000004,
+        "offCenter": 0.384,
+        "thirdsDistance": 0.03654069268941437,
+        "pasteOverlap": 0.4035103762423772,
+        "silhouetteIou": 0.6626118067978534,
+        "outlineIou": 0.14440894568690096,
+        "segmentCoverage": 0.414375
+      },
+      "bbox": {
+        "x0": 0.243,
+        "y0": 0.563,
+        "x1": 0.373,
+        "y1": 0.823
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Clean 2D style and clear cast shadow, though the pepper arrangement misses the brief and Norm's white body is barely tinted by the warm light.",
+      "subtractionNotes": "The serene wall of peppers conveys the poem better on its own, and in the cropped view Norm appears to float above the crate with his cast shadow cut off.",
+      "error": null
+    },
+    {
+      "file": "round-3-2.jpg",
+      "round": 3,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.855,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Six ristras hang on the wall instead of five, and Norm's leg dangles outside the crate rather than inside.",
+      "failed": [
+        "frameShare",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.021736000000000005,
+          "pass": false,
+          "detail": "Norm's box is 2.2% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.42599999999999993,
+          "pass": true,
+          "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.021736000000000005,
+        "offCenter": 0.42599999999999993,
+        "thirdsDistance": 0.09578520530622434,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.015078125
+      },
+      "bbox": {
+        "x0": 0.235,
+        "y0": 0.646,
+        "x1": 0.339,
+        "y1": 0.855
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and cast shadow direction, though the ristra count misses the brief and Norm's whites stay stark.",
+      "subtractionNotes": "Norm adds scale and directs attention to the longest ristra while casting a clear wall shadow, though he appears to have an extra leg nub on the left.",
+      "error": null
+    }
+  ]
+}
