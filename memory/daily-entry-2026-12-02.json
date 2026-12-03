@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "sentiment": "The tale is older than any nation, and we are only the latest voice to say it aloud.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50705436",
+      "title": "Magical tales have a longer history than previously suspected: research (2016)",
+      "score": 20,
+      "articleUrl": "https://www.smithsonianmag.com/smart-news/fairy-tales-could-be-older-ever-imagined-180957882/",
+      "summary": "A 2016 study in Royal Society Open Science used the same phylogenetic methods biologists apply to species and turned them on folktales, building trees of variants across Indo-European languages. The results pushed several stories back thousands of years: 'The Smith and the Devil' (ATU 330) traced to roughly six thousand years ago, to a pre-literate Proto-Indo-European world, and 'Jack and the Beanstalk' to about five thousand. The tales were never written down. They survived as voice, copying themselves with small errors, drifting into new languages while keeping the shape of the story intact — which is exactly what makes the method possible."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50726740",
+      "title": "Navigating Stanisław Lem",
+      "score": 78,
+      "articleUrl": "https://pankajpipada.com/posts/2026-11-30-stanislaw-lem-works/",
+      "summary": "A reader's practical map through Lem's catalogue, written by someone who loves him. The interesting part is the damage: through the Cold War, several of the major novels reached English only through French or German editions, and the relay dulled his wordplay, his invented words, his dry irony and his precision. Only recently have direct Polish-to-English retranslations begun to replace those texts. Add split publishing rights across two continents and story cycles split into separate volumes, and the picture is of a body of work that kept arriving in English at second hand — a voice carried by someone else's mouth for forty years, and only now speaking for itself."
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+{
+  "version": 2,
+  "date": "2026-12-02",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed scene coherence",
+  "plan": {
+    "picks": {
+      "date": "2026-12-02",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "holds very still, letting the embers settle.",
+    "placement": "sits on the near edge of the flat grey hearthstone, just outside the ring of seven sooty stones",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-02",
+    "sentiment": "The tale is older than any nation, and we are only the latest voice to say it aloud.",
+    "subject": "The smoke-blackened rock overhang of an ancient fire shelter, where thousands of years of fires have left their soot in layered bands.",
+    "moment": "Deep night, long after the telling has stopped, when the fire has burned down to embers.",
+    "feeling": "The comfort of being a small link in something enormous and old — carried, not carrying.",
+    "mood": "quiet",
+    "setting": "The inside of a shallow rock shelter at night, seen low and close. At the centre of the frame a single low fire of small glowing embers sits on one flat grey hearthstone, ringed by exactly seven sooty stones of uneven size, some cracked. The rock overhang above and behind is blackened into distinct horizontal bands of soot, maybe five bands, the deepest and oldest near the top edge. The floor is packed pale dust scattered with a few flint flakes and one hollowed sandstone bowl holding cold white ash. Beyond the shelter mouth: absolute black night and one bare winter branch crossing the opening. No people anywhere in the scene.",
+    "light": "Only the low ember light, warm orange, coming from below and slightly in front; it throws a soft upward glow on the underside of the overhang so the soot bands read as faint ridges. Everything above the bands falls away to near black, and the night outside the mouth is pure dark.",
+    "focalPoint": "The deepest black band of soot running across the overhang above the fire.",
+    "keyObject": "The layered bands of soot on the rock overhang above the embers.",
+    "normPlacement": "Norm sits on the near edge of the flat grey hearthstone, just outside the ring of seven sooty stones.",
+    "normAction": "holds very still, letting the embers settle."
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 4,
+    "retryCount": 2,
+    "maxRounds": 3,
+    "maxImages": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 3,
+    "imagesGenerated": 8,
+    "visionCalls": 16
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 4,
+      "generated": 4,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the near edge of the flat grey hearthstone, just outside the ring of seven sooty stones, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The layered bands of soot on the rock overhang above the embers.) and add nothing else; Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip."
+      ]
+    },
+    {
+      "round": 3,
+      "promptFile": "round-3-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the near edge of the flat grey hearthstone, just outside the ring of seven sooty stones, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The layered bands of soot on the rock overhang above the embers.) and add nothing else; Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.766,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Golden orb floats detached from the antenna stem, nine ring stones appear instead of seven, and the flat hearthstone is missing.",
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04981000000000002,
+        "pass": true,
+        "detail": "Norm's box is 5.0% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.43400000000000016,
+        "pass": true,
+        "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.40599288971618397,
+        "pass": true,
+        "detail": "overlap with norm.png 40.6% (silhouette 67.9%, outline 13.3%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04981000000000002,
+      "offCenter": 0.43400000000000016,
+      "thirdsDistance": 0.06897926419503837,
+      "pasteOverlap": 0.40599288971618397,
+      "silhouetteIou": 0.6785588131402331,
+      "outlineIou": 0.13342696629213482,
+      "segmentCoverage": 0.4584677419354839
+    },
+    "bbox": {
+      "x0": 0.632,
+      "y0": 0.473,
+      "x1": 0.802,
+      "y1": 0.766
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm integrates well with the 2D style, firelight rim, and cast shadow, but sits on a ring stone rather than a hearthstone.",
+    "subtractionNotes": "The golden orb floats detached to the left of Norm's antenna stem, though the scene and cast shadow work well.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.816,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Missing flat grey hearthstone, fire has tall flames instead of embers, and stone ring has ten stones instead of seven.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03933699999999996,
+          "pass": true,
+          "detail": "Norm's box is 3.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4889999999999999,
+          "pass": true,
+          "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4416356201993731,
+          "pass": true,
+          "detail": "overlap with norm.png 44.2% (silhouette 70.8%, outline 17.5%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03933699999999996,
+        "offCenter": 0.4889999999999999,
+        "thirdsDistance": 0.07822652292470174,
+        "pasteOverlap": 0.4416356201993731,
+        "silhouetteIou": 0.7084042191221503,
+        "outlineIou": 0.17486702127659576,
+        "segmentCoverage": 0.4615506329113924
+      },
+      "bbox": {
+        "x0": 0.675,
+        "y0": 0.533,
+        "x1": 0.814,
+        "y1": 0.816
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits in profile beside the fire with matching orange rim light and cast shadow, though not on a hearthstone.",
+      "subtractionNotes": "The soot-layered cave and fire establish the ancient setting, while Norm adds a clear point of view with intact anatomy and a distinct cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.766,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Golden orb floats detached from the antenna stem, nine ring stones appear instead of seven, and the flat hearthstone is missing.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04981000000000002,
+          "pass": true,
+          "detail": "Norm's box is 5.0% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.43400000000000016,
+          "pass": true,
+          "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40599288971618397,
+          "pass": true,
+          "detail": "overlap with norm.png 40.6% (silhouette 67.9%, outline 13.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04981000000000002,
+        "offCenter": 0.43400000000000016,
+        "thirdsDistance": 0.06897926419503837,
+        "pasteOverlap": 0.40599288971618397,
+        "silhouetteIou": 0.6785588131402331,
+        "outlineIou": 0.13342696629213482,
+        "segmentCoverage": 0.4584677419354839
+      },
+      "bbox": {
+        "x0": 0.632,
+        "y0": 0.473,
+        "x1": 0.802,
+        "y1": 0.766
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm integrates well with the 2D style, firelight rim, and cast shadow, but sits on a ring stone rather than a hearthstone.",
+      "subtractionNotes": "The golden orb floats detached to the left of Norm's antenna stem, though the scene and cast shadow work well.",
+      "error": null
+    },
+    {
+      "file": "round-1-3.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.798,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Ten ring stones and blazing logs replace the seven stones and embers; Norm sits on an extra stone with no soot bands above.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.033702,
+          "pass": true,
+          "detail": "Norm's box is 3.4% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.393,
+          "pass": true,
+          "detail": "off-centre 0.39 of half-width (target ≥ 0.33), 0.03 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4582500291564619,
+          "pass": true,
+          "detail": "overlap with norm.png 45.8% (silhouette 74.0%, outline 17.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.033702,
+        "offCenter": 0.393,
+        "thirdsDistance": 0.030975348621480055,
+        "pasteOverlap": 0.4582500291564619,
+        "silhouetteIou": 0.7397119341563786,
+        "outlineIou": 0.1767881241565452,
+        "segmentCoverage": 0.41713483146067415
+      },
+      "bbox": {
+        "x0": 0.628,
+        "y0": 0.552,
+        "x1": 0.765,
+        "y1": 0.798
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and cast shadow, though Norm lacks warm firelight tinting and sits behind the foreground bowl.",
+      "subtractionNotes": "The soot-darkened cave hearth conveys the poem's ancient setting, Norm adds a solitary point of view, and his anatomy, antenna, and cast shadow are intact.",
+      "error": null
+    },
+    {
+      "file": "round-1-4.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.795,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Ten ring stones instead of seven, a blazing log fire instead of embers, no hearthstone, and Norm sits on a ring stone.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03711300000000001,
+          "pass": true,
+          "detail": "Norm's box is 3.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.42300000000000004,
+          "pass": true,
+          "detail": "off-centre 0.42 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.45097369203146165,
+          "pass": true,
+          "detail": "overlap with norm.png 45.1% (silhouette 73.5%, outline 16.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03711300000000001,
+        "offCenter": 0.42300000000000004,
+        "thirdsDistance": 0.04513005896541935,
+        "pasteOverlap": 0.45097369203146165,
+        "silhouetteIou": 0.7346167067720867,
+        "outlineIou": 0.16733067729083664,
+        "segmentCoverage": 0.44164156626506024
+      },
+      "bbox": {
+        "x0": 0.642,
+        "y0": 0.528,
+        "x1": 0.781,
+        "y1": 0.795
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The flat 2D illustration style fits well, but Norm lacks warm firelight tinting and the scene misses key brief details.",
+      "subtractionNotes": "The layered soot conveys deep time while Norm embodies the latest storyteller by the fire, with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.805,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Roaring fire on bare floor instead of embers on a hearthstone, eight stones instead of seven, no distinct soot bands, and Norm sits on a ring stone.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.038160000000000006,
+          "pass": true,
+          "detail": "Norm's box is 3.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.41999999999999993,
+          "pass": true,
+          "detail": "off-centre 0.42 of half-width (target ≥ 0.33), 0.04 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4588296462825008,
+          "pass": true,
+          "detail": "overlap with norm.png 45.9% (silhouette 73.9%, outline 17.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.038160000000000006,
+        "offCenter": 0.41999999999999993,
+        "thirdsDistance": 0.0437241987411497,
+        "pasteOverlap": 0.4588296462825008,
+        "silhouetteIou": 0.7388734353268428,
+        "outlineIou": 0.17878585723815876,
+        "segmentCoverage": 0.41422413793103446
+      },
+      "bbox": {
+        "x0": 0.638,
+        "y0": 0.54,
+        "x1": 0.782,
+        "y1": 0.805
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm faces away on a fire-ring stone with an unnaturally bright, cool-toned back.",
+      "subtractionNotes": "The soot-layered cave and fire convey the poem on their own, while Norm adds scale and perspective with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.824,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Tall log fire instead of embers, missing flat hearthstone, far more than seven stones, and no distinct horizontal soot bands.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03655699999999999,
+          "pass": true,
+          "detail": "Norm's box is 3.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.30299999999999994,
+          "pass": true,
+          "detail": "off-centre 0.30 of half-width (target ≥ 0.33), 0.03 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42455774760355414,
+          "pass": true,
+          "detail": "overlap with norm.png 42.5% (silhouette 69.9%, outline 15.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03655699999999999,
+        "offCenter": 0.30299999999999994,
+        "thirdsDistance": 0.02995644987125295,
+        "pasteOverlap": 0.42455774760355414,
+        "silhouetteIou": 0.6986204457021578,
+        "outlineIou": 0.1504950495049505,
+        "segmentCoverage": 0.4041176470588235
+      },
+      "bbox": {
+        "x0": 0.582,
+        "y0": 0.561,
+        "x1": 0.721,
+        "y1": 0.824
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits facing the fire with a matching cast shadow, though he is behind the foreground bowl and the scene misses several brief details.",
+      "subtractionNotes": "Norm adds a clear point of view to the soot-stained cave scene and casts a distinct shadow, though there is an extra lump on his lower-left torso.",
+      "error": null
+    },
+    {
+      "file": "round-3-1.jpg",
+      "round": 3,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.863,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Blazing log fire and ten ring stones instead of embers, seven stones, and a hearthstone.",
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06928699999999997,
+          "pass": true,
+          "detail": "Norm's box is 6.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4870000000000001,
+          "pass": true,
+          "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.44304437468540825,
+          "pass": true,
+          "detail": "overlap with norm.png 44.3% (silhouette 71.4%, outline 17.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06928699999999997,
+        "offCenter": 0.4870000000000001,
+        "thirdsDistance": 0.07865571957729607,
+        "pasteOverlap": 0.44304437468540825,
+        "silhouetteIou": 0.7144871342967923,
+        "outlineIou": 0.17160161507402422,
+        "segmentCoverage": 0.41199127906976746
+      },
+      "bbox": {
+        "x0": 0.647,
+        "y0": 0.504,
+        "x1": 0.84,
+        "y1": 0.863
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands facing the fire with accurate warm rim lighting and a cast shadow.",
+      "subtractionNotes": "The soot-layered cave conveys the poem and Norm adds scale with a clear cast shadow, though an extra foot-like bump appears beside his left leg.",
+      "error": null
+    },
+    {
+      "file": "round-3-2.jpg",
+      "round": 3,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.822,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "The fire has logs and tall flames instead of embers, ten stones instead of seven, and no flat grey hearthstone.",
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.052002999999999966,
+          "pass": true,
+          "detail": "Norm's box is 5.2% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.46899999999999986,
+          "pass": true,
+          "detail": "off-centre 0.47 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4307321615956544,
+          "pass": true,
+          "detail": "overlap with norm.png 43.1% (silhouette 71.1%, outline 15.1%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.052002999999999966,
+        "offCenter": 0.46899999999999986,
+        "thirdsDistance": 0.06811305960598807,
+        "pasteOverlap": 0.4307321615956544,
+        "silhouetteIou": 0.7108903866619368,
+        "outlineIou": 0.15057393652937204,
+        "segmentCoverage": 0.423515625
+      },
+      "bbox": {
+        "x0": 0.654,
+        "y0": 0.499,
+        "x1": 0.815,
+        "y1": 0.822
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands beside the fire ring with accurate orange rim lighting and a cast shadow, though he is not on a hearthstone and sits behind the foreground bowl.",
+      "subtractionNotes": "The layered soot bands and campfire convey the poem, while Norm adds a clear point of view with intact anatomy and a distinct cast shadow.",
+      "error": null
+    }
+  ]
+}
