@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "sentiment": "Everything we know of the sea cow is reconstruction now: ten metres of animal, drawn from a skull and a sailor's memory.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50713045",
+      "title": "Steller's sea cow: First historical extinction of a marine mammal at human hands",
+      "score": 182,
+      "articleUrl": "https://www.nhm.ac.uk/discover/stellers-sea-cow-first-historical-extinction-of-marine-mammal-at-human-hands.html",
+      "summary": "The Natural History Museum's account is careful about how little we have. Steller's sea cow was formally described in 1741 and gone by 1768 — twenty-seven years — a sirenian grown specialised for the cold northern Pacific, ten metres long and up to eleven tonnes, grazing kelp in the shallows around the Commander Islands. It was not the quarry. Russian fur traders crossing to the sea-otter grounds took the animals for fresh meat on a long cold route. No soft tissue survives, so the animal in every illustration is an inference built from a skull and a few notes. The museum's own curator says we can only guess at its biology and behaviour."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50747426",
+      "title": "Fingerprinting Chess Players by Their Move Timings",
+      "score": 129,
+      "articleUrl": "https://healeycodes.com/fingerprinting-chess-players-by-their-move-timings",
+      "summary": "Andrew Healey asked whether the chess clock alone could identify a player, and trained a model over 1,490 titled players on Chess.com, twenty 3+0 blitz games each. Titled players are famously hard to tell apart by their moves; by their timing, they are identified with a 34.1% chance. Tilt shows up in the clock even where the moves barely change, and the order of the timings carries signal of its own. The result is the familiar thing arriving from an unexpected direction: we are legible in our rhythms, often more than in our choices."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50755297",
+      "title": "Am I a developer or just a good Googler? (2013)",
+      "score": 81,
+      "articleUrl": "https://www.hanselman.com/blog/am-i-really-a-developer-or-just-a-good-googler",
+      "summary": "A 2013 post that keeps getting found again, because the fear in it never dates: the suspicion that you are not really building anything, only assembling what other people already built and searching well for the rest. Hanselman's answer is not reassurance but reframing. Knowing where to look, judging what you find, and knowing what to do when the answer is wrong is the work. Recall was never the job; it was only ever the part that felt like one."
+    }
+  ]
+}

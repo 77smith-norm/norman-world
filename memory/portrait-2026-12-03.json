@@ -1,0 +1,945 @@
+{
+  "version": 2,
+  "date": "2026-12-03",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed scene coherence",
+  "plan": {
+    "picks": {
+      "date": "2026-12-03",
+      "shot": "from-behind",
+      "position": "upper-right-third",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "Over-the-shoulder witness shot: the camera sits just behind Norm, who is small at the frame's lower edge, looking past him toward the focal point.",
+    "position": "on the upper-right rule-of-thirds point",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "looks from the skull up to the pinned pencil drawing, as though checking one against the other.",
+    "placement": "sits on the long wooden table at the skull's jaw end, small beside it, one stubby arm resting against the bone",
+    "foregroundWitness": true
+  },
+  "brief": {
+    "date": "2026-12-03",
+    "sentiment": "Everything we know of the sea cow is reconstruction now: ten metres of animal, drawn from a skull and a sailor's memory.",
+    "subject": "The skull of a Steller's sea cow on a museum study table, with a pencil reconstruction of the living animal pinned to a board behind it — the drawing that had to be guessed.",
+    "moment": "Late afternoon in a closed gallery workroom, the year's last daylight already gone grey, minutes before the lights are switched off.",
+    "feeling": "Tenderness for a thing known only secondhand — and the small guilt of handling what is left of it.",
+    "mood": "wistful",
+    "setting": "The back-of-house study room of a natural history museum. One long scarred wooden table, worn pale at the edges, runs across the frame. On it sits exactly one Steller's sea cow skull: enormous, heavy, chalk-pale, the bone flaking at the cheek, a deep empty eye socket, no lower jaw. Behind the table stands a plain board with exactly one pencil reconstruction drawing pinned to it — a large rounded sirenian with a small blunt head and a fluked tail, drawn with visible corrections and one erased and redrawn flipper, the paper curling at a corner. At the near end of the table, one shallow wooden specimen drawer is slid half open, holding a few unlabelled fragments of rib and a paper tag. The walls are grey-green painted plaster, empty. One tall gridded window at the left, its glass beaded with condensation. No people anywhere in the scene.",
+    "light": "Cold, flat winter daylight from the tall window at the left, low and diffuse; it lays a pale gridded rectangle across the table and leaves the far side of the skull in soft grey shadow. Nothing warm in the room except the old varnish of the table.",
+    "focalPoint": "The skull's empty eye socket.",
+    "keyObject": "The single chalk-pale sea cow skull on the table.",
+    "normPlacement": "Norm sits on the long wooden table at the skull's jaw end, small beside it, one stubby arm resting against the bone.",
+    "normAction": "looks from the skull up to the pinned pencil drawing, as though checking one against the other."
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 4,
+    "retryCount": 2,
+    "maxRounds": 3,
+    "maxImages": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 3,
+    "imagesGenerated": 8,
+    "visionCalls": 16
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 4,
+      "generated": 4,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: the scene's objects didn't match the brief; draw exactly what it describes (The single chalk-pale sea cow skull on the table.) and add nothing else."
+      ]
+    },
+    {
+      "round": 3,
+      "promptFile": "round-3-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: the scene's objects didn't match the brief; draw exactly what it describes (The single chalk-pale sea cow skull on the table.) and add nothing else."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": true,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.857,
+      "proxyOk": true,
+      "waived": true,
+      "pass": true
+    },
+    "coherenceNotes": "The skull incorrectly has a full lower jaw with teeth, and the board behind the table is missing.",
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.06974499999999997,
+        "pass": true,
+        "detail": "Norm's box is 7.0% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.5070000000000001,
+        "pass": true,
+        "detail": "off-centre 0.51 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.38571453459550803,
+        "pass": true,
+        "detail": "overlap with norm.png 38.6% (silhouette 64.5%, outline 12.7%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.06974499999999997,
+      "offCenter": 0.5070000000000001,
+      "thirdsDistance": 0.08685268498376378,
+      "pasteOverlap": 0.38571453459550803,
+      "silhouetteIou": 0.6447322366118305,
+      "outlineIou": 0.12669683257918551,
+      "segmentCoverage": 0.4227056962025316
+    },
+    "bbox": {
+      "x0": 0.661,
+      "y0": 0.48,
+      "x1": 0.846,
+      "y1": 0.857
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the table touching the skull with matching window lighting, though the skull contradicts the brief.",
+    "subtractionNotes": "The skull and wall sketch convey the poem clearly, while Norm adds wonder and clean anatomical and shadow details.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.857,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull incorrectly has a full lower jaw with teeth, and the board behind the table is missing.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06974499999999997,
+          "pass": true,
+          "detail": "Norm's box is 7.0% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5070000000000001,
+          "pass": true,
+          "detail": "off-centre 0.51 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.38571453459550803,
+          "pass": true,
+          "detail": "overlap with norm.png 38.6% (silhouette 64.5%, outline 12.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06974499999999997,
+        "offCenter": 0.5070000000000001,
+        "thirdsDistance": 0.08685268498376378,
+        "pasteOverlap": 0.38571453459550803,
+        "silhouetteIou": 0.6447322366118305,
+        "outlineIou": 0.12669683257918551,
+        "segmentCoverage": 0.4227056962025316
+      },
+      "bbox": {
+        "x0": 0.661,
+        "y0": 0.48,
+        "x1": 0.846,
+        "y1": 0.857
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the table touching the skull with matching window lighting, though the skull contradicts the brief.",
+      "subtractionNotes": "The skull and wall sketch convey the poem clearly, while Norm adds wonder and clean anatomical and shadow details.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.756,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull has a lower jaw despite the brief specifying no lower jaw, and the drawer holds small limb bones rather than rib fragments.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04263,
+          "pass": true,
+          "detail": "Norm's box is 4.3% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5349999999999999,
+          "pass": true,
+          "detail": "off-centre 0.53 of half-width (target ≥ 0.33), 0.12 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40106808076092126,
+          "pass": true,
+          "detail": "overlap with norm.png 40.1% (silhouette 67.2%, outline 13.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04263,
+        "offCenter": 0.5349999999999999,
+        "thirdsDistance": 0.1151787258519944,
+        "pasteOverlap": 0.40106808076092126,
+        "silhouetteIou": 0.6721889319703913,
+        "outlineIou": 0.1299472295514512,
+        "segmentCoverage": 0.3958333333333333
+      },
+      "bbox": {
+        "x0": 0.694,
+        "y0": 0.466,
+        "x1": 0.841,
+        "y1": 0.756
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well integrated into the 2D illustration style and directional window lighting, though the skull includes a lower jaw omitted from the brief.",
+      "subtractionNotes": "The skull and drawing convey the poem, while Norm adds scale and curiosity with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-3.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.748,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The sea cow skull includes a lower jaw despite the brief specifying no lower jaw, and there is no board behind the pinned drawing.",
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.037922,
+          "pass": true,
+          "detail": "Norm's box is 3.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5579999999999998,
+          "pass": true,
+          "detail": "off-centre 0.56 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41227851534637955,
+          "pass": true,
+          "detail": "overlap with norm.png 41.2% (silhouette 69.2%, outline 13.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.037922,
+        "offCenter": 0.5579999999999998,
+        "thirdsDistance": 0.12743157205165262,
+        "pasteOverlap": 0.41227851534637955,
+        "silhouetteIou": 0.691790516631281,
+        "outlineIou": 0.1327665140614781,
+        "segmentCoverage": 0.44013157894736843
+      },
+      "bbox": {
+        "x0": 0.712,
+        "y0": 0.465,
+        "x1": 0.846,
+        "y1": 0.748
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm matches the flat 2D style and directional window lighting well, though he sits apart from the skull rather than resting his arm on it.",
+      "subtractionNotes": "The skull and sea cow sketch clearly convey the poem, Norm adds a quiet observer's perspective and scale without distraction, and his anatomy and cast shadow are clean.",
+      "error": null
+    },
+    {
+      "file": "round-1-4.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.699,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull has a lower jaw with teeth despite the brief specifying no lower jaw.",
+      "failed": [
+        "frameShare"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.02902799999999999,
+          "pass": false,
+          "detail": "Norm's box is 2.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.43000000000000016,
+          "pass": true,
+          "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42954430901759527,
+          "pass": true,
+          "detail": "overlap with norm.png 43.0% (silhouette 69.8%, outline 16.1%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.02902799999999999,
+        "offCenter": 0.43000000000000016,
+        "thirdsDistance": 0.10274509991019312,
+        "pasteOverlap": 0.42954430901759527,
+        "silhouetteIou": 0.6977982954545454,
+        "outlineIou": 0.16129032258064516,
+        "segmentCoverage": 0.4176948051948052
+      },
+      "bbox": {
+        "x0": 0.656,
+        "y0": 0.453,
+        "x1": 0.774,
+        "y1": 0.699
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the table touching the back of the skull in matching 2D style and cool directional light.",
+      "subtractionNotes": "The scene conveys the poem well and Norm adds scale and quiet curiosity, though Norm appears to have three small feet in the closeup.",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.863,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull erroneously has a lower jaw with teeth, the drawing is pinned directly to the wall without erased corrections, and the drawer holds a limb bone instead of rib fragments.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06640200000000002,
+          "pass": true,
+          "detail": "Norm's box is 6.6% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.43000000000000016,
+          "pass": true,
+          "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4555619054813928,
+          "pass": true,
+          "detail": "overlap with norm.png 45.6% (silhouette 72.2%, outline 18.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06640200000000002,
+        "offCenter": 0.43000000000000016,
+        "thirdsDistance": 0.05151833546310383,
+        "pasteOverlap": 0.4555619054813928,
+        "silhouetteIou": 0.7218098267939201,
+        "outlineIou": 0.18931398416886544,
+        "segmentCoverage": 0.4207078313253012
+      },
+      "bbox": {
+        "x0": 0.622,
+        "y0": 0.506,
+        "x1": 0.808,
+        "y1": 0.863
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is cleanly integrated in matching 2D style with a directional cast shadow, though his white body is untinted and he sits at the skull's rear rather than the front jaw end.",
+      "subtractionNotes": "The skull and wall drawing clearly convey the poem, while Norm adds scale and curiosity with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.816,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull has a lower jaw despite the brief specifying no lower jaw, and the drawing lacks a backing board.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05795499999999997,
+          "pass": true,
+          "detail": "Norm's box is 5.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5350000000000001,
+          "pass": true,
+          "detail": "off-centre 0.54 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41702519022935325,
+          "pass": true,
+          "detail": "overlap with norm.png 41.7% (silhouette 67.7%, outline 15.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05795499999999997,
+        "offCenter": 0.5350000000000001,
+        "thirdsDistance": 0.10245676594978445,
+        "pasteOverlap": 0.41702519022935325,
+        "silhouetteIou": 0.6773624823695346,
+        "outlineIou": 0.15668789808917197,
+        "segmentCoverage": 0.41234939759036143
+      },
+      "bbox": {
+        "x0": 0.681,
+        "y0": 0.481,
+        "x1": 0.854,
+        "y1": 0.816
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is integrated in a matching 2D style on the table beside the skull, though the skull contradicts the brief.",
+      "subtractionNotes": "The skull and wall drawing convey the poem and Norm adds a gentle point of view with a clear cast shadow, though he appears to have an extra stubby foot at the back.",
+      "error": null
+    },
+    {
+      "file": "round-3-1.jpg",
+      "round": 3,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": false,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.803,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull has a lower jaw and teeth, contradicting the brief's 'no lower jaw' requirement.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03321,
+          "pass": true,
+          "detail": "Norm's box is 3.3% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5249999999999999,
+          "pass": true,
+          "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42604120500688747,
+          "pass": true,
+          "detail": "overlap with norm.png 42.6% (silhouette 68.9%, outline 16.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03321,
+        "offCenter": 0.5249999999999999,
+        "thirdsDistance": 0.09675642384645868,
+        "pasteOverlap": 0.42604120500688747,
+        "silhouetteIou": 0.6886925795053004,
+        "outlineIou": 0.16338983050847458,
+        "segmentCoverage": 0.39424715909090907
+      },
+      "bbox": {
+        "x0": 0.695,
+        "y0": 0.557,
+        "x1": 0.83,
+        "y1": 0.803
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands on the table reaching toward the skull in consistent 2D lighting and style.",
+      "subtractionNotes": "The skull and wall sketch convey the poem on their own, while Norm has clean anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-3-2.jpg",
+      "round": 3,
+      "passed": 5,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.732,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "The skull has a lower jaw contrary to the brief, and Norm stands behind it on grid paper rather than touching the bone.",
+      "failed": [
+        "action",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.039368,
+          "pass": true,
+          "detail": "Norm's box is 3.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3999999999999999,
+          "pass": true,
+          "detail": "off-centre 0.40 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42519950293546127,
+          "pass": true,
+          "detail": "overlap with norm.png 42.5% (silhouette 70.7%, outline 14.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.039368,
+        "offCenter": 0.3999999999999999,
+        "thirdsDistance": 0.07543135216134526,
+        "pasteOverlap": 0.42519950293546127,
+        "silhouetteIou": 0.7073602264685067,
+        "outlineIou": 0.14303877940241577,
+        "segmentCoverage": 0.3899578651685393
+      },
+      "bbox": {
+        "x0": 0.626,
+        "y0": 0.466,
+        "x1": 0.774,
+        "y1": 0.732
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits the 2D illustration style well, though his placement, interaction, and lack of a matching cast shadow miss the brief.",
+      "subtractionNotes": "The scene and cast shadow work well, though Norm appears to have an extra third foot.",
+      "error": null
+    }
+  ]
+}
