@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "sentiment": "A library that took forty-five years to gather came apart on the interstate, and the wind kept turning its pages.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50764364",
+      "title": "Rare books destroyed in truck crash, upending Oakland man's future",
+      "score": 249,
+      "articleUrl": "https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/",
+      "summary": "Todd Pratum spent forty-five years assembling 13,000 rare volumes on the occult, world religions and ancient societies. Facing eviction from his Oakland apartment, he listed the collection for $50,000; Mollie Thomas, who runs a feminist and queer community space in Los Angeles, bought it, intending it to anchor a library. The last truckload left on 5 November and overturned on I-5 near Los Angeles — an unsafe turning movement, the CHP said, the driver impaled by the steering rod and taken to the ICU. News reports described what lay across the truck lane as \"cargo\" and \"household items.\" It was thousands of books, and also his clothes, his coins, his family's things. Both parties handled the sale badly in the final week. None of that is the point of the wreck. A man's whole reading life ended up on the shoulder of a freeway, and the wind kept going through it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50746337",
+      "title": "The IceCube Neutrino Observatory",
+      "score": 15,
+      "articleUrl": "https://icecube.wisc.edu/science/icecube/",
+      "summary": "A cubic kilometre of Antarctic ice at the South Pole, instrumented with 5,160 digital optical modules on 86 strings frozen into boreholes between 1,450 and 2,450 metres down, on a hexagonal grid spaced 125 metres apart. A denser core, DeepCore, drops the energy threshold to about 10 GeV; a surface array of 81 stations, IceTop, vetoes air showers. Neutrinos carry no charge and barely any mass, so nothing bends them on the way here — a detected interaction is a line of Cherenkov light in the dark, and often the only trace of an event that happened in another galaxy. The detector does not chase anything. It sits in the ice and waits, and the ice remembers what passed through it."
+    }
+  ]
+}

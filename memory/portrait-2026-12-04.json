@@ -1,0 +1,942 @@
+{
+  "version": 2,
+  "date": "2026-12-04",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed scene coherence",
+  "plan": {
+    "picks": {
+      "date": "2026-12-04",
+      "shot": "into-the-light",
+      "position": "lower-right-third",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Long view into the light source, forms backlit with warm rim light and long shadows.",
+    "position": "on the lower-right rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a solemn, still expression with no smile",
+    "action": "holds one splayed page down flat with a stubby arm against the wind, looking along the shoulder at the rest of them.",
+    "placement": "sits on the top edge of the split cardboard box, at the corner where the seam has given way and the books have spilled out",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-04",
+    "sentiment": "A library that took forty-five years to gather came apart on the interstate, and the wind kept turning its pages.",
+    "subject": "Thousands of rare books spilled from a burst cardboard box onto the gravel shoulder of an interstate, after the truck carrying them overturned.",
+    "moment": "First grey light on the morning after the crash, before the tow crew has arrived, while the road is still empty.",
+    "feeling": "Grief held quietly — a whole life's gathering now lying open in the open air, and still somehow worth looking at.",
+    "mood": "solemn",
+    "setting": "The gravel shoulder of a wide empty interstate at first light. In the background, one overturned white box trailer lies on its side across two lanes, its rear door hanging open on a bent hinge, the cab out of frame. In the mid-ground on the gravel shoulder sit exactly three cardboard boxes: one split wide along its seam and emptied, one crushed flat on one corner and still closed, one tipped on its side with books half out. Around the split box, hardback books lie fanned across the gravel in a loose arc, spines up and open, a few with pages splayed. A thin line of loose pages has blown against a sagging chain-link fence at the right edge of the frame, caught in the wire. Dry winter grass and a scatter of gravel beyond the shoulder; no people, no traffic, no houses.",
+    "light": "Low cold first light from the right, blue-grey in the shadow of the trailer, with one thin band of warm amber catching the upper edges of the boxes and the gold lettering on a spine.",
+    "focalPoint": "The spilled books lying open on the gravel in the mid-ground left.",
+    "keyObject": "The split cardboard box with the books fanned out of it.",
+    "normPlacement": "Norm sits on the top edge of the split cardboard box, at the corner where the seam has given way and the books have spilled out.",
+    "normAction": "holds one splayed page down flat with a stubby arm against the wind, looking along the shoulder at the rest of them."
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 4,
+    "retryCount": 2,
+    "maxRounds": 3,
+    "maxImages": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 3,
+    "imagesGenerated": 8,
+    "visionCalls": 16
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 4,
+      "generated": 4,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the top edge of the split cardboard box, at the corner where the seam has given way and the books have spilled out, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The split cardboard box with the books fanned out of it.) and add nothing else."
+      ]
+    },
+    {
+      "round": 3,
+      "promptFile": "round-3-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; Norm must sits on the top edge of the split cardboard box, at the corner where the seam has given way and the books have spilled out, not on any other object; the scene's objects didn't match the brief; draw exactly what it describes (The split cardboard box with the books fanned out of it.) and add nothing else."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": true,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.755,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "The truck is upright with its cab visible instead of an overturned trailer, a house is visible in the distance, and Norm stands on the wrong box.",
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.06496499999999998,
+        "pass": true,
+        "detail": "Norm's box is 6.5% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.44899999999999984,
+        "pass": true,
+        "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4274076426893612,
+        "pass": true,
+        "detail": "overlap with norm.png 42.7% (silhouette 69.3%, outline 16.2%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.06496499999999998,
+      "offCenter": 0.44899999999999984,
+      "thirdsDistance": 0.10627976707204846,
+      "pasteOverlap": 0.4274076426893612,
+      "silhouetteIou": 0.6932341480694297,
+      "outlineIou": 0.16158113730929266,
+      "segmentCoverage": 0.41039156626506024
+    },
+    "bbox": {
+      "x0": 0.633,
+      "y0": 0.4,
+      "x1": 0.816,
+      "y1": 0.755
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm matches the 2D lighting and style well, but his placement and the truck's orientation fail the brief.",
+    "subtractionNotes": "The spilled boxes and flying pages convey the poem clearly, while Norm adds a quiet observer with intact anatomy and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.727,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Truck is upright with cab instead of an overturned trailer, only two boxes appear, and Norm sits on the closed box.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.049799999999999976,
+          "pass": true,
+          "detail": "Norm's box is 5.0% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.502,
+          "pass": true,
+          "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.12 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43145388484454816,
+          "pass": true,
+          "detail": "overlap with norm.png 43.1% (silhouette 71.4%, outline 14.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.049799999999999976,
+        "offCenter": 0.502,
+        "thirdsDistance": 0.12309436308061482,
+        "pasteOverlap": 0.43145388484454816,
+        "silhouetteIou": 0.7141863699582753,
+        "outlineIou": 0.148721399730821,
+        "segmentCoverage": 0.4011938202247191
+      },
+      "bbox": {
+        "x0": 0.668,
+        "y0": 0.427,
+        "x1": 0.834,
+        "y1": 0.727
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style, but Norm is on the wrong box with conflicting shadows and the scene misses several brief details.",
+      "subtractionNotes": "The highway scene conveys the poem on its own, while Norm adds a quiet focal point with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.755,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "The truck is upright with its cab visible instead of an overturned trailer, a house is visible in the distance, and Norm stands on the wrong box.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06496499999999998,
+          "pass": true,
+          "detail": "Norm's box is 6.5% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.44899999999999984,
+          "pass": true,
+          "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4274076426893612,
+          "pass": true,
+          "detail": "overlap with norm.png 42.7% (silhouette 69.3%, outline 16.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06496499999999998,
+        "offCenter": 0.44899999999999984,
+        "thirdsDistance": 0.10627976707204846,
+        "pasteOverlap": 0.4274076426893612,
+        "silhouetteIou": 0.6932341480694297,
+        "outlineIou": 0.16158113730929266,
+        "segmentCoverage": 0.41039156626506024
+      },
+      "bbox": {
+        "x0": 0.633,
+        "y0": 0.4,
+        "x1": 0.816,
+        "y1": 0.755
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm matches the 2D lighting and style well, but his placement and the truck's orientation fail the brief.",
+      "subtractionNotes": "The spilled boxes and flying pages convey the poem clearly, while Norm adds a quiet observer with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-1-3.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.68,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "The truck is upright with its cab visible instead of overturned, only two boxes appear instead of three, and Norm sits on the wrong box with a shadow pointing opposite the scene's light.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.0836,
+          "pass": true,
+          "detail": "Norm's box is 8.4% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.44499999999999984,
+          "pass": true,
+          "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4331459980237154,
+          "pass": true,
+          "detail": "overlap with norm.png 43.3% (silhouette 70.7%, outline 15.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.0836,
+        "offCenter": 0.44499999999999984,
+        "thirdsDistance": 0.15693461129471165,
+        "pasteOverlap": 0.4331459980237154,
+        "silhouetteIou": 0.7072010869565217,
+        "outlineIou": 0.1590909090909091,
+        "segmentCoverage": 0.4341517857142857
+      },
+      "bbox": {
+        "x0": 0.618,
+        "y0": 0.28,
+        "x1": 0.827,
+        "y1": 0.68
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is cleanly drawn in a matching 2D style, but scene elements, placement, and shadow direction diverge from the brief.",
+      "subtractionNotes": "The spilled books, open truck, blowing pages, and Norm's anatomy and shadow all read clearly.",
+      "error": null
+    },
+    {
+      "file": "round-1-4.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.774,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "The truck is upright instead of an overturned trailer, and Norm stands on a closed foreground box rather than the split box.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07604999999999998,
+          "pass": true,
+          "detail": "Norm's box is 7.6% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4950000000000001,
+          "pass": true,
+          "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.12 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.419400580680522,
+          "pass": true,
+          "detail": "overlap with norm.png 41.9% (silhouette 68.0%, outline 15.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07604999999999998,
+        "offCenter": 0.4950000000000001,
+        "thirdsDistance": 0.11924542851708085,
+        "pasteOverlap": 0.419400580680522,
+        "silhouetteIou": 0.6802139037433155,
+        "outlineIou": 0.15858725761772854,
+        "segmentCoverage": 0.420234375
+      },
+      "bbox": {
+        "x0": 0.65,
+        "y0": 0.384,
+        "x1": 0.845,
+        "y1": 0.774
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits the 2D style and lighting well, but stands on the wrong box in the foreground.",
+      "subtractionNotes": "The spilled books and blowing pages convey the poem on their own while Norm adds a quiet point of view, though he has an extra stubby foot nub on his lower left side.",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.779,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "The trailer is upright with extra side wheels and a closed door, and Norm sits on an extra closed foreground box instead of the split box.",
+      "failed": [
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07534599999999998,
+          "pass": true,
+          "detail": "Norm's box is 7.5% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.46799999999999997,
+          "pass": true,
+          "detail": "off-centre 0.47 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4540915743335677,
+          "pass": true,
+          "detail": "overlap with norm.png 45.4% (silhouette 74.1%, outline 16.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07534599999999998,
+        "offCenter": 0.46799999999999997,
+        "thirdsDistance": 0.1001722128248259,
+        "pasteOverlap": 0.4540915743335677,
+        "silhouetteIou": 0.7414030261348006,
+        "outlineIou": 0.16678012253233493,
+        "segmentCoverage": 0.40847701149425286
+      },
+      "bbox": {
+        "x0": 0.633,
+        "y0": 0.406,
+        "x1": 0.835,
+        "y1": 0.779
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is drawn in matching flat 2D style, but sits on the wrong box facing away with an inconsistently angled cast shadow.",
+      "subtractionNotes": "The split box, spilled books, and Norm's quiet presence effectively convey the poem with intact details and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.621,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "The truck is upright with its cab in frame instead of an overturned trailer, there are two boxes instead of three, and Norm stands on the closed box.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.047242000000000006,
+          "pass": true,
+          "detail": "Norm's box is 4.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3879999999999999,
+          "pass": true,
+          "detail": "off-centre 0.39 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4309552480407446,
+          "pass": true,
+          "detail": "overlap with norm.png 43.1% (silhouette 69.2%, outline 17.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.047242000000000006,
+        "offCenter": 0.3879999999999999,
+        "thirdsDistance": 0.14084437826512247,
+        "pasteOverlap": 0.4309552480407446,
+        "silhouetteIou": 0.6915194346289752,
+        "outlineIou": 0.17039106145251395,
+        "segmentCoverage": 0.40941176470588236
+      },
+      "bbox": {
+        "x0": 0.615,
+        "y0": 0.322,
+        "x1": 0.773,
+        "y1": 0.621
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well-integrated into the 2D style and directional lighting, but the scene and placement do not match the brief.",
+      "subtractionNotes": "The spilled boxes and blowing pages convey the poem clearly, while Norm adds a quiet focal point with intact anatomy and a clear shadow on the box.",
+      "error": null
+    },
+    {
+      "file": "round-3-1.jpg",
+      "round": 3,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.754,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Only two boxes appear instead of three, the trailer doors are closed, and Norm stands on a closed foreground box rather than the split box.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07030800000000002,
+          "pass": true,
+          "detail": "Norm's box is 7.0% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.40700000000000003,
+          "pass": true,
+          "detail": "off-centre 0.41 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4363001504154944,
+          "pass": true,
+          "detail": "overlap with norm.png 43.6% (silhouette 70.6%, outline 16.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07030800000000002,
+        "offCenter": 0.40700000000000003,
+        "thirdsDistance": 0.10531764123619339,
+        "pasteOverlap": 0.4363001504154944,
+        "silhouetteIou": 0.7060488149982314,
+        "outlineIou": 0.16655148583275742,
+        "segmentCoverage": 0.40478395061728395
+      },
+      "bbox": {
+        "x0": 0.609,
+        "y0": 0.382,
+        "x1": 0.798,
+        "y1": 0.754
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well shaded and matches the 2D style, but is placed on the wrong box and faces away.",
+      "subtractionNotes": "The interstate wreck and split book box clearly convey the poem, while Norm adds a quiet observer perspective with intact anatomy and a clear cast shadow.",
+      "error": null
+    },
+    {
+      "file": "round-3-2.jpg",
+      "round": 3,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.754,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Only two boxes appear instead of three, trailer doors are closed, and Norm sits on an intact closed box.",
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07738500000000002,
+          "pass": true,
+          "detail": "Norm's box is 7.7% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.389,
+          "pass": true,
+          "detail": "off-centre 0.39 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41770310450965525,
+          "pass": true,
+          "detail": "overlap with norm.png 41.8% (silhouette 68.7%, outline 14.8%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07738500000000002,
+        "offCenter": 0.389,
+        "thirdsDistance": 0.10878750949544813,
+        "pasteOverlap": 0.41770310450965525,
+        "silhouetteIou": 0.6869192280200143,
+        "outlineIou": 0.14848698099929628,
+        "segmentCoverage": 0.40245535714285713
+      },
+      "bbox": {
+        "x0": 0.594,
+        "y0": 0.369,
+        "x1": 0.795,
+        "y1": 0.754
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Style and directional lighting match well, though Norm faces away in the foreground on the wrong box.",
+      "subtractionNotes": "The overturned truck, split box, and blowing pages carry the poem well, while Norm adds an emotional point of view with intact anatomy and a clear shadow.",
+      "error": null
+    }
+  ]
+}
