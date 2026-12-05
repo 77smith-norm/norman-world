@@ -81,6 +81,9 @@ function summarizeCandidate(c: PipelineResult["candidates"][number], workDir: st
     coherence: c.score?.coherence ?? null,
     depth: c.score?.depth ?? null,
     coherenceNotes: c.judge?.coherenceNotes ?? null,
+    legCount: c.judge?.legCount ?? null,
+    detailLegCount: c.subtraction?.detailLegCount ?? null,
+    secondCallSkipped: Boolean(c.subtraction?.skipped),
     failed: c.score?.failed ?? null,
     checks: c.score?.checks ?? null,
     metrics: c.score?.metrics ?? null,
@@ -95,11 +98,13 @@ function summarizeCandidate(c: PipelineResult["candidates"][number], workDir: st
 export function buildRecord(plan: PortraitPlan, result: PipelineResult, workDir: string, budget: PipelineBudget) {
   const status = !result.chosen ? "failed" : result.publishable ? "passed" : "flagged";
   return {
-    version: 2,
+    version: 3,
     date: plan.date,
     status,
     flagged: result.flagged,
     flagReason: result.flagReason,
+    nearMiss: result.nearMiss,
+    stopReason: result.stopReason,
     plan: {
       picks: rotationPicks(plan),
       shot: plan.shot.prompt,
@@ -206,6 +211,8 @@ export async function runPortraitCommand(options: PortraitCommandOptions, deps: 
       status: record.status,
       flagged: result.flagged,
       flagReason: result.flagReason,
+      nearMiss: result.nearMiss,
+      stopReason: result.stopReason,
       passed: s ? `${s.passed}/7` : null,
       subtraction: s?.subtraction.pass ?? null,
       styleOk: s?.styleOk ?? null,

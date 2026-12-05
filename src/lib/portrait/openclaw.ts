@@ -71,6 +71,12 @@ export function parseCliJson(stdout: string): Record<string, any> {
   return JSON.parse(stdout.slice(start));
 }
 
+/** `usage.cost.total` from `openclaw ... --json`, when the provider reports it. */
+export function reportedCost(json: Record<string, any>): number | undefined {
+  const v = json?.usage?.cost?.total;
+  return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+}
+
 export function grokImagineGenerator(runner: Runner = spawnRunner, timeoutMs = 240_000): ImageGenerator {
   return {
     async generate({ prompt, referenceFile, count, outputBase }) {
@@ -92,7 +98,7 @@ export function grokImagineGenerator(runner: Runner = spawnRunner, timeoutMs = 2
       if (!json.ok) throw new Error(`image edit failed: ${JSON.stringify(json.error ?? json).slice(0, 400)}`);
       const files = (json.outputs ?? []).map((o: { path?: string }) => o.path).filter((p: unknown): p is string => typeof p === "string");
       if (files.length === 0) throw new Error("image edit returned no files");
-      return files;
+      return { files, costUsd: reportedCost(json) };
     }
   };
 }
@@ -110,7 +116,7 @@ export function geminiJudge(runner: Runner = spawnRunner, chain: readonly string
           const json = parseCliJson(result.stdout);
           const text = json.outputs?.[0]?.text;
           if (!json.ok || typeof text !== "string" || !text.trim()) throw new Error(`no text: ${JSON.stringify(json.error ?? {}).slice(0, 300)}`);
-          return { text, model };
+          return { text, model, costUsd: reportedCost(json) };
         } catch (error) {
           errors.push(`${model}: ${error instanceof Error ? error.message : String(error)}`);
         }

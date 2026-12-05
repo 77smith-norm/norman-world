@@ -73,6 +73,19 @@ describe("feedbackFor", () => {
     expect(fb).toContain("56%");
     expect(fb).not.toContain("Subtraction test (a)");
   });
+  it("passes the judge's coherence notes into scene-coherence feedback", () => {
+    const metrics = computeAutoMetrics({ x0: 0.6, y0: 0.5, x1: 0.75, y1: 0.75 }, null, null);
+    const base = scoreCandidate(
+      metrics,
+      { normFound: true, bbox: { x0: 0.6, y0: 0.5, x1: 0.75, y1: 0.75 }, facingCamera: false, interacting: true, lightMatch: true, blocksKeyObject: false, flat2dStyle: true, normCount: 1,
+        lightLowOrDirectional: true, castShadowVisible: true, onPlannedObject: false, sceneMatchesBrief: false, anatomyIntact: true, nearestToCamera: false },
+      { sceneCarriesPoem: true, normAddsSomething: true }
+    );
+    const fb = feedbackFor(base, plan, "The truck is upright instead of overturned, and Norm sits on the closed box.").join("\n");
+    expect(fb).toContain("The judge saw: The truck is upright instead of overturned, and Norm sits on the closed box. Correct each of those.");
+    expect(fb).not.toContain("Norm must sits");
+    expect(feedbackFor(base, plan, "ok").join("\n")).not.toContain("The judge saw");
+  });
 });
 
 describe("judge replies", () => {
@@ -96,6 +109,18 @@ describe("judge replies", () => {
     const v = parseSubtractionReply('{"scene_carries_poem": true, "norm_adds_something": true, "detail_anatomy_intact": false, "detail_cast_shadow_visible": "maybe"}');
     expect(v).toMatchObject({ detailAnatomyIntact: false, detailCastShadowVisible: false });
     expect(parseSubtractionReply('{"scene_carries_poem": true, "norm_adds_something": true}').detailAnatomyIntact).toBeUndefined();
+  });
+
+  it("asks for leg counts and judges scene match on the key object, not minor details", () => {
+    const plan = planPortrait(brief());
+    const j = buildJudgePrompt(plan);
+    expect(j).toContain('"leg_count"');
+    expect(j).toContain("Ignore minor props, background details and exact counts");
+    expect(j).toContain("tripod");
+    expect(buildSubtractionPrompt(plan, true)).toContain("detail_leg_count");
+    expect(parseJudgeReply('{"norm_found": true, "bbox": [600, 550, 800, 800], "facing_camera": false, "interacting": true, "light_match": true, "blocks_key_object": false, "flat_2d_style": true, "leg_count": "3"}').legCount).toBe(3);
+    expect(parseJudgeReply('{"norm_found": true, "bbox": [600, 550, 800, 800], "facing_camera": false, "interacting": true, "light_match": true, "blocks_key_object": false, "flat_2d_style": true}').legCount).toBeNull();
+    expect(parseSubtractionReply('{"scene_carries_poem": true, "norm_adds_something": true, "detail_leg_count": 3}').detailLegCount).toBe(3);
   });
 
   it("defaults missing gate answers to failing values", () => {

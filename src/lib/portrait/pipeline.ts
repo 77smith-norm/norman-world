@@ -1,30 +1,41 @@
 /**
- * Generate → score → keep the best, with bounded regeneration.
+ * Generate → score → keep the best, with bounded, cost-capped regeneration.
  *
- * Round 1 generates `initialCount` candidates from the character sheet. Each
- * candidate gets one vision-judge call (bbox + checks 4–7 + style, coherence
- * and depth gates), automatic
- * checks 1–3 from the bbox and outline segmentation, and one subtraction call
- * (original + Norm-erased copy). If none meets the publish bar, the next
- * round regenerates `retryCount` candidates with feedback naming the best
- * candidate's failed checks, until `maxRounds` or `maxImages` is reached.
- * If still nothing passes, the best-scoring candidate is returned flagged,
- * so the daily entry never fails because of the critic.
+ * Round 1 generates `initialCount` candidates from the character sheet.
+ * Candidates are scored one at a time, cheapest first:
+ *   1. one vision-judge call (bbox, checks 4–7, style, coherence, depth, legs)
+ *      plus the free automatic checks 1–3 and the depth proxy;
+ *   2. only if the candidate could still publish (or be a near miss), a second
+ *      call with the Norm-erased copy and a zoomed detail crop (subtraction
+ *      test, anatomy/legs and shadow re-check).
+ * Scoring stops at the first publishable candidate. If none publishes but the
+ * best is a near miss (only the scene-detail half of coherence failed), it is
+ * accepted instead of regenerating. Otherwise the next round regenerates
+ * `retryCount` with feedback naming the failed checks and the judge's own
+ * notes. Hard caps: `maxRounds`, `maxImages`, `maxImageCalls`,
+ * `maxVisionCalls` and `maxWallMs`. If nothing passes, the best candidate is
+ * returned flagged, so the daily entry never fails because of the critic.
  */
 import path from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Box, FigureMasks } from "./mask";
 import type { PortraitPlan } from "./plan";
 import { buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, feedbackFor, parseJudgeReply, parseSubtractionReply } from "./prompt";
-import { compareScores, computeAutoMetrics, scoreCandidate, type CandidateScore, type JudgeVerdict, type SubtractionVerdict } from "./score";
+import { compareScores, computeAutoMetrics, isNearMiss, scoreCandidate, worthSecondCall, type CandidateScore, type JudgeVerdict, type SubtractionVerdict } from "./score";
+
+export interface GenerateResult {
+  files: string[];
+  /** Provider-reported cost in USD, when the CLI reports it. */
+  costUsd?: number;
+}
 
 export interface ImageGenerator {
-  /** Generate `count` images for `prompt` using `referenceFile`; returns written file paths. */
-  generate(req: { prompt: string; referenceFile: string; count: number; outputBase: string }): Promise<string[]>;
+  /** Generate `count` images for `prompt` using `referenceFile`; returns written file paths (or files + cost). */
+  generate(req: { prompt: string; referenceFile: string; count: number; outputBase: string }): Promise<string[] | GenerateResult>;
 }
 
 export interface VisionJudge {
-  ask(req: { prompt: string; files: string[] }): Promise<{ text: string; model: string }>;
+  ask(req: { prompt: string; files: string[] }): Promise<{ text: string; model: string; costUsd?: number }>;
 }
 
 export interface ScoringTools {
@@ -41,11 +52,20 @@ export interface PipelineBudget {
   retryCount: number;
   maxRounds: number;
   maxImages: number;
+  /** Hard cap on image-generation CLI calls per run. */
+  maxImageCalls: number;
+  /** Hard cap on vision-judge calls per run (judge + subtraction/detail). */
+  maxVisionCalls: number;
   /** No new regeneration round starts after this much wall time (keeps the cron turn well under OpenClaw's 15-minute quiet-tool watchdog). */
   maxWallMs: number;
 }
 
-export const DEFAULT_BUDGET: PipelineBudget = { initialCount: 4, retryCount: 2, maxRounds: 3, maxImages: 8, maxWallMs: 300_000 };
+/**
+ * 2026-12-05: was 4 + 2 + 2 images and up to 16 vision calls, and every run from
+ * 11/30 to 12/04 spent all of it. Now 2 + 2 images, at most 2 image calls and
+ * 8 vision calls; typical runs stop after round 1.
+ */
+export const DEFAULT_BUDGET: PipelineBudget = { initialCount: 2, retryCount: 2, maxRounds: 2, maxImages: 4, maxImageCalls: 2, maxVisionCalls: 8, maxWallMs: 300_000 };
 
 export interface CandidateRecord {
   file: string;
@@ -73,7 +93,20 @@ export interface PipelineResult {
   flagReason: string | null;
   candidates: CandidateRecord[];
   rounds: RoundRecord[];
-  calls: { imageCalls: number; imagesGenerated: number; visionCalls: number };
+  calls: Calls;
+  /** Accepted a near miss (only the scene-detail half of coherence failed) instead of regenerating. */
+  nearMiss: boolean;
+  stopReason: string;
+}
+
+export interface Calls {
+  imageCalls: number;
+  imagesGenerated: number;
+  visionCalls: number;
+  /** Second calls skipped because the candidate could not clear the bar. */
+  visionCallsSkipped: number;
+  /** Sum of provider-reported costs (USD); calls that report none add nothing. */
+  reportedCostUsd: number;
 }
 
 export interface PipelineOptions {
@@ -91,40 +124,59 @@ export interface PipelineDeps {
   tools: ScoringTools;
 }
 
+class CapReached extends Error {}
+
+async function ask(deps: PipelineDeps, calls: Calls, budget: PipelineBudget, req: { prompt: string; files: string[] }) {
+  if (calls.visionCalls >= budget.maxVisionCalls) throw new CapReached(`vision-call cap (${budget.maxVisionCalls}) reached; not scored`);
+  calls.visionCalls++;
+  const reply = await deps.judge.ask(req);
+  if (typeof reply.costUsd === "number") calls.reportedCostUsd += reply.costUsd;
+  return reply;
+}
+
 async function scoreOne(
   file: string,
   round: number,
   plan: PortraitPlan,
   deps: PipelineDeps,
-  calls: PipelineResult["calls"]
+  calls: Calls,
+  budget: PipelineBudget
 ): Promise<CandidateRecord> {
   const record: CandidateRecord = { file, round, score: null };
+  const context = { foregroundWitness: Boolean(plan.shot.foregroundWitness) };
   try {
-    calls.visionCalls++;
-    const judgeReply = await deps.judge.ask({ prompt: buildJudgePrompt(plan), files: [file] });
+    const judgeReply = await ask(deps, calls, budget, { prompt: buildJudgePrompt(plan), files: [file] });
     const verdict = parseJudgeReply(judgeReply.text);
     record.judge = { ...verdict, model: judgeReply.model };
-    let subtraction: SubtractionVerdict = { sceneCarriesPoem: false, normAddsSomething: false, notes: "Norm not found; subtraction skipped" };
+    let subtraction: SubtractionVerdict = { sceneCarriesPoem: false, normAddsSomething: false, notes: "Norm not found; subtraction skipped", skipped: true };
     let figure: FigureMasks | null = null;
     if (verdict.bbox) {
       figure = await deps.tools.segment(file, verdict.bbox);
-      const erased = file.replace(/(\.[a-z]+)?$/i, ".erased.png");
-      await deps.tools.erase(file, verdict.bbox, erased);
-      const files = [file, erased];
-      if (deps.tools.crop) {
-        const detail = file.replace(/(\.[a-z]+)?$/i, ".detail.png");
-        await deps.tools.crop(file, verdict.bbox, detail);
-        files.push(detail);
+      const metrics = computeAutoMetrics(verdict.bbox, figure, deps.tools.reference);
+      if (!worthSecondCall(metrics, verdict, context)) {
+        calls.visionCallsSkipped++;
+        subtraction = { sceneCarriesPoem: false, normAddsSomething: false, notes: "skipped: cannot clear the bar on the first call", skipped: true };
+      } else if (calls.visionCalls >= budget.maxVisionCalls) {
+        subtraction = { sceneCarriesPoem: false, normAddsSomething: false, notes: `skipped: vision-call cap (${budget.maxVisionCalls}) reached`, skipped: true };
+      } else {
+        const erased = file.replace(/(\.[a-z]+)?$/i, ".erased.png");
+        await deps.tools.erase(file, verdict.bbox, erased);
+        const files = [file, erased];
+        if (deps.tools.crop) {
+          const detail = file.replace(/(\.[a-z]+)?$/i, ".detail.png");
+          await deps.tools.crop(file, verdict.bbox, detail);
+          files.push(detail);
+        }
+        const subReply = await ask(deps, calls, budget, { prompt: buildSubtractionPrompt(plan, files.length === 3), files });
+        subtraction = { ...parseSubtractionReply(subReply.text) };
+        record.subtraction = { ...subtraction, model: subReply.model };
       }
-      calls.visionCalls++;
-      const subReply = await deps.judge.ask({ prompt: buildSubtractionPrompt(plan, files.length === 3), files });
-      subtraction = parseSubtractionReply(subReply.text);
-      record.subtraction = { ...subtraction, model: subReply.model };
+      if (!record.subtraction) record.subtraction = subtraction;
+      record.score = scoreCandidate(metrics, verdict, subtraction, context);
     } else {
       record.subtraction = subtraction;
+      record.score = scoreCandidate(computeAutoMetrics(null, null, deps.tools.reference), verdict, subtraction, context);
     }
-    const metrics = computeAutoMetrics(verdict.bbox, figure, deps.tools.reference);
-    record.score = scoreCandidate(metrics, verdict, subtraction, { foregroundWitness: Boolean(plan.shot.foregroundWitness) });
   } catch (error) {
     record.error = error instanceof Error ? error.message : String(error);
   }
@@ -145,7 +197,9 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
   const budget = options.budget ?? DEFAULT_BUDGET;
   const log = options.log ?? (() => {});
   mkdirSync(options.workDir, { recursive: true });
-  const calls = { imageCalls: 0, imagesGenerated: 0, visionCalls: 0 };
+  const calls: Calls = { imageCalls: 0, imagesGenerated: 0, visionCalls: 0, visionCallsSkipped: 0, reportedCostUsd: 0 };
+  let stopReason = "round budget used";
+  let nearMiss = false;
   const candidates: CandidateRecord[] = [];
   const rounds: RoundRecord[] = [];
   const prompts = new Map<number, string>();
@@ -154,12 +208,24 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
   const startedAt = Date.now();
   for (let round = 1; round <= budget.maxRounds; round++) {
     if (round > 1 && Date.now() - startedAt > budget.maxWallMs) {
-      log(`round ${round}: skipped, wall-time budget of ${Math.round(budget.maxWallMs / 1000)}s used`);
+      stopReason = `wall-time budget (${Math.round(budget.maxWallMs / 1000)}s) used`;
+      log(`round ${round}: skipped, ${stopReason}`);
+      break;
+    }
+    if (calls.imageCalls >= budget.maxImageCalls) {
+      stopReason = `image-call cap (${budget.maxImageCalls}) reached`;
+      break;
+    }
+    if (round > 1 && calls.visionCalls >= budget.maxVisionCalls) {
+      stopReason = `vision-call cap (${budget.maxVisionCalls}) reached`;
       break;
     }
     const remaining = budget.maxImages - calls.imagesGenerated;
     const count = Math.min(round === 1 ? budget.initialCount : budget.retryCount, remaining);
-    if (count <= 0) break;
+    if (count <= 0) {
+      stopReason = `image cap (${budget.maxImages}) reached`;
+      break;
+    }
     const prompt = buildPortraitPrompt(options.plan, options.normDescription, feedback);
     prompts.set(round, prompt);
     const promptFile = path.join(options.workDir, `round-${round}-prompt.txt`);
@@ -170,12 +236,14 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
     let files: string[] = [];
     try {
       calls.imageCalls++;
-      files = await deps.generator.generate({
+      const generated = await deps.generator.generate({
         prompt,
         referenceFile: options.sheetFile,
         count,
         outputBase: path.join(options.workDir, `round-${round}.png`)
       });
+      files = Array.isArray(generated) ? generated : generated.files;
+      if (!Array.isArray(generated) && typeof generated.costUsd === "number") calls.reportedCostUsd += generated.costUsd;
     } catch (error) {
       roundRecord.error = error instanceof Error ? error.message : String(error);
       log(`round ${round}: generation failed: ${roundRecord.error}`);
@@ -187,11 +255,27 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
       if (rounds.length >= 2 && rounds[rounds.length - 2].generated === 0) break;
       continue;
     }
-    const scored = await Promise.all(files.map((file) => scoreOne(file, round, options.plan, deps, calls)));
-    candidates.push(...scored);
+    // One at a time, so scoring stops at the first publishable candidate.
+    let publishedEarly = false;
+    for (const file of files) {
+      const scored = await scoreOne(file, round, options.plan, deps, calls, budget);
+      candidates.push(scored);
+      if (scored.score?.publishable) {
+        publishedEarly = true;
+        break;
+      }
+    }
     const best = rankCandidates(candidates)[0];
-    if (best.score?.publishable) break;
-    feedback = best.score ? feedbackFor(best.score, options.plan) : [];
+    if (publishedEarly || best.score?.publishable) {
+      stopReason = "a candidate cleared the publish bar";
+      break;
+    }
+    if (best.score && isNearMiss(best.score)) {
+      nearMiss = true;
+      stopReason = "accepted a near miss (only scene detail differed from the brief)";
+      break;
+    }
+    feedback = best.score ? feedbackFor(best.score, options.plan, best.judge?.coherenceNotes) : [];
     log(`round ${round}: best ${best.score ? `${best.score.passed}/7` : "unscored"}; feedback ${feedback.length}`);
   }
 
@@ -202,12 +286,14 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
   else if (!chosen.score) flagReason = `no candidate could be scored (${chosen.error ?? "unknown error"})`;
   else if (!publishable) {
     const parts = [...chosen.score.failed.map((id) => `check ${id}`)];
-    if (!chosen.score.subtraction.pass) parts.push("subtraction test");
+    if (!chosen.score.subtraction.pass) parts.push(chosen.score.subtraction.skipped ? "subtraction test (not run)" : "subtraction test");
     if (!chosen.score.styleOk) parts.push("style");
     if (!chosen.score.singleNorm) parts.push("single Norm");
     if (!chosen.score.coherence.pass) parts.push("scene coherence");
     if (!chosen.score.depth.pass) parts.push("depth");
-    flagReason = `best candidate missed the publish bar: ${chosen.score.passed}/7; failed ${parts.join(", ")}`;
+    flagReason = nearMiss && isNearMiss(chosen.score)
+      ? `near miss accepted without retrying: ${chosen.score.passed}/7, only scene detail differed from the brief${chosen.judge?.coherenceNotes ? ` (${chosen.judge.coherenceNotes.replace(/[.\s]+$/, "")})` : ""}`
+      : `best candidate missed the publish bar: ${chosen.score.passed}/7; failed ${parts.join(", ")}`;
   }
   return {
     chosen,
@@ -217,6 +303,8 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
     flagReason,
     candidates,
     rounds,
-    calls
+    calls,
+    nearMiss: nearMiss && Boolean(chosen?.score && isNearMiss(chosen.score)),
+    stopReason
   };
 }

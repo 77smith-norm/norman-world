@@ -41,6 +41,12 @@ export const OFF_CENTER_MIN = 0.33;
 export const THIRDS_POINT_RADIUS = 0.08;
 export const PASTE_OVERLAP_MAX = 0.7;
 export const PUBLISH_MIN_CHECKS = 6;
+/** Norm has two short legs; three or more (a "tripod") is broken anatomy. null/undefined = not reported. */
+export const MAX_LEGS = 2;
+export function legsOk(count: number | null | undefined): boolean {
+  return count === null || count === undefined || count <= MAX_LEGS;
+}
+
 /** Depth proxy: Norm's bbox bottom edge must stay above this many frame-heights from the bottom. */
 export const DEPTH_BOTTOM_MARGIN = 0.12;
 /** Ranking prefers a frame share near this value (prompt asks for 5–8%, never over 10%). */
@@ -83,6 +89,8 @@ export interface JudgeVerdict {
   anatomyIntact: boolean;
   /** Depth: Norm is the nearest major object to the camera. */
   nearestToCamera: boolean;
+  /** Anatomy: legs/feet the judge counts on Norm (null = not reported). More than 2 fails anatomy (the 2026-12-04 "tripod" leg). */
+  legCount?: number | null;
   notes?: string;
   coherenceNotes?: string;
 }
@@ -99,6 +107,10 @@ export interface SubtractionVerdict {
   detailAnatomyIntact?: boolean;
   /** Zoomed detail view re-check: a distinct shadow cast by Norm is visible. */
   detailCastShadowVisible?: boolean;
+  /** Zoomed detail view re-check: legs/feet counted on Norm. */
+  detailLegCount?: number | null;
+  /** The second (subtraction + detail) call was skipped because the candidate could not clear the bar anyway. */
+  skipped?: boolean;
   notes?: string;
 }
 
@@ -116,7 +128,7 @@ export interface AutoMetrics {
 export interface CandidateScore {
   checks: CheckResult[];
   passed: number;
-  subtraction: { sceneCarriesPoem: boolean; normAddsSomething: boolean; pass: boolean };
+  subtraction: { sceneCarriesPoem: boolean; normAddsSomething: boolean; pass: boolean; skipped?: boolean };
   styleOk: boolean;
   singleNorm: boolean;
   coherence: { onPlannedObject: boolean; sceneMatchesBrief: boolean; anatomyIntact: boolean; pass: boolean };
@@ -268,7 +280,7 @@ export function scoreCandidate(
   // Anatomy and the cast shadow must hold in BOTH views: the whole frame and the zoomed detail crop.
   judge = {
     ...judge,
-    anatomyIntact: judge.anatomyIntact && (subtraction.detailAnatomyIntact ?? true),
+    anatomyIntact: judge.anatomyIntact && (subtraction.detailAnatomyIntact ?? true) && legsOk(judge.legCount) && legsOk(subtraction.detailLegCount),
     castShadowVisible: judge.castShadowVisible && (subtraction.detailCastShadowVisible ?? true)
   };
   const checks = [...automaticChecks(metrics, judge.normFound), ...judgeChecks(judge)];
@@ -276,7 +288,8 @@ export function scoreCandidate(
   const sub = {
     sceneCarriesPoem: subtraction.sceneCarriesPoem,
     normAddsSomething: judge.normFound && subtraction.normAddsSomething,
-    pass: subtraction.sceneCarriesPoem && judge.normFound && subtraction.normAddsSomething
+    pass: subtraction.sceneCarriesPoem && judge.normFound && subtraction.normAddsSomething,
+    ...(subtraction.skipped ? { skipped: true } : {})
   };
   const styleOk = judge.flat2dStyle;
   const singleNorm = judge.normCount <= 1;
@@ -311,6 +324,7 @@ export function rankKey(s: CandidateScore): number[] {
   const subParts = Number(s.subtraction.sceneCarriesPoem) + Number(s.subtraction.normAddsSomething);
   return [
     Number(s.publishable),
+    Number(isNearMiss(s)),
     Number(s.coherence.pass),
     Number(s.depth.pass),
     s.passed,
@@ -328,4 +342,31 @@ export function compareScores(a: CandidateScore, b: CandidateScore): number {
     if (ka[i] !== kb[i]) return kb[i] - ka[i];
   }
   return 0;
+}
+
+/**
+ * Near miss: everything clears the bar except the scene-detail half of the
+ * coherence gate (the scene drifted from the brief's specifics while Norm is on
+ * the planned object with intact anatomy). The 2026-11-30 → 12-04 runs failed
+ * only this and burned every retry; the pipeline now accepts such a candidate
+ * instead of regenerating.
+ */
+export function isNearMiss(s: CandidateScore): boolean {
+  return (
+    !s.publishable &&
+    s.passed >= PUBLISH_MIN_CHECKS &&
+    s.subtraction.pass &&
+    s.styleOk &&
+    s.singleNorm &&
+    s.depth.pass &&
+    s.coherence.onPlannedObject &&
+    s.coherence.anatomyIntact &&
+    !s.coherence.sceneMatchesBrief
+  );
+}
+
+/** Could this candidate still publish (or be a near miss) if the second call came back clean? Used to skip that call. */
+export function worthSecondCall(metrics: AutoMetrics, judge: JudgeVerdict, context: ScoreContext): boolean {
+  const optimistic = scoreCandidate(metrics, judge, { sceneCarriesPoem: true, normAddsSomething: true }, context);
+  return optimistic.publishable || isNearMiss(optimistic);
 }
