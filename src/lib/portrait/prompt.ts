@@ -59,7 +59,8 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** One instruction per failed check, naming the check (used for regeneration). */
-export function feedbackFor(score: CandidateScore, plan: PortraitPlan): string[] {
+/** coherenceNotes: the judge's own words on what didn't match, passed through so the retry fixes specifics. */
+export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherenceNotes?: string): string[] {
   const b = plan.brief;
   const out: string[] = [];
   const share = score.metrics.frameShare;
@@ -84,10 +85,12 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan): string[]
   }
   if (!score.coherence.pass) {
     const parts: string[] = [];
-    if (!score.coherence.onPlannedObject) parts.push(`Norm wasn't where the brief puts him; Norm must ${plan.placement}, not on any other object`);
+    if (!score.coherence.onPlannedObject) parts.push(`Norm wasn't where the brief puts him; place him so that he ${plan.placement}, not on any other object`);
     if (!score.coherence.sceneMatchesBrief) parts.push(`the scene's objects didn't match the brief; draw exactly what it describes (${b.keyObject}) and add nothing else`);
     if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip");
-    out.push(`Scene-coherence gate failed: ${parts.join("; ") || "draw exactly one Norm, on the planned spot"}.`);
+    const notes = coherenceNotes?.trim();
+    const seen = notes && notes.toLowerCase() !== "ok" ? ` The judge saw: ${notes.replace(/[.\s]+$/, "")}. Correct each of those.` : "";
+    out.push(`Scene-coherence gate failed: ${parts.join("; ") || "draw exactly one Norm, on the planned spot"}.${seen}`);
   }
   if (!score.depth.pass && !score.depth.waived) {
     out.push(

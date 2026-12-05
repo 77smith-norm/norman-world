@@ -73,6 +73,19 @@ describe("feedbackFor", () => {
     expect(fb).toContain("56%");
     expect(fb).not.toContain("Subtraction test (a)");
   });
+  it("passes the judge's coherence notes into scene-coherence feedback", () => {
+    const metrics = computeAutoMetrics({ x0: 0.6, y0: 0.5, x1: 0.75, y1: 0.75 }, null, null);
+    const base = scoreCandidate(
+      metrics,
+      { normFound: true, bbox: { x0: 0.6, y0: 0.5, x1: 0.75, y1: 0.75 }, facingCamera: false, interacting: true, lightMatch: true, blocksKeyObject: false, flat2dStyle: true, normCount: 1,
+        lightLowOrDirectional: true, castShadowVisible: true, onPlannedObject: false, sceneMatchesBrief: false, anatomyIntact: true, nearestToCamera: false },
+      { sceneCarriesPoem: true, normAddsSomething: true }
+    );
+    const fb = feedbackFor(base, plan, "The truck is upright instead of overturned, and Norm sits on the closed box.").join("\n");
+    expect(fb).toContain("The judge saw: The truck is upright instead of overturned, and Norm sits on the closed box. Correct each of those.");
+    expect(fb).not.toContain("Norm must sits");
+    expect(feedbackFor(base, plan, "ok").join("\n")).not.toContain("The judge saw");
+  });
 });
 
 describe("judge replies", () => {

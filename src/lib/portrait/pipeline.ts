@@ -191,7 +191,7 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
     candidates.push(...scored);
     const best = rankCandidates(candidates)[0];
     if (best.score?.publishable) break;
-    feedback = best.score ? feedbackFor(best.score, options.plan) : [];
+    feedback = best.score ? feedbackFor(best.score, options.plan, best.judge?.coherenceNotes) : [];
     log(`round ${round}: best ${best.score ? `${best.score.passed}/7` : "unscored"}; feedback ${feedback.length}`);
   }
 
