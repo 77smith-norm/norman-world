@@ -69,12 +69,13 @@ AGENT-ASSISTED CREATIVE STEPS:
      "light": "light source, direction and colour",
      "focalPoint": "where the eye should land",
      "keyObject": "the poem's key object, which Norm must never cover",
-     "normPlacement": "REQUIRED: where Norm physically is, as a verb phrase after 'Norm', e.g. 'sits on the bow railing of the towed hull, right where the towline is made fast'",
+     "normPlacement": "REQUIRED: the ONE visible surface Norm sits or stands on, as a verb phrase after 'Norm', e.g. 'sits on the bow railing of the towed hull'",
      "normAction": "optional: what Norm is doing, physically tied to the scene"
    }
    ```
    - Design the shot without Norm first: `setting` must not mention Norm.
-   - `normPlacement` is required (the tool rejects the brief without it). Norm must sit or stand on the poem's key object, or on a part of the setting named in `setting` — never on anything the scene doesn't name. Describe each key object in `setting` with its kind, condition and count (e.g. "exactly two vessels: one small working tug and one huge derelict hull with no wheelhouse"), so the scorer can check the scene matches.
+   - `normPlacement` is required (the tool rejects the brief without it). Name exactly one unambiguous, clearly visible surface on the key object or on the single largest element of `setting` (e.g. "sits on the top edge of the split cardboard box"). Never a surface that several similar objects share ("one of the boxes", "a ring stone"), never two places, and nothing the scene doesn't name.
+   - Keep `setting` simple enough for an image model to draw reliably: the key object plus one or two main elements, each with its kind and condition (e.g. "one small working tug and one huge derelict hull with no wheelhouse"). Do not specify exact counts above two, missing parts ("no lower jaw"), or fine details ("five bands of soot", "seven stones"); the image model can't hit them and the scorer only checks the key object and main elements.
    - Pick the `mood` that fits the poem. Only `playful` allows his usual :3 smile; endings, losses and quiet days are `quiet`, `wistful`, `watchful` or `solemn`.
    - Do not choose the camera angle or Norm's position, role or facing. The tool rotates those daily so the portraits don't all look alike.
 
@@ -82,8 +83,8 @@ AGENT-ASSISTED CREATIVE STEPS:
    ```bash
    bun run content:portrait memory/portrait-brief-YYYY-MM-DD.json --yes --pretty
    ```
-   - It takes about 2–5 minutes. Run it with an exec timeout of at least 900 seconds and wait for it to finish; if exec backgrounds it, poll the process until it exits. Do not start a second copy.
-   - The tool builds the full prompt (canonical description from `~/.openclaw/workspace/avatars/norm.txt`, the character sheet `portrait/norm-character-sheet.png` as an identity-only reference, and Russell's integration rules), generates 4 candidates with `xai/grok-imagine-image` pinned to 1:1 and 1K, scores each with the Norm Integration Score (7 checks plus the subtraction test, judged by the `google/gemini-4-hydrogen` vision chain), regenerates with feedback naming the failed checks when none pass (at most 8 images in total), and writes `images/YYYY-MM-DD-norm.png`, `prompts/YYYY-MM-DD-prompt.txt` and `memory/portrait-YYYY-MM-DD.json`.
+   - It usually takes 1–3 minutes. Run it with an exec timeout of at least 900 seconds and wait for it to finish; if exec backgrounds it, poll the process until it exits. Do not start a second copy.
+   - The tool builds the full prompt (canonical description from `~/.openclaw/workspace/avatars/norm.txt`, the character sheet `portrait/norm-character-sheet.png` as an identity-only reference, and Russell's integration rules), generates 2 candidates with `xai/grok-imagine-image` pinned to 1:1 and 1K, scores them one at a time with the Norm Integration Score (7 checks plus the subtraction test, judged by the `google/gemini-4-hydrogen` vision chain; cheap checks first, stopping at the first pass), accepts a near miss where only scene details differ, otherwise regenerates once with feedback naming the failed checks and the judge's notes (at most 4 images, 2 image calls and 8 vision calls in total), and writes `images/YYYY-MM-DD-norm.png`, `prompts/YYYY-MM-DD-prompt.txt` and `memory/portrait-YYYY-MM-DD.json`.
    - Do not call `image_generate` for the daily portrait, do not use `avatars/norm.png` as a reference, and do not edit the generated prompt or image afterwards.
    - Do not use OpenAI, Google Gemini image generation, Nano Banana, or OpenRouter for routine daily portraits unless Russell explicitly asked for a repair/backfill with those providers.
    - `"status": "passed"`: report `portrait passed N/7` in the summary. `"status": "flagged"`: the best candidate was installed anyway; report `portrait flagged: <flagReason>`. Exit code 3 means the portrait already exists; do not overwrite it.

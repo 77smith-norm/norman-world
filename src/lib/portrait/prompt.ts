@@ -18,7 +18,7 @@ export const STYLE_CLOSE =
   "Keep the whole picture, scene and Norm alike, in that same flat 2D illustration style — never photorealistic, never a 3D render, no glossy or plastic shading. Norm stays round, never flattened or stretched. Do not include any text, letters, or words in the image.";
 
 export const ANATOMY_LINE =
-  "Norm's anatomy stays intact: exactly one thin curved antenna rising from the top of his head, with the small golden orb attached at its tip (never floating loose or drawn as a separate light), one round body, two small arms, two small legs.";
+  "Norm's anatomy stays intact: exactly one thin curved antenna rising from the top of his head, with the small golden orb attached at its tip (never floating loose or drawn as a separate light), one round body, two small arms, exactly two short legs (never a third leg, stump or prop).";
 
 function depthLine(plan: PortraitPlan): string {
   if (plan.shot.foregroundWitness) {
@@ -77,17 +77,17 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
     notBlocking: `Check 7 (not blocking) failed: Norm covered ${b.keyObject}. Keep ${b.keyObject} fully visible and move Norm aside.`
   };
   for (const id of score.failed) out.push(messages[id]);
-  if (!score.subtraction.sceneCarriesPoem) {
+  if (!score.subtraction.skipped && !score.subtraction.sceneCarriesPoem) {
     out.push(`Subtraction test (a) failed: without Norm the scene didn't carry the poem. Make ${b.subject} and ${b.keyObject} the clear subject.`);
   }
-  if (!score.subtraction.normAddsSomething) {
+  if (!score.subtraction.skipped && !score.subtraction.normAddsSomething) {
     out.push(`Subtraction test (b) failed: the picture lost nothing without Norm. Give him a real part in the story: ${plan.action}.`);
   }
   if (!score.coherence.pass) {
     const parts: string[] = [];
     if (!score.coherence.onPlannedObject) parts.push(`Norm wasn't where the brief puts him; place him so that he ${plan.placement}, not on any other object`);
     if (!score.coherence.sceneMatchesBrief) parts.push(`the scene's objects didn't match the brief; draw exactly what it describes (${b.keyObject}) and add nothing else`);
-    if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip");
+    if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short feet (no third leg)");
     const notes = coherenceNotes?.trim();
     const seen = notes && notes.toLowerCase() !== "ok" ? ` The judge saw: ${notes.replace(/[.\s]+$/, "")}. Correct each of those.` : "";
     out.push(`Scene-coherence gate failed: ${parts.join("; ") || "draw exactly one Norm, on the planned spot"}.${seen}`);
@@ -112,7 +112,7 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     `The planned light: ${b.light}`,
     `The planned placement: Norm ${plan.placement}.`,
     "Answer only about what is actually visible. Be strict: when in doubt, answer the way that fails. Reply with ONLY one JSON object, no prose, with exactly these keys:",
-    '{"norm_found": boolean, "bbox": [x0, y0, x1, y1], "facing_camera": boolean, "interacting": boolean, "light_match": boolean, "light_low_or_directional": boolean, "cast_shadow_visible": boolean, "blocks_key_object": boolean, "flat_2d_style": boolean, "norm_count": integer, "on_planned_object": boolean, "scene_matches_brief": boolean, "anatomy_intact": boolean, "nearest_to_camera": boolean, "coherence_notes": string, "notes": string}',
+    '{"norm_found": boolean, "bbox": [x0, y0, x1, y1], "facing_camera": boolean, "interacting": boolean, "light_match": boolean, "light_low_or_directional": boolean, "cast_shadow_visible": boolean, "blocks_key_object": boolean, "flat_2d_style": boolean, "norm_count": integer, "on_planned_object": boolean, "scene_matches_brief": boolean, "anatomy_intact": boolean, "leg_count": integer, "nearest_to_camera": boolean, "coherence_notes": string, "notes": string}',
     "- bbox: Norm's tight bounding box including his antenna, integers 0-1000, origin top-left; [0,0,0,0] if not found.",
     "- facing_camera: true if Norm's face looks straight at the viewer.",
     "- norm_count: how many Norm figures appear in the image (0, 1, 2, ...).",
@@ -121,8 +121,9 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     "- light_low_or_directional: true if the scene's light is low or clearly directional (sunset, sunrise, a lamp, a spotlight, strong sun from one side).",
     "- cast_shadow_visible: true only if you can see a distinct shadow cast by Norm on a surface (deck, ground, water), not just shading on his body.",
     "- on_planned_object: true only if Norm is physically on, or touching, the object/part named in the planned placement. false if he is on a different object, an extra object not in the plan, or floating.",
-    "- scene_matches_brief: true only if the scene's key objects match the planned scene in kind, condition and count (e.g. a rusted derelict hull is not a working ship with a wheelhouse; one tug means one tug), and there are no extra major objects that compete with them.",
-    "- anatomy_intact: true only if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole (no detached or floating orb, no second antenna, no missing or extra limbs).",
+    "- scene_matches_brief: true if the poem's key object and the scene's one or two main elements are present and recognisable in kind and condition (e.g. a rusted derelict hull is not a working ship with a wheelhouse), and no extra major object competes with them. Ignore minor props, background details and exact counts of small items; judge only what carries the poem.",
+    "- anatomy_intact: true only if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole (no detached or floating orb, no second antenna, no missing or extra limbs; three or more legs or feet, like a tripod, is false).",
+    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg).",
     "- nearest_to_camera: true if Norm is the nearest major object to the camera (closer than every other significant scene element), i.e. he sits in the foreground rather than the mid-ground.",
     "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
@@ -140,14 +141,15 @@ export function buildSubtractionPrompt(plan: PortraitPlan, withDetail = false): 
     `The illustration is meant to carry this poem: "${b.sentiment}" (key object: ${b.keyObject}).`,
     "Reply with ONLY one JSON object, no prose:",
     withDetail
-      ? '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "detail_anatomy_intact": boolean, "detail_cast_shadow_visible": boolean, "notes": string}'
+      ? '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "detail_anatomy_intact": boolean, "detail_leg_count": integer, "detail_cast_shadow_visible": boolean, "notes": string}'
       : '{"scene_carries_poem": boolean, "norm_adds_something": boolean, "notes": string}',
     "- scene_carries_poem: in image 2 (Norm erased), does the scene alone still clearly convey the poem?",
     "- norm_adds_something: comparing image 1 with image 2, does image 1 gain something real from Norm (story, emotion, scale, a point of view)? false if Norm is a distraction or the poem reads better without him."
   ];
   if (withDetail) {
     lines.push(
-      "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false if the orb looks detached, the antenna is missing or doubled, or limbs are broken or extra.",
+      "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false if the orb looks detached, the antenna is missing or doubled, or limbs are broken or extra (three legs or feet, like a tripod, is false).",
+      "- detail_leg_count: in image 3, how many legs/feet does Norm have? (He should have exactly 2.)",
       "- detail_cast_shadow_visible: in image 3, can you see a distinct shadow that Norm casts onto the surface he is on or beside (not just shading on his body)?"
     );
   }
@@ -192,6 +194,11 @@ function optBool(v: unknown, fallback: boolean): boolean {
   return fallback;
 }
 
+function optInt(v: unknown): number | null {
+  const n = typeof v === "string" ? Number(v) : v;
+  return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.round(n)) : null;
+}
+
 export function parseBox(v: unknown): Box | null {
   if (!Array.isArray(v) || v.length !== 4 || !v.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   const [x0, y0, x1, y1] = (v as number[]).map((n) => Math.min(1000, Math.max(0, n)) / 1000);
@@ -217,6 +224,7 @@ export function parseJudgeReply(text: string): JudgeVerdict {
     sceneMatchesBrief: optBool(o.scene_matches_brief, false),
     anatomyIntact: optBool(o.anatomy_intact, false),
     nearestToCamera: optBool(o.nearest_to_camera, true),
+    legCount: optInt(o.leg_count),
     coherenceNotes: typeof o.coherence_notes === "string" ? o.coherence_notes : undefined,
     normCount: typeof o.norm_count === "number" && Number.isFinite(o.norm_count) ? Math.max(0, Math.round(o.norm_count)) : normFound ? 1 : 0,
     notes: typeof o.notes === "string" ? o.notes : undefined
@@ -231,6 +239,7 @@ export function parseSubtractionReply(text: string): SubtractionVerdict {
     notes: typeof o.notes === "string" ? o.notes : undefined
   };
   if ("detail_anatomy_intact" in o) out.detailAnatomyIntact = optBool(o.detail_anatomy_intact, false);
+  if ("detail_leg_count" in o) out.detailLegCount = optInt(o.detail_leg_count);
   if ("detail_cast_shadow_visible" in o) out.detailCastShadowVisible = optBool(o.detail_cast_shadow_visible, false);
   return out;
 }
