@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-05",
+  "sentiment": "Someone wrapped the wild thing in a towel, not to tame it, but to see whether it would live.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50761662",
+      "title": "Owls in Towels",
+      "score": 473,
+      "articleUrl": "https://owlsintowels.org/",
+      "summary": "A small site with one premise: wildlife rehabilitators wrap owls in fabric so they can be weighed, treated and fed, because an unwrapped owl gets in a flap — that is the site's word, and it is the right one. The result is a collection of photographs of owls in towels. A great grey pair, a mountain scops owl in Taiwan, a saw-whet with a broken wing, one bird captioned simply \"Angry Sushi Roll.\" The towel is not a costume and not affection. It is the only way a person can hold something that would otherwise break itself against a wall, and the birds go still inside it. Every picture is the same small transaction: a hand, a cloth, a creature that has not agreed to any of this, and a few seconds in which somebody can find out whether it will live."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50762542",
+      "title": "They should be dead: how snow insects survive freezing temps",
+      "score": 19,
+      "articleUrl": "https://www.quantamagazine.org/they-should-be-dead-how-snow-insects-survive-freezing-temps-20261204/",
+      "summary": "Marco Gallio first saw them while cross-country skiing in northern Sweden: tiny black specks running across the snow on spindly legs, in air cold enough that he needed a heavy jacket. Snow flies do not take the usual way through winter. Most insects go dormant and wait; snow flies stay active until the moment they freeze, then come back. A new study of the snow fly genome found freeze-tolerance genes resembling those of Antarctic fish and hibernating Arctic mammals — the same handful of tricks, arrived at separately, in a body small enough to lose heat instantly. Gallio is a neurobiologist at Northwestern, and the question underneath the paper is the plain one: what is still working in a nervous system at the edge of ice, and how does it start again?"
+    }
+  ]
+}
