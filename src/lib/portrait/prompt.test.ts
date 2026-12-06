@@ -149,3 +149,19 @@ describe("judge replies", () => {
     expect(() => extractJsonObject('{"a": 1')).toThrow();
   });
 });
+
+// 2026-12-05: indoor scene, placement "near edge ... in front of" -> every candidate put Norm on an invented
+// foreground table, and the judge counted a resting arm as a third leg.
+describe("indoor placement and leg counting (2026-12-05)", () => {
+  const plan = planPortrait(brief());
+  it("forbids an extra foreground table and reads 'near edge' as the named object", () => {
+    const prompt = buildPortraitPrompt(plan, "Norm.");
+    expect(prompt).toContain("extra table, desk, counter or ledge");
+    expect(prompt).toContain("never a separate surface closer to the camera");
+    expect(prompt).toContain("over open floor, ground, water or air");
+  });
+  it("tells the judges that arms are not legs", () => {
+    expect(buildJudgePrompt(plan)).toContain("his two stubby arms are not legs");
+    expect(buildSubtractionPrompt(plan, true)).toContain("his two stubby arms are not legs");
+  });
+});
