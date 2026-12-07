@@ -1,0 +1,593 @@
+{
+  "version": 3,
+  "date": "2026-12-06",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 4/7; failed check frameShare, check action, check lightMatch, subtraction test (not run), style",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-06",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a watchful, attentive expression, eyes on the focal point",
+    "action": "tilts his head back, reading the pane",
+    "placement": "stands on the narrow stone window ledge below the glowing symbols",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-06",
+    "sentiment": "The trams came and went; one stranger looked up and read a window that had waited years to be read.",
+    "subject": "A cryptogram of strange symbols installed in the tall ground-floor window of a law firm, legible from the street to anyone who stops looking at the tram.",
+    "moment": "Blue hour, between one tram and the next, when a waiting passenger tilts his head up at the pane instead of the rails.",
+    "feeling": "Patient attention rewarded — the quiet pleasure of noticing something that was always there.",
+    "mood": "watchful",
+    "setting": "A narrow old-city street of wet cobblestones with a tram stop in front of a stone office building; the building's tall ground-floor window glows from inside and is covered edge to edge in rows of small carved symbols, like a page of unreadable writing held up to the street.",
+    "light": "Amber light spilling from inside the window onto the wet stones, against a cold blue dusk sky above the rooftops.",
+    "focalPoint": "The illuminated window full of symbols, halfway up the frame.",
+    "keyObject": "The tall ground-floor window covered in rows of carved symbols.",
+    "normPlacement": "stands on the narrow stone window ledge below the glowing symbols",
+    "normAction": "tilts his head back, reading the pane"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.076626
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 1 (frame share) failed: Norm was only 2% of the frame. Make him clearly visible at about 6–10% of the frame.",
+        "Check 5 (action) failed: Norm wasn't doing anything. Have him tilts his head back, reading the pane, physically touching part of the scene.",
+        "Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (Amber light spilling from inside the window onto the wet stones, against a cold blue dusk sky above the rooftops.), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.",
+        "Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 4,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": false,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.654,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [
+      "frameShare",
+      "action",
+      "lightMatch"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.017622000000000002,
+        "pass": false,
+        "detail": "Norm's box is 1.8% of the frame (target 3–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.41100000000000003,
+        "pass": true,
+        "detail": "off-centre 0.41 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.43213410849623335,
+        "pass": true,
+        "detail": "overlap with norm.png 43.2% (silhouette 72.5%, outline 13.9%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": false,
+        "detail": "Norm isn't touching or doing anything with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": false,
+        "detail": "Norm's light/shadow doesn't match the scene"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.017622000000000002,
+      "offCenter": 0.41100000000000003,
+      "thirdsDistance": 0.10883078098079098,
+      "pasteOverlap": 0.43213410849623335,
+      "silhouetteIou": 0.7252518235498437,
+      "outlineIou": 0.13901639344262295,
+      "segmentCoverage": 0.37633426966292133
+    },
+    "bbox": {
+      "x0": 0.656,
+      "y0": 0.476,
+      "x1": 0.755,
+      "y1": 0.654
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm is placed correctly on the window ledge facing the glowing symbols, though his 2D shading does not match the photorealistic scene's warm lighting.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 3,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.616,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "frameShare",
+        "offCenter",
+        "action",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.017977999999999994,
+          "pass": false,
+          "detail": "Norm's box is 1.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.30699999999999994,
+          "pass": false,
+          "detail": "off-centre 0.31 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4316659489332687,
+          "pass": true,
+          "detail": "overlap with norm.png 43.2% (silhouette 73.1%, outline 13.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.017977999999999994,
+        "offCenter": 0.30699999999999994,
+        "thirdsDistance": 0.14028591835565277,
+        "pasteOverlap": 0.4316659489332687,
+        "silhouetteIou": 0.7312806158152554,
+        "outlineIou": 0.13205128205128205,
+        "segmentCoverage": 0.38125
+      },
+      "bbox": {
+        "x0": 0.603,
+        "y0": 0.438,
+        "x1": 0.704,
+        "y1": 0.616
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands on the planned ledge facing the glowing symbol window, though he lacks warm rim lighting from behind.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 4,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.654,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "frameShare",
+        "action",
+        "lightMatch"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.017622000000000002,
+          "pass": false,
+          "detail": "Norm's box is 1.8% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.41100000000000003,
+          "pass": true,
+          "detail": "off-centre 0.41 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43213410849623335,
+          "pass": true,
+          "detail": "overlap with norm.png 43.2% (silhouette 72.5%, outline 13.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": false,
+          "detail": "Norm's light/shadow doesn't match the scene"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.017622000000000002,
+        "offCenter": 0.41100000000000003,
+        "thirdsDistance": 0.10883078098079098,
+        "pasteOverlap": 0.43213410849623335,
+        "silhouetteIou": 0.7252518235498437,
+        "outlineIou": 0.13901639344262295,
+        "segmentCoverage": 0.37633426966292133
+      },
+      "bbox": {
+        "x0": 0.656,
+        "y0": 0.476,
+        "x1": 0.755,
+        "y1": 0.654
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is placed correctly on the window ledge facing the glowing symbols, though his 2D shading does not match the photorealistic scene's warm lighting.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.741,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm stands on the sidewalk instead of the window ledge, and the tram stop is missing.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04926500000000001,
+          "pass": true,
+          "detail": "Norm's box is 4.9% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.33299999999999996,
+          "pass": true,
+          "detail": "off-centre 0.33 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43779668403443395,
+          "pass": true,
+          "detail": "overlap with norm.png 43.8% (silhouette 71.4%, outline 16.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04926500000000001,
+        "offCenter": 0.33299999999999996,
+        "thirdsDistance": 0.07316685649178102,
+        "pasteOverlap": 0.43779668403443395,
+        "silhouetteIou": 0.7135380321004885,
+        "outlineIou": 0.16205533596837945,
+        "segmentCoverage": 0.3897664835164835
+      },
+      "bbox": {
+        "x0": 0.583,
+        "y0": 0.446,
+        "x1": 0.75,
+        "y1": 0.741
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Flat 2D illustration with matching light and cast shadow, though placement and street details miss the brief.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.711,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on a separate foreground window ledge instead of below the glowing symbols, and the tram stop is missing.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "action"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.043050000000000005,
+          "pass": true,
+          "detail": "Norm's box is 4.3% of the frame (target 3–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5539999999999998,
+          "pass": true,
+          "detail": "off-centre 0.55 of half-width (target ≥ 0.33), 0.15 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4149720029792997,
+          "pass": true,
+          "detail": "overlap with norm.png 41.5% (silhouette 69.7%, outline 13.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": false,
+          "detail": "Norm isn't touching or doing anything with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.043050000000000005,
+        "offCenter": 0.5539999999999998,
+        "thirdsDistance": 0.14834915645942245,
+        "pasteOverlap": 0.4149720029792997,
+        "silhouetteIou": 0.6969484391441599,
+        "outlineIou": 0.13299556681443953,
+        "segmentCoverage": 0.429066265060241
+      },
+      "bbox": {
+        "x0": 0.702,
+        "y0": 0.424,
+        "x1": 0.852,
+        "y1": 0.711
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm has matching directional lighting and 2D style, but is placed on the wrong ledge and the tram stop is absent.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}

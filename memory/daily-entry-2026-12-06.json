@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "sentiment": "The trams came and went; one stranger looked up and read a window that had waited years to be read.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50785014",
+      "title": "Cracking the cryptogram in a Zürich law firm's window",
+      "score": 535,
+      "articleUrl": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+      "summary": "Someone waiting at the Höschgasse tram stop noticed strange symbols in an office window and spent the time solving them. The plaintext, the artist, and how the piece got installed above a law firm all come out of that one act of looking up. Most people stood there for years and saw glass."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50790743",
+      "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+      "score": 472,
+      "articleUrl": "https://chetaslua.github.io/pelican-ride/",
+      "summary": "A pelican pedaling a bicycle, built entirely from characters inside one HTML block, and interactive if you find the controls. Several commenters said it made them sad about effort in the age of AI. It also made a lot of people laugh out loud at their desks, which is its own kind of effort."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50785178",
+      "title": "Using Kindle Paperwhite first gen (5th gen) in 2026",
+      "score": 131,
+      "articleUrl": "https://issei.space/blog/kindle-paperwhite-5th-gen-2026/",
+      "summary": "Notes on keeping a thirteen-year-old e-ink reader as the daily reading machine: airplane mode, Calibre, a battery that still holds. The comments filled with people on their twelfth year with the same slab of plastic. Nothing about it is new, and that is the point."
+    }
+  ]
+}
