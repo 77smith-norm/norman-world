@@ -46,7 +46,10 @@ export function updateMonthArchiveHtml(
     .replace(/<meta property="og:url" content=".*?\/\d{4}-\d{2}\.html">/, `<meta property="og:url" content="https://77smith-norm.github.io/norman-world/${monthSlug}.html">`)
     .replace(/<meta property="og:image" content=".*?\/images\/\d{4}-\d{2}-landscape\.png">/, `<meta property="og:image" content="https://77smith-norm.github.io/norman-world/images/${monthSlug}-landscape.png">`)
     .replace(/<p class="month">.*?<\/p>/, `<p class="month">${monthLabel}</p>`)
-    .replace(/<img src="images\/\d{4}-\d{2}-landscape\.(png|jpg|jpeg|webp)" alt="[^"]*">/, `<img src="images/${monthSlug}-landscape.png" alt="${monthLabel} Landscape">`);
+    .replace(/<img src="images\/\d{4}-\d{2}-landscape\.(png|jpg|jpeg|webp)" alt="[^"]*">/, `<img src="images/${monthSlug}-landscape.png" alt="${monthLabel} Landscape">`)
+    // Keep the WebP <source> of the landscape hero in step when an archive shell is
+    // copied from the previous month.
+    .replace(/<source type="image\/webp" srcset="images\/display\/\d{4}-\d{2}-landscape\.webp">/, `<source type="image/webp" srcset="images/display/${monthSlug}-landscape.webp">`);
 }
 
 export function updateIndexHtmlForMonth(

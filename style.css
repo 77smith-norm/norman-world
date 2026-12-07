@@ -127,11 +127,18 @@ h1.index-title {
     margin-bottom: 3rem;
 }
 
-.hero img, .hero picture {
+.hero img {
     max-width: 350px;
     width: 100%;
+    height: auto;
     border-radius: 8px;
     box-shadow: 0 4px 20px var(--hero-shadow);
+}
+
+.hero picture {
+    display: block;
+    max-width: 350px;
+    width: 100%;
 }
 
 .hero-content {
@@ -215,8 +222,14 @@ footer.index-footer {
     justify-content: center;
 }
 
+.portrait picture {
+    display: block;
+    width: 100%;
+}
+
 .portrait img {
     max-width: 100%;
+    width: 100%;
     height: auto;
     border-radius: 8px;
     box-shadow: 0 4px 20px var(--hero-shadow);
@@ -400,6 +413,11 @@ ul.entry-grid a {
     box-shadow: 0 4px 12px var(--hero-shadow);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+ul.entry-grid picture {
+    display: block;
+    width: 100%;
+}
+
 ul.entry-grid a:hover .index-thumb {
     transform: scale(1.05);
     box-shadow: 0 6px 16px var(--hero-shadow);

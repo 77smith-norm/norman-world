@@ -3,6 +3,8 @@ import path from "node:path";
 import { failJson, parseCliArgs, printJson } from "../lib/cli";
 import { renderDailyEntry, type DailyEntryInput } from "../lib/entry";
 import { sitePaths } from "../lib/paths";
+import { ensureDerivatives } from "../lib/derivatives";
+import { upgradePageHtml } from "../lib/responsive-images";
 
 const options = parseCliArgs();
 const inputPath = options.positional[0];
@@ -24,7 +26,12 @@ const outputPath = path.join(sitePaths.pages, `${input.date}.html`);
 const relativeOutputPath = `pages/${input.date}.html`;
 
 if (!options.dryRun) {
-  fs.writeFileSync(outputPath, html);
+  try {
+    await ensureDerivatives();
+  } catch {
+    // Best-effort: the page keeps the original PNG fallback.
+  }
+  fs.writeFileSync(outputPath, upgradePageHtml(html, relativeOutputPath));
 }
 
 printJson({

@@ -23,7 +23,8 @@
     "dev": "vite --host 127.0.0.1",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "audit:cron": "bun scripts/audit-openclaw-daily-cron.cjs"
+    "audit:cron": "bun scripts/audit-openclaw-daily-cron.cjs",
+    "content:optimize-images": "bun run src/tools/optimize-images.ts"
   },
   "repository": {
     "type": "git",

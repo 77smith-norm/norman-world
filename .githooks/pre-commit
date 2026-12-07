@@ -3,4 +3,18 @@ set -euo pipefail
 
 python3 scripts/optimize_staged_pngs.py
 
+# WebP derivatives (images/thumbs, images/display, assets/*.webp) plus the
+# <picture> markup that uses them. Best-effort: never blocks a commit. The
+# nightly cron stages explicit paths only, so --stage adds the derivatives here.
+repo_root="$(git rev-parse --show-toplevel)"
+bun_bin="$(command -v bun || true)"
+if [ -z "$bun_bin" ] && [ -x "$HOME/.bun/bin/bun" ]; then
+  bun_bin="$HOME/.bun/bin/bun"
+fi
+if [ -n "$bun_bin" ]; then
+  "$bun_bin" run --cwd "$repo_root" src/tools/optimize-images.ts --stage || echo "optimize-images: skipped (non-fatal)" >&2
+else
+  echo "optimize-images: bun not found; skipped (non-fatal)" >&2
+fi
+
 bun run content:validate --pretty

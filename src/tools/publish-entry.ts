@@ -8,6 +8,8 @@ import { renderDailyEntry, type DailyEntryInput } from "../lib/entry";
 import { renderAtomFeed } from "../lib/feed";
 import { updateIndexHtmlForMonth } from "../lib/month";
 import { sitePaths } from "../lib/paths";
+import { ensureDerivatives } from "../lib/derivatives";
+import { upgradePageHtml } from "../lib/responsive-images";
 
 const options = parseCliArgs();
 const inputPath = options.positional[0];
@@ -30,8 +32,18 @@ const entryPath = path.join(sitePaths.pages, `${input.date}.html`);
 const writes = [`pages/${input.date}.html`, "index.html", "feed.xml"];
 const willWrite = options.yes && !options.dryRun;
 
+let imageOptimization = "not run";
+
 if (willWrite) {
-  fs.writeFileSync(entryPath, entryHtml);
+  // WebP derivatives for the new portrait (best-effort; never fails the publish).
+  try {
+    const derivatives = await ensureDerivatives();
+    imageOptimization = derivatives.failed.length === 0 ? "ok" : `partial (${derivatives.failed.length} failed)`;
+  } catch (error) {
+    imageOptimization = `skipped: ${error instanceof Error ? error.message : String(error)}`;
+  }
+
+  fs.writeFileSync(entryPath, upgradePageHtml(entryHtml, `pages/${input.date}.html`));
 
   const indexHtml = updateIndexHtmlForMonth(fs.readFileSync(sitePaths.index, "utf8"), entryMonth);
   const feedXml = renderAtomFeed(listEntries());
@@ -59,5 +71,6 @@ printJson({
   dryRun: !willWrite,
   requiresYesToWrite: !options.yes,
   writes,
-  validation: willWrite ? "passed" : "not run"
+  validation: willWrite ? "passed" : "not run",
+  imageOptimization
 }, options.pretty);

@@ -3,6 +3,7 @@ import path from "node:path";
 import { formatEntryDate, formatMonth, monthSlugFromDateSlug, parseDateSlug } from "./dates";
 import { extractSentiment } from "./html";
 import { sitePaths } from "./paths";
+import { derivativePath, hasDerivative, imageDimensions } from "./derivatives";
 
 export interface Entry {
   slug: string;
@@ -53,6 +54,24 @@ export function findPortrait(slug: string): string | null {
   return null;
 }
 
+/**
+ * Thumbnail markup for list pages. Uses a <picture> with the WebP thumbnail when
+ * images/thumbs/<name>.webp exists (never reference a missing WebP: browsers do
+ * not fall back to the <img> if the chosen <source> fails). Always lazy-loaded.
+ */
+export function renderThumbnail(sourcePath: string, alt: string, prefix = "", extraAttrs = ""): string {
+  const dims = imageDimensions(sourcePath);
+  const size = dims ? ` width="${dims.width}" height="${dims.height}"` : "";
+  const img = `<img class="index-thumb" src="${prefix}${sourcePath}" alt="${alt}"${extraAttrs} loading="lazy"${size}>`;
+
+  if (!hasDerivative("thumb", sourcePath)) return img;
+
+  return `<picture>
+                                <source type="image/webp" srcset="${prefix}${derivativePath("thumb", sourcePath)}">
+                                ${img}
+                            </picture>`;
+}
+
 export function renderEntryList(entries: Entry[]): string {
   if (entries.length === 0) {
     return '\n                    <li class="empty-state"><p>Next entries arriving shortly.</p></li>\n';
@@ -61,7 +80,7 @@ export function renderEntryList(entries: Entry[]): string {
   return entries
     .map((entry) => {
       const image = entry.portraitPath
-        ? `<img class="index-thumb" src="${entry.portraitPath}" alt="Portrait for ${entry.displayDate}" onerror="this.style.display='none'">`
+        ? renderThumbnail(entry.portraitPath, `Portrait for ${entry.displayDate}`, "", ` onerror="this.style.display='none'"`)
         : "";
 
       return `
@@ -85,7 +104,7 @@ export function renderEntryListForBase(entries: Entry[], base: "root" | "parent"
   return entries
     .map((entry) => {
       const image = entry.portraitPath
-        ? `<img class="index-thumb" src="${prefix}${entry.portraitPath}" alt="Portrait for ${entry.displayDate}" onerror="this.style.display='none'">`
+        ? renderThumbnail(entry.portraitPath, `Portrait for ${entry.displayDate}`, prefix, ` onerror="this.style.display='none'"`)
         : "";
 
       return `
@@ -147,7 +166,7 @@ export function renderYearMonthGrid(months: MonthArchive[]): string {
     .map((month) => `
                     <li>
                         <a href="${month.archivePath}">
-                            <img class="index-thumb" src="${month.landscapePath}" alt="${month.label}" style="border-radius: 8px; object-fit: cover;">
+                            ${renderThumbnail(month.landscapePath, month.label, "", ` style="border-radius: 8px; object-fit: cover;"`)}
                             <span class="index-date">${month.shortLabel}</span>
                         </a>
                     </li>`)

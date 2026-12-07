@@ -121,8 +121,8 @@ export function renderDailyEntry(template: string, input: DailyEntryInput): stri
     .replaceAll("{{SENTIMENT}}", escapeHtml(input.sentiment))
     .replaceAll("{{MODEL}}", escapeHtml(modelLabel))
     .replace(
-      /<img src="\.\.\/images\/\{\{DATE_SLUG\}\}-norm\.png" alt="Norm portrait for \{\{TITLE\}\}" class="norm-portrait">/,
-      `<img src="../images/${input.date}-norm.png" alt="${escapeHtml(portraitAlt)}" class="norm-portrait">`
+      /<img src="\.\.\/images\/(\d{4}-\d{2}-\d{2})-norm\.png" alt="Norm portrait for [^"]*" class="norm-portrait"/,
+      `<img src="../images/$1-norm.png" alt="${escapeHtml(portraitAlt)}" class="norm-portrait"`
     )
     .replace(
       /<!-- Repeat for each HN story \(typically 3\) -->[\s\S]*?<\/article>/,

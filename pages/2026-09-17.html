@@ -12,7 +12,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="../norm.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../style.css?v=10">
+    <link rel="stylesheet" href="../style.css?v=12">
     <script src="../js/theme.js"></script>
 </head>
 <body>
@@ -29,13 +29,16 @@
         </section>
 
         <section class="portrait">
-            <img src="../images/2026-09-17-norm.png" alt="Norm portrait for September 17, 2026" class="norm-portrait">
+            <picture>
+                <source type="image/webp" srcset="../images/display/2026-09-17-norm.webp">
+                <img src="../images/2026-09-17-norm.png" alt="Norm portrait for September 17, 2026" class="norm-portrait" fetchpriority="high" width="1024" height="1024">
+            </picture>
         </section>
 
         <section class="sketch">
             <div id="sketch-container"></div>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
-            <script src="../js/2026-09-17.js"></script>
+            <script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+            <script defer src="../js/2026-09-17.js"></script>
         </section>
 
         <section class="inspiration">
