@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { planPortrait } from "./plan";
-import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, withContact, parseJudgeReply, parseSubtractionReply } from "./prompt";
 import { computeAutoMetrics, scoreCandidate } from "./score";
 import { brief } from "./testkit";
 
@@ -147,5 +147,13 @@ describe("judge replies", () => {
     expect(() => parseJudgeReply("no json here")).toThrow();
     expect(() => parseJudgeReply('{"norm_found": "maybe"}')).toThrow();
     expect(() => extractJsonObject('{"a": 1')).toThrow();
+  });
+});
+
+describe("withContact", () => {
+  it("adds a point of contact to a looking-only action, and keeps actions that already touch", () => {
+    expect(withContact("tilts his head back, reading the pane")).toBe("tilts his head back, reading the pane, one small arm resting on the surface beside him");
+    expect(withContact("keeps very still, one stubby arm resting on the table.")).toBe("keeps very still, one stubby arm resting on the table");
+    expect(withContact("holds one splayed page down flat")).toBe("holds one splayed page down flat");
   });
 });

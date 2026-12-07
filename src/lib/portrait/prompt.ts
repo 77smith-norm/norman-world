@@ -44,7 +44,7 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame and never more than 10%. Identity: ${normDescription.trim()}`,
     `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name. The foreground stays empty of platforms: no deck, dock, railing or boat edge beneath or in front of him. The whole scene fits inside the frame at once: every object the scene names is fully visible, including the entire object Norm sits on — Norm and that object are inside the picture together, never the platform the camera rests on.`,
     depthLine(plan),
-    `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
+    `Today Norm is ${plan.role.prompt}: ${withContact(plan.action)}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
     ANATOMY_LINE,
     INTEGRATION_BLOCK,
     `His white body takes on the colour of the scene's light (${b.light}), with a warm rim where the light is behind him, and he casts a clearly visible shadow on the surface under him, pointing away from the light; with low or directional light the shadow is long.`,
@@ -54,6 +54,20 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     lines.push("", "The previous attempt failed these checks; fix them:", ...feedback.map((f) => `- ${f}`));
   }
   return lines.join("\n");
+}
+
+/** Contact words the judge's "interacting" check can see in the picture. */
+const CONTACT = /\b(touch(es|ing)?|hold(s|ing)?|rest(s|ing)?|lean(s|ing)?|press(es|ing)?|grip(s|ping)?|clutch(es|ing)?|hug(s|ging)?|tap(s|ping)?|push(es|ing)?|pull(s|ing)?|carr(y|ies|ying)|steady|steadies|steadying|trac(e|es|ing)|arm|arms|hand|hands)\b/i;
+
+/**
+ * The judge only passes Check 5 when Norm touches or holds part of the scene
+ * ("merely standing and posing is false"), so a looking-only action such as
+ * "tilts his head back, reading the pane" can never pass. Add a visible point
+ * of contact when the brief's action has none.
+ */
+export function withContact(action: string): string {
+  const a = action.trim().replace(/[.\s]+$/, "");
+  return CONTACT.test(a) ? a : `${a}, one small arm resting on the surface beside him`;
 }
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -72,7 +86,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
     offCenter: `Check 2 (off-center) failed: Norm sat near the middle. Put him ${plan.position.prompt}.`,
     notAPaste: `Check 3 (not a paste) failed: Norm copied the reference pose. Draw a new pose: ${plan.facing.prompt}.`,
     notFacing: `Check 4 (facing) failed: Norm looked straight at the camera. Turn him away: ${plan.facing.prompt}, looking toward ${b.focalPoint}.`,
-    action: `Check 5 (action) failed: Norm wasn't doing anything. Have him ${plan.action}, physically touching part of the scene.`,
+    action: `Check 5 (action) failed: Norm was just standing there. Norm must be doing this: ${withContact(plan.action)}. One small arm must visibly touch, hold, press or rest on part of the scene; looking alone doesn't count.`,
     lightMatch: `Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (${b.light}), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.`,
     notBlocking: `Check 7 (not blocking) failed: Norm covered ${b.keyObject}. Keep ${b.keyObject} fully visible and move Norm aside.`
   };
