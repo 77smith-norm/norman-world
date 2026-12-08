@@ -24,7 +24,7 @@ function depthLine(plan: PortraitPlan): string {
   if (plan.shot.foregroundWitness) {
     return "This shot deliberately places Norm as a small foreground witness at the frame edge, with the scene stretching away beyond him.";
   }
-  return "Depth: Norm is in the mid-ground, at the same distance as the scene object he is on. The camera floats in the scene's open foreground (over water, ground or air): it is never mounted on a deck, dock, vessel or structure, the bottom edge of the frame shows only that open foreground, and nothing is beneath Norm but the object named in his placement. He is never the nearest object to the camera.";
+  return "Depth: Norm is in the mid-ground, at the same distance as the scene object he is on. The camera floats in the scene's open foreground (over open floor, ground, water or air): it is never mounted on a deck, dock, vessel, table, desk, counter or other structure, the bottom edge of the frame shows only that open foreground, and nothing is beneath Norm but the object named in his placement — never a second table, bench, ledge or surface between him and the camera. He is never the nearest object to the camera.";
 }
 
 export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string, feedback: string[] = []): string {
@@ -42,9 +42,9 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     `Focal point: ${b.focalPoint}. Keep ${b.keyObject} clearly visible and unobstructed.`,
     "",
     `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame and never more than 10%. Identity: ${normDescription.trim()}`,
-    `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name. The foreground stays empty of platforms: no deck, dock, railing or boat edge beneath or in front of him. The whole scene fits inside the frame at once: every object the scene names is fully visible, including the entire object Norm sits on — Norm and that object are inside the picture together, never the platform the camera rests on.`,
+    `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name. The foreground stays empty of platforms: no deck, dock, railing, boat edge, extra table, desk, counter or ledge beneath or in front of him. Words like "near edge" or "in front of" in his placement mean a spot on that same named object, seen across the room in the mid-ground — never a separate surface closer to the camera. The whole scene fits inside the frame at once: every object the scene names is fully visible, including the entire object Norm sits on — Norm and that object are inside the picture together, never the platform the camera rests on.`,
     depthLine(plan),
-    `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
+    `Today Norm is ${plan.role.prompt}: ${withContact(plan.action)}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
     ANATOMY_LINE,
     INTEGRATION_BLOCK,
     `His white body takes on the colour of the scene's light (${b.light}), with a warm rim where the light is behind him, and he casts a clearly visible shadow on the surface under him, pointing away from the light; with low or directional light the shadow is long.`,
@@ -54,6 +54,20 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     lines.push("", "The previous attempt failed these checks; fix them:", ...feedback.map((f) => `- ${f}`));
   }
   return lines.join("\n");
+}
+
+/** Contact words the judge's "interacting" check can see in the picture. */
+const CONTACT = /\b(touch(es|ing)?|hold(s|ing)?|rest(s|ing)?|lean(s|ing)?|press(es|ing)?|grip(s|ping)?|clutch(es|ing)?|hug(s|ging)?|tap(s|ping)?|push(es|ing)?|pull(s|ing)?|carr(y|ies|ying)|steady|steadies|steadying|trac(e|es|ing)|arm|arms|hand|hands)\b/i;
+
+/**
+ * The judge only passes Check 5 when Norm touches or holds part of the scene
+ * ("merely standing and posing is false"), so a looking-only action such as
+ * "tilts his head back, reading the pane" can never pass. Add a visible point
+ * of contact when the brief's action has none.
+ */
+export function withContact(action: string): string {
+  const a = action.trim().replace(/[.\s]+$/, "");
+  return CONTACT.test(a) ? a : `${a}, one small arm resting on the surface beside him`;
 }
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -72,7 +86,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
     offCenter: `Check 2 (off-center) failed: Norm sat near the middle. Put him ${plan.position.prompt}.`,
     notAPaste: `Check 3 (not a paste) failed: Norm copied the reference pose. Draw a new pose: ${plan.facing.prompt}.`,
     notFacing: `Check 4 (facing) failed: Norm looked straight at the camera. Turn him away: ${plan.facing.prompt}, looking toward ${b.focalPoint}.`,
-    action: `Check 5 (action) failed: Norm wasn't doing anything. Have him ${plan.action}, physically touching part of the scene.`,
+    action: `Check 5 (action) failed: Norm was just standing there. Norm must be doing this: ${withContact(plan.action)}. One small arm must visibly touch, hold, press or rest on part of the scene; looking alone doesn't count.`,
     lightMatch: `Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (${b.light}), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.`,
     notBlocking: `Check 7 (not blocking) failed: Norm covered ${b.keyObject}. Keep ${b.keyObject} fully visible and move Norm aside.`
   };
@@ -94,7 +108,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
   }
   if (!score.depth.pass && !score.depth.waived) {
     out.push(
-      `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground, ${plan.placement}, smaller (about 5–8%), with the scene between him and the camera.`
+      `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground, ${plan.placement} (on that named object itself, not on a separate surface nearer the camera), smaller (about 5–8%), with open floor or ground between him and the camera.`
     );
   }
   if (!score.singleNorm) out.push("Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm.");
@@ -123,7 +137,7 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     "- on_planned_object: true only if Norm is physically on, or touching, the object/part named in the planned placement. false if he is on a different object, an extra object not in the plan, or floating.",
     "- scene_matches_brief: true if the poem's key object and the scene's one or two main elements are present and recognisable in kind and condition (e.g. a rusted derelict hull is not a working ship with a wheelhouse), and no extra major object competes with them. Ignore minor props, background details and exact counts of small items; judge only what carries the poem.",
     "- anatomy_intact: true only if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole (no detached or floating orb, no second antenna, no missing or extra limbs; three or more legs or feet, like a tripod, is false).",
-    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg).",
+    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg). Count only limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface.",
     "- nearest_to_camera: true if Norm is the nearest major object to the camera (closer than every other significant scene element), i.e. he sits in the foreground rather than the mid-ground.",
     "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
@@ -149,7 +163,7 @@ export function buildSubtractionPrompt(plan: PortraitPlan, withDetail = false): 
   if (withDetail) {
     lines.push(
       "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false if the orb looks detached, the antenna is missing or doubled, or limbs are broken or extra (three legs or feet, like a tripod, is false).",
-      "- detail_leg_count: in image 3, how many legs/feet does Norm have? (He should have exactly 2.)",
+      "- detail_leg_count: in image 3, how many legs/feet does Norm have? (He should have exactly 2.) Count only limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface.",
       "- detail_cast_shadow_visible: in image 3, can you see a distinct shadow that Norm casts onto the surface he is on or beside (not just shading on his body)?"
     );
   }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { planPortrait } from "./plan";
-import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, withContact, parseJudgeReply, parseSubtractionReply } from "./prompt";
 import { computeAutoMetrics, scoreCandidate } from "./score";
 import { brief } from "./testkit";
 
@@ -147,5 +147,29 @@ describe("judge replies", () => {
     expect(() => parseJudgeReply("no json here")).toThrow();
     expect(() => parseJudgeReply('{"norm_found": "maybe"}')).toThrow();
     expect(() => extractJsonObject('{"a": 1')).toThrow();
+  });
+});
+
+describe("withContact", () => {
+  it("adds a point of contact to a looking-only action, and keeps actions that already touch", () => {
+    expect(withContact("tilts his head back, reading the pane")).toBe("tilts his head back, reading the pane, one small arm resting on the surface beside him");
+    expect(withContact("keeps very still, one stubby arm resting on the table.")).toBe("keeps very still, one stubby arm resting on the table");
+    expect(withContact("holds one splayed page down flat")).toBe("holds one splayed page down flat");
+  });
+});
+
+// 2026-12-05: indoor scene, placement "near edge ... in front of" -> every candidate put Norm on an invented
+// foreground table, and the judge counted a resting arm as a third leg.
+describe("indoor placement and leg counting (2026-12-05)", () => {
+  const plan = planPortrait(brief());
+  it("forbids an extra foreground table and reads 'near edge' as the named object", () => {
+    const prompt = buildPortraitPrompt(plan, "Norm.");
+    expect(prompt).toContain("extra table, desk, counter or ledge");
+    expect(prompt).toContain("never a separate surface closer to the camera");
+    expect(prompt).toContain("over open floor, ground, water or air");
+  });
+  it("tells the judges that arms are not legs", () => {
+    expect(buildJudgePrompt(plan)).toContain("his two stubby arms are not legs");
+    expect(buildSubtractionPrompt(plan, true)).toContain("his two stubby arms are not legs");
   });
 });
