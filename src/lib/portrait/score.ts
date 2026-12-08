@@ -403,7 +403,11 @@ export function acceptanceIssues(s: CandidateScore): AcceptanceIssues {
   if (!s.coherence.onPlannedObject) minor.push("placement");
   if (!s.coherence.anatomyIntact) minor.push("anatomy");
   if (!s.subtraction.skipped) {
-    if (!s.subtraction.sceneCarriesPoem) hard.push("scene without Norm loses the poem");
+    // 2026-12-07 dry run: a poem about "one stranger looked up and read" needs Norm, so the erased
+    // scene "loses the poem" while Norm is exactly what completes it. That is only hard when Norm
+    // adds nothing either.
+    if (!s.subtraction.sceneCarriesPoem && !s.subtraction.normAddsSomething) hard.push("scene without Norm loses the poem");
+    else if (!s.subtraction.sceneCarriesPoem) minor.push("scene alone loses the poem");
     if (!s.subtraction.normAddsSomething) minor.push("Norm adds nothing");
   }
   return { hard, minor };

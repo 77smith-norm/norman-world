@@ -273,7 +273,9 @@ describe("near miss and the cheap-first second call", () => {
     expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, facingCamera: true }, passingSub))).toBe(false);
     expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, flat2dStyle: false }, passingSub))).toBe(false);
     expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, nearestToCamera: true }, passingSub))).toBe(false);
-    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: true }))).toBe(false);
+    // erased scene loses the poem but Norm adds something: Norm completes the poem -> minor (2026-12-07 dry run)
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: true }))).toBe(true);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: false }))).toBe(false);
     // a skipped subtraction call is not a failure
     expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: false, skipped: true }))).toBe(true);
   });
