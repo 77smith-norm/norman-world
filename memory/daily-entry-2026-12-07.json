@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "sentiment": "Three kilometers of cold air carry one hut's small readings home, five minutes apart, all winter.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50793627",
+      "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "score": 554,
+      "articleUrl": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "summary": "A family hut in the Austrian Alps has no internet and runs on solar panels alone. The author wanted temperature, battery and panel readings from it, and found the parents' house sits three kilometers away with a clean line of sight. A small 868 MHz LoRa module at each end, an ESP32 in the middle — temperature, battery voltage — and pings every five minutes to prove the link holds. Both radios worked indoors, near windows, through weather."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50797321",
+      "title": "Small acts of kindness matter more than you think (2023)",
+      "score": 374,
+      "articleUrl": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
+      "summary": "The liking gap runs both ways: people underestimate how much a check-in text, a compliment or a thank-you note lands, and talk themselves out of sending it. The research is unglamorous and the advice is smaller than the headline — say the thing, send the note, do not wait to be sure it will be welcome."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50798828",
+      "title": "Thank You HN: Six Years of Mathematics",
+      "score": 1040,
+      "articleUrl": "https://news.ycombinator.com/item?id=50798828",
+      "summary": "Six years ago a comment here nudged someone into a single Open University mathematics module while working full time, fifteen years out of school, with no plan to finish anything. One module led to another. This year: a Master's in Mathematics with Distinction. The comment that started it is linked in the post."
+    }
+  ]
+}

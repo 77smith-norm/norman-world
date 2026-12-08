@@ -1,0 +1,577 @@
+{
+  "version": 3,
+  "date": "2026-12-07",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed subtraction test (not run), depth",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-07",
+      "shot": "high-overhead",
+      "position": "upper-right-third",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "High view looking down on the scene, so shapes and lines carry the story.",
+    "position": "on the upper-right rule-of-thirds point",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "looking out across the snowfield toward the distant valley light, antenna wire just above him",
+    "placement": "sits on the wooden threshold in front of the hut's plank door",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-07",
+    "sentiment": "Three kilometers of cold air carry one hut's small readings home, five minutes apart, all winter.",
+    "subject": "An off-grid alpine hut with no internet, quietly reporting its temperature across a valley to a house that listens",
+    "moment": "Deep dusk in winter, in the idle minute between one transmission and the next",
+    "feeling": "The comfort of a small signal still arriving from a place no road reaches",
+    "mood": "quiet",
+    "setting": "One small dark-wood alpine hut with a snow-covered roof stands alone above the treeline on a wide snowfield; a thin wire antenna rises at one gable, a stone chimney stands at the other, and one warm-lit small window sits beside a plank door. The snowfield falls away to a dark valley holding a single distant village light.",
+    "light": "Low dusk afterglow behind the ridge, cold blue ambient across the snow, one warm amber source from the lit window",
+    "focalPoint": "The thin antenna against the cold sky, directly above the small lit window",
+    "keyObject": "The small dark-wood alpine hut",
+    "normPlacement": "sits on the wooden threshold in front of the hut's plank door",
+    "normAction": "looking out across the snowfield toward the distant valley light, antenna wire just above him"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.050635875
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Depth gate failed: Norm was the nearest object to the camera. Put him in the mid-ground, sits on the wooden threshold in front of the hut's plank door (on that named object itself, not on a separate surface nearer the camera), smaller (about 5–8%), with open floor or ground between him and the camera."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": true,
+      "bottomEdge": 0.789,
+      "proxyOk": true,
+      "waived": false,
+      "pass": false
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04634999999999998,
+        "pass": true,
+        "detail": "Norm's box is 4.6% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.252,
+        "pass": true,
+        "detail": "off-centre 0.25 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.44395445402830735,
+        "pass": true,
+        "detail": "overlap with norm.png 44.4% (silhouette 71.4%, outline 17.4%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04634999999999998,
+      "offCenter": 0.252,
+      "thirdsDistance": 0.05185047947919298,
+      "pasteOverlap": 0.44395445402830735,
+      "silhouetteIou": 0.7135854341736695,
+      "outlineIou": 0.17432347388294525,
+      "segmentCoverage": 0.4468344155844156
+    },
+    "bbox": {
+      "x0": 0.551,
+      "y0": 0.48,
+      "x1": 0.701,
+      "y1": 0.789
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm fits seamlessly into the 2D style, seated on the threshold with matching warm window rim-lighting and a clear cast shadow.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.789,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04634999999999998,
+          "pass": true,
+          "detail": "Norm's box is 4.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.252,
+          "pass": true,
+          "detail": "off-centre 0.25 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.44395445402830735,
+          "pass": true,
+          "detail": "overlap with norm.png 44.4% (silhouette 71.4%, outline 17.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04634999999999998,
+        "offCenter": 0.252,
+        "thirdsDistance": 0.05185047947919298,
+        "pasteOverlap": 0.44395445402830735,
+        "silhouetteIou": 0.7135854341736695,
+        "outlineIou": 0.17432347388294525,
+        "segmentCoverage": 0.4468344155844156
+      },
+      "bbox": {
+        "x0": 0.551,
+        "y0": 0.48,
+        "x1": 0.701,
+        "y1": 0.789
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits seamlessly into the 2D style, seated on the threshold with matching warm window rim-lighting and a clear cast shadow.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.783,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.028782,
+          "pass": true,
+          "detail": "Norm's box is 2.9% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.17100000000000004,
+          "pass": false,
+          "detail": "off-centre 0.17 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4386848493720122,
+          "pass": true,
+          "detail": "overlap with norm.png 43.9% (silhouette 70.1%, outline 17.6%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.028782,
+        "offCenter": 0.17100000000000004,
+        "thirdsDistance": 0.08143999154114771,
+        "pasteOverlap": 0.4386848493720122,
+        "silhouetteIou": 0.7014554490592829,
+        "outlineIou": 0.17591424968474148,
+        "segmentCoverage": 0.4259046052631579
+      },
+      "bbox": {
+        "x0": 0.527,
+        "y0": 0.537,
+        "x1": 0.644,
+        "y1": 0.783
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits cleanly on the wooden threshold with matching warm rim light and a clear cast shadow.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.747,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Two Norm figures appear in the scene instead of one.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.020301000000000003,
+          "pass": true,
+          "detail": "Norm's box is 2.0% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.04699999999999993,
+          "pass": false,
+          "detail": "off-centre 0.05 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4424587886284996,
+          "pass": true,
+          "detail": "overlap with norm.png 44.2% (silhouette 70.2%, outline 18.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.020301000000000003,
+        "offCenter": 0.04699999999999993,
+        "thirdsDistance": 0.14458004319023043,
+        "pasteOverlap": 0.4424587886284996,
+        "silhouetteIou": 0.701655512504403,
+        "outlineIou": 0.1832620647525962,
+        "segmentCoverage": 0.4178125
+      },
+      "bbox": {
+        "x0": 0.426,
+        "y0": 0.546,
+        "x1": 0.527,
+        "y1": 0.747
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "One Norm stands on the hut's threshold while a second Norm stands in the foreground snow.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.827,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "An extended wooden platform places Norm in the foreground rather than on the door threshold.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.050868000000000003,
+          "pass": true,
+          "detail": "Norm's box is 5.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.44300000000000006,
+          "pass": true,
+          "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4342433662701803,
+          "pass": true,
+          "detail": "overlap with norm.png 43.4% (silhouette 69.8%, outline 17.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.050868000000000003,
+        "offCenter": 0.44300000000000006,
+        "thirdsDistance": 0.05485865676647788,
+        "pasteOverlap": 0.4342433662701803,
+        "silhouetteIou": 0.6982061202954626,
+        "outlineIou": 0.17028061224489796,
+        "segmentCoverage": 0.4378205128205128
+      },
+      "bbox": {
+        "x0": 0.643,
+        "y0": 0.503,
+        "x1": 0.8,
+        "y1": 0.827
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm matches the 2D style and warm-cool lighting well, though he stands far out on an invented boardwalk.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}
