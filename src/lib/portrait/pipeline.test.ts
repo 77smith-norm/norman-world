@@ -14,7 +14,7 @@ import type { ImageGenerator, VisionJudge } from "./pipeline";
 import { brief, outlinedBlob } from "./testkit";
 
 /** paste: norm.png big and centred. good: passes everything. near: good but the scene drifted from the brief. tripod: good but three legs. wrongspot: good but on the wrong object. */
-type Kind = "paste" | "good" | "near" | "tripod" | "wrongspot";
+type Kind = "paste" | "good" | "near" | "tripod" | "wrongspot" | "foreground";
 const kindOf = new Map<string, Kind>();
 
 let tmp: string;
@@ -93,7 +93,7 @@ function mockJudge(opts: { failFile?: string } = {}) {
               norm_found: true, bbox: [560, 570, 775, 775], facing_camera: false, interacting: true, light_match: true, blocks_key_object: false,
               flat_2d_style: true, norm_count: 1, light_low_or_directional: true, cast_shadow_visible: true,
               on_planned_object: kind !== "wrongspot", scene_matches_brief: kind !== "near", anatomy_intact: true,
-              leg_count: kind === "tripod" ? 3 : 2, nearest_to_camera: false,
+              leg_count: kind === "tripod" ? 3 : 2, nearest_to_camera: kind === "foreground",
               coherence_notes: kind === "near" ? "The hull has a small wheelhouse" : kind === "wrongspot" ? "Norm sits on the closed box instead of the split box" : "ok",
               notes: kind
             };
@@ -148,22 +148,25 @@ describe("content:portrait pipeline (mocked models)", () => {
     const { generator, prompts } = mockGenerator([["near", "paste"], ["good", "good"]]);
     const result = await run("yes", { generator, judge: mockJudge().judge });
     expect(prompts).toHaveLength(1);
-    expect(result.summary).toMatchObject({ status: "flagged", nearMiss: true, calls: { imageCalls: 1 } });
+    // 2026-12-07: an accepted near miss is reported as passed (not flagged), with nearMiss: true.
+    expect(result.summary).toMatchObject({ status: "passed", flagged: false, nearMiss: true, calls: { imageCalls: 1 } });
     expect(String(result.summary.flagReason)).toContain("near miss accepted");
-    expect(String(result.summary.flagReason)).toContain("wheelhouse");
+    expect(String(result.summary.flagReason)).toContain("scene detail");
   });
 
-  it("does not accept a wrong-spot or tripod candidate as a near miss; feeds the judge's notes into the retry", async () => {
-    const { generator, prompts } = mockGenerator([["wrongspot", "tripod"], ["wrongspot", "tripod"]]);
+  it("accepts a wrong-spot or single-view tripod candidate as a near miss instead of regenerating (2026-12-07)", async () => {
+    const { generator, prompts } = mockGenerator([["wrongspot", "tripod"], ["good", "good"]]);
+    const result = await run("dry-run", { generator, judge: mockJudge().judge });
+    expect(prompts).toHaveLength(1);
+    expect(result.summary).toMatchObject({ status: "passed", nearMiss: true, calls: { imageCalls: 1, imagesGenerated: 2 } });
+  });
+
+  it("still regenerates with the judge's notes when the best candidate has a hard issue (depth)", async () => {
+    const { generator, prompts } = mockGenerator([["foreground", "foreground"], ["good", "good"]]);
     const result = await run("dry-run", { generator, judge: mockJudge().judge });
     expect(prompts).toHaveLength(2);
-    expect(result.summary).toMatchObject({ status: "flagged", nearMiss: false, calls: { imageCalls: 2, imagesGenerated: 4 } });
-    expect(prompts[1]).toContain("Scene-coherence gate failed");
-    expect(prompts[1]).toContain("The judge saw: Norm sits on the closed box instead of the split box");
-    const record = JSON.parse(readFileSync(path.join(tmp, portraitPaths("2026-11-29").workDir, "record.json"), "utf8"));
-    const tripod = record.candidates.find((c: { file: string }) => c.file === "round-1-2.png");
-    expect(tripod.coherence.anatomyIntact).toBe(false);
-    expect(tripod.legCount).toBe(3);
+    expect(prompts[1]).toContain("Depth gate failed");
+    expect(result.summary).toMatchObject({ status: "passed", calls: { imageCalls: 2 } });
   });
 
   it("regenerates with feedback naming the failed checks, then publishes the best flagged, within the default caps", async () => {

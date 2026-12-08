@@ -96,7 +96,7 @@ function summarizeCandidate(c: PipelineResult["candidates"][number], workDir: st
 }
 
 export function buildRecord(plan: PortraitPlan, result: PipelineResult, workDir: string, budget: PipelineBudget) {
-  const status = !result.chosen ? "failed" : result.publishable ? "passed" : "flagged";
+  const status = !result.chosen ? "failed" : result.accepted ? "passed" : "flagged";
   return {
     version: 3,
     date: plan.date,

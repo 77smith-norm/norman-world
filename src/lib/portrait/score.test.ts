@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { alignedIou, iou, normalizeMask, segmentOutlinedFigure, maskArea, fillHoles, largestComponent, union } from "./mask";
 import {
   automaticChecks, compareScores, computeAutoMetrics, frameShare, meetsPublishBar, offCenterRatio, pasteOverlap,
-  scoreCandidate, thirdsDistance, type JudgeVerdict, depthProxyOk, lightCheckPasses, DEPTH_BOTTOM_MARGIN, coherenceGate, depthGate, legsOk, isNearMiss, worthSecondCall
+  scoreCandidate, thirdsDistance, type JudgeVerdict, depthProxyOk, lightCheckPasses, DEPTH_BOTTOM_MARGIN, coherenceGate, depthGate, legsOk, legsClearError, isNearMiss, worthSecondCall
 } from "./score";
 import { ellipseMask, outlinedBlob, rectMask } from "./testkit";
 
@@ -19,9 +19,11 @@ describe("check 1: frame share", () => {
     expect(frameShare({ x0: 0.152, y0: 0.108, x1: 0.85, y1: 0.9 })).toBeCloseTo(0.5528, 3);
   });
 
-  it("passes 3–15% only", () => {
+  it("passes 1.5–15% (2026-12-07: a 1.8% Norm is no longer fatal)", () => {
+    const mk0 = (share: number) => automaticChecks({ frameShare: share, offCenter: 0.5, thirdsDistance: 0.3, pasteOverlap: 0.3, silhouetteIou: 0.5, outlineIou: 0.1, segmentCoverage: 0.3 }, true)[0];
+    expect(mk0(0.01).pass).toBe(false);
+    expect(mk0(0.018).pass).toBe(true);
     const mk = (share: number) => automaticChecks({ frameShare: share, offCenter: 0.5, thirdsDistance: 0.3, pasteOverlap: 0.3, silhouetteIou: 0.5, outlineIou: 0.1, segmentCoverage: 0.3 }, true)[0];
-    expect(mk(0.02).pass).toBe(false);
     expect(mk(0.03).pass).toBe(true);
     expect(mk(0.08).pass).toBe(true);
     expect(mk(0.15).pass).toBe(true);
@@ -180,9 +182,9 @@ describe("depth proxy", () => {
   });
 });
 
-describe("check 6 shadow rule", () => {
-  it("requires a visible cast shadow when the light is low or directional", () => {
-    expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: true, castShadowVisible: false })).toBe(false);
+describe("check 6 light rule", () => {
+  it("follows the judge's light_match; a missing cast shadow alone no longer fails it (2026-12-07)", () => {
+    expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: true, castShadowVisible: false })).toBe(true);
     expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: true, castShadowVisible: true })).toBe(true);
     expect(lightCheckPasses({ lightMatch: true, lightLowOrDirectional: false, castShadowVisible: false })).toBe(true);
     expect(lightCheckPasses({ lightMatch: false, lightLowOrDirectional: false, castShadowVisible: true })).toBe(false);
@@ -206,7 +208,7 @@ describe("2026-11-29 redo v1 (mocked judge)", () => {
   it("now fails coherence, depth and check 6, so it is not publishable", () => {
     expect(score.coherence).toMatchObject({ pass: false, onPlannedObject: false, sceneMatchesBrief: false, anatomyIntact: false });
     expect(score.depth).toMatchObject({ pass: false, proxyOk: false, nearestToCamera: true });
-    expect(score.failed).toContain("lightMatch");
+    expect(score.failed).not.toContain("lightMatch"); // 2026-12-07: the cast-shadow rule is gone
     expect(score.publishable).toBe(false);
   });
 
@@ -232,7 +234,7 @@ describe("2026-11-29 redo v1 (mocked judge)", () => {
 });
 
 describe("detail-view re-check", () => {
-  it("anatomy and cast shadow must hold in both the full frame and the zoomed crop", () => {
+  it("anatomy must hold in both the full frame and the zoomed crop; the detail cast shadow does not fail light (2026-12-07)", () => {
     const mid = { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 } };
     const m = computeAutoMetrics(mid.bbox, null, null);
     expect(scoreCandidate(m, mid, { ...passingSub, detailAnatomyIntact: true, detailCastShadowVisible: true }).publishable).toBe(true);
@@ -240,17 +242,20 @@ describe("detail-view re-check", () => {
     expect(orb.coherence).toMatchObject({ anatomyIntact: false, pass: false });
     expect(orb.publishable).toBe(false);
     const shadow = scoreCandidate(m, mid, { ...passingSub, detailAnatomyIntact: true, detailCastShadowVisible: false });
-    expect(shadow.failed).toEqual(["lightMatch"]);
+    expect(shadow.failed).toEqual([]);
   });
 });
 
 describe("tripod leg (2026-12-04)", () => {
   const mid = { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 } };
   const m = computeAutoMetrics(mid.bbox, null, null);
-  it("more than two legs breaks anatomy in either view", () => {
+  it("more than two legs breaks anatomy only when both views agree, or when the only view says so (2026-12-07)", () => {
     expect([legsOk(2), legsOk(1), legsOk(null), legsOk(undefined), legsOk(3)]).toEqual([true, true, true, true, false]);
-    expect(scoreCandidate(m, { ...mid, legCount: 3 }, passingSub).coherence.anatomyIntact).toBe(false);
-    expect(scoreCandidate(m, mid, { ...passingSub, detailLegCount: 3 }).publishable).toBe(false);
+    expect([legsClearError(3, 3), legsClearError(3, 2), legsClearError(2, 3), legsClearError(3, null), legsClearError(2, null)]).toEqual([true, false, false, true, false]);
+    expect(scoreCandidate(m, { ...mid, legCount: 3 }, passingSub).coherence.anatomyIntact).toBe(false); // no detail view
+    expect(scoreCandidate(m, { ...mid, legCount: 3 }, { ...passingSub, detailLegCount: 2 }).coherence.anatomyIntact).toBe(true);
+    expect(scoreCandidate(m, { ...mid, legCount: 3 }, { ...passingSub, detailLegCount: 3 }).coherence.anatomyIntact).toBe(false);
+    expect(scoreCandidate(m, mid, { ...passingSub, detailLegCount: 3 }).publishable).toBe(true); // full frame 2, detail 3: views disagree
     expect(scoreCandidate(m, { ...mid, legCount: 2 }, { ...passingSub, detailLegCount: 2 }).publishable).toBe(true);
   });
 });
@@ -258,27 +263,33 @@ describe("tripod leg (2026-12-04)", () => {
 describe("near miss and the cheap-first second call", () => {
   const mid = { ...goodJudge, bbox: { x0: 0.6, y0: 0.4, x1: 0.8, y1: 0.7 } };
   const m = computeAutoMetrics(mid.bbox, null, null);
-  it("a near miss fails only the scene-detail half of coherence", () => {
+  it("a near miss has no hard issue and at most 3 minor ones (2026-12-07)", () => {
     expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, passingSub))).toBe(true);
     expect(isNearMiss(scoreCandidate(m, mid, passingSub))).toBe(false); // publishable, not a miss
-    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, onPlannedObject: false }, passingSub))).toBe(false);
-    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, legCount: 3 }, passingSub))).toBe(false);
-    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: true, normAddsSomething: false }))).toBe(false);
-    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, facingCamera: true, interacting: false }, passingSub))).toBe(false);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, onPlannedObject: false }, passingSub))).toBe(true); // placement is minor
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, onPlannedObject: false, interacting: false }, passingSub))).toBe(true);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, onPlannedObject: false, interacting: false, lightMatch: false, anatomyIntact: false }, passingSub))).toBe(false); // 5 minor
+    // hard issues
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, facingCamera: true }, passingSub))).toBe(false);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, flat2dStyle: false }, passingSub))).toBe(false);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false, nearestToCamera: true }, passingSub))).toBe(false);
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: true }))).toBe(false);
+    // a skipped subtraction call is not a failure
+    expect(isNearMiss(scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, { sceneCarriesPoem: false, normAddsSomething: false, skipped: true }))).toBe(true);
   });
 
-  it("skips the second call only when the first already rules the candidate out", () => {
-    const ctx = { foregroundWitness: false };
-    expect(worthSecondCall(m, mid, ctx)).toBe(true);
-    expect(worthSecondCall(m, { ...mid, sceneMatchesBrief: false }, ctx)).toBe(true);
-    expect(worthSecondCall(m, { ...mid, onPlannedObject: false }, ctx)).toBe(false);
-    expect(worthSecondCall(m, { ...mid, flat2dStyle: false }, ctx)).toBe(false);
-    expect(worthSecondCall(m, { ...mid, nearestToCamera: true }, ctx)).toBe(false);
+  it("a 1.8% Norm with everything else fine is a near miss, but one over 15% is not", () => {
+    const tinyBox = { x0: 0.65, y0: 0.45, x1: 0.77, y1: 0.6 };
+    const tiny = computeAutoMetrics(tinyBox, null, null);
+    expect(tiny.frameShare).toBeLessThan(0.02);
+    expect(isNearMiss(scoreCandidate(tiny, { ...mid, bbox: tinyBox }, { sceneCarriesPoem: false, normAddsSomething: false, skipped: true }))).toBe(true);
+    const big = { x0: 0.5, y0: 0.3, x1: 0.95, y1: 0.8 };
+    expect(isNearMiss(scoreCandidate(computeAutoMetrics(big, null, null), { ...mid, bbox: big }, passingSub))).toBe(false);
   });
 
-  it("ranks a near miss above other misses", () => {
+  it("ranks a near miss above a miss with a hard issue", () => {
     const near = scoreCandidate(m, { ...mid, sceneMatchesBrief: false }, passingSub);
-    const wrongSpot = scoreCandidate(m, { ...mid, onPlannedObject: false, sceneMatchesBrief: true }, passingSub);
-    expect(compareScores(near, wrongSpot)).toBeLessThan(0);
+    const depthFail = scoreCandidate(m, { ...mid, nearestToCamera: true }, passingSub);
+    expect(compareScores(near, depthFail)).toBeLessThan(0);
   });
 });

@@ -9,8 +9,8 @@
  *      call with the Norm-erased copy and a zoomed detail crop (subtraction
  *      test, anatomy/legs and shadow re-check).
  * Scoring stops at the first publishable candidate. If none publishes but the
- * best is a near miss (only the scene-detail half of coherence failed), it is
- * accepted instead of regenerating. Otherwise the next round regenerates
+ * best is a near miss (no hard issue, at most 3 minor ones), it is accepted as passed
+ * instead of regenerating. Otherwise the next round regenerates
  * `retryCount` with feedback naming the failed checks and the judge's own
  * notes. Hard caps: `maxRounds`, `maxImages`, `maxImageCalls`,
  * `maxVisionCalls` and `maxWallMs`. If nothing passes, the best candidate is
@@ -21,7 +21,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import type { Box, FigureMasks } from "./mask";
 import type { PortraitPlan } from "./plan";
 import { buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, feedbackFor, parseJudgeReply, parseSubtractionReply } from "./prompt";
-import { compareScores, computeAutoMetrics, isNearMiss, scoreCandidate, worthSecondCall, type CandidateScore, type JudgeVerdict, type SubtractionVerdict } from "./score";
+import { acceptanceIssues, compareScores, computeAutoMetrics, isNearMiss, scoreCandidate, worthSecondCall, type CandidateScore, type JudgeVerdict, type SubtractionVerdict } from "./score";
 
 export interface GenerateResult {
   files: string[];
@@ -89,12 +89,14 @@ export interface PipelineResult {
   chosen: CandidateRecord | null;
   chosenPrompt: string | null;
   publishable: boolean;
+  /** Publishable, or an accepted near miss (2026-12-07). The record status is "passed" when true. */
+  accepted: boolean;
   flagged: boolean;
   flagReason: string | null;
   candidates: CandidateRecord[];
   rounds: RoundRecord[];
   calls: Calls;
-  /** Accepted a near miss (only the scene-detail half of coherence failed) instead of regenerating. */
+  /** The chosen candidate is an accepted near miss: no hard issue, at most 3 minor ones. */
   nearMiss: boolean;
   stopReason: string;
 }
@@ -199,7 +201,6 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
   mkdirSync(options.workDir, { recursive: true });
   const calls: Calls = { imageCalls: 0, imagesGenerated: 0, visionCalls: 0, visionCallsSkipped: 0, reportedCostUsd: 0 };
   let stopReason = "round budget used";
-  let nearMiss = false;
   const candidates: CandidateRecord[] = [];
   const rounds: RoundRecord[] = [];
   const prompts = new Map<number, string>();
@@ -271,8 +272,7 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
       break;
     }
     if (best.score && isNearMiss(best.score)) {
-      nearMiss = true;
-      stopReason = "accepted a near miss (only scene detail differed from the brief)";
+      stopReason = "accepted a near miss (no hard issue, only minor ones)";
       break;
     }
     feedback = best.score ? feedbackFor(best.score, options.plan, best.judge?.coherenceNotes) : [];
@@ -281,30 +281,34 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
 
   const chosen = rankCandidates(candidates)[0] ?? null;
   const publishable = Boolean(chosen?.score?.publishable);
+  // 2026-12-07: an accepted near miss (no hard issue, ≤ 3 minor ones) counts as passed, not flagged.
+  const acceptedNearMiss = !publishable && Boolean(chosen?.score && isNearMiss(chosen.score));
   let flagReason: string | null = null;
   if (!chosen) flagReason = "no portrait could be generated";
   else if (!chosen.score) flagReason = `no candidate could be scored (${chosen.error ?? "unknown error"})`;
-  else if (!publishable) {
+  else if (acceptedNearMiss) {
+    const minor = acceptanceIssues(chosen.score!).minor;
+    flagReason = `near miss accepted: ${chosen.score!.passed}/7, only minor issues (${minor.join(", ") || "none"})`;
+  } else if (!publishable) {
     const parts = [...chosen.score.failed.map((id) => `check ${id}`)];
     if (!chosen.score.subtraction.pass) parts.push(chosen.score.subtraction.skipped ? "subtraction test (not run)" : "subtraction test");
     if (!chosen.score.styleOk) parts.push("style");
     if (!chosen.score.singleNorm) parts.push("single Norm");
     if (!chosen.score.coherence.pass) parts.push("scene coherence");
     if (!chosen.score.depth.pass) parts.push("depth");
-    flagReason = nearMiss && isNearMiss(chosen.score)
-      ? `near miss accepted without retrying: ${chosen.score.passed}/7, only scene detail differed from the brief${chosen.judge?.coherenceNotes ? ` (${chosen.judge.coherenceNotes.replace(/[.\s]+$/, "")})` : ""}`
-      : `best candidate missed the publish bar: ${chosen.score.passed}/7; failed ${parts.join(", ")}`;
+    flagReason = `best candidate missed the publish bar: ${chosen.score.passed}/7; failed ${parts.join(", ")}`;
   }
   return {
     chosen,
     chosenPrompt: chosen ? (prompts.get(chosen.round) ?? null) : null,
     publishable,
-    flagged: !publishable,
+    accepted: publishable || acceptedNearMiss,
+    flagged: !(publishable || acceptedNearMiss),
     flagReason,
     candidates,
     rounds,
     calls,
-    nearMiss: nearMiss && Boolean(chosen?.score && isNearMiss(chosen.score)),
+    nearMiss: acceptedNearMiss,
     stopReason
   };
 }

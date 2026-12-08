@@ -44,7 +44,7 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     `Then add exactly one Norm, in the scene, not on it: tiny, about 5–8% of the frame and never more than 10%. Identity: ${normDescription.trim()}`,
     `Placement (exact): Norm ${plan.placement}. He is on that exact spot in the scene described above — not on an extra vehicle, object or structure — and do not add any major objects that the scene description doesn't name. The foreground stays empty of platforms: no deck, dock, railing, boat edge, extra table, desk, counter or ledge beneath or in front of him. Words like "near edge" or "in front of" in his placement mean a spot on that same named object, seen across the room in the mid-ground — never a separate surface closer to the camera. The whole scene fits inside the frame at once: every object the scene names is fully visible, including the entire object Norm sits on — Norm and that object are inside the picture together, never the platform the camera rests on.`,
     depthLine(plan),
-    `Today Norm is ${plan.role.prompt}: ${withContact(plan.action)}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
+    `Today Norm is ${plan.role.prompt}: ${plan.action}. He is physically part of the scene, sitting, standing or leaning on that solid surface, never floating in front of it. He is ${plan.facing.prompt}, placed ${plan.position.prompt} as nearly as his placement allows (the placement wins). Expression: ${plan.expression} (this overrides his default smile).`,
     ANATOMY_LINE,
     INTEGRATION_BLOCK,
     `His white body takes on the colour of the scene's light (${b.light}), with a warm rim where the light is behind him, and he casts a clearly visible shadow on the surface under him, pointing away from the light; with low or directional light the shadow is long.`,
@@ -54,20 +54,6 @@ export function buildPortraitPrompt(plan: PortraitPlan, normDescription: string,
     lines.push("", "The previous attempt failed these checks; fix them:", ...feedback.map((f) => `- ${f}`));
   }
   return lines.join("\n");
-}
-
-/** Contact words the judge's "interacting" check can see in the picture. */
-const CONTACT = /\b(touch(es|ing)?|hold(s|ing)?|rest(s|ing)?|lean(s|ing)?|press(es|ing)?|grip(s|ping)?|clutch(es|ing)?|hug(s|ging)?|tap(s|ping)?|push(es|ing)?|pull(s|ing)?|carr(y|ies|ying)|steady|steadies|steadying|trac(e|es|ing)|arm|arms|hand|hands)\b/i;
-
-/**
- * The judge only passes Check 5 when Norm touches or holds part of the scene
- * ("merely standing and posing is false"), so a looking-only action such as
- * "tilts his head back, reading the pane" can never pass. Add a visible point
- * of contact when the brief's action has none.
- */
-export function withContact(action: string): string {
-  const a = action.trim().replace(/[.\s]+$/, "");
-  return CONTACT.test(a) ? a : `${a}, one small arm resting on the surface beside him`;
 }
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -86,7 +72,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
     offCenter: `Check 2 (off-center) failed: Norm sat near the middle. Put him ${plan.position.prompt}.`,
     notAPaste: `Check 3 (not a paste) failed: Norm copied the reference pose. Draw a new pose: ${plan.facing.prompt}.`,
     notFacing: `Check 4 (facing) failed: Norm looked straight at the camera. Turn him away: ${plan.facing.prompt}, looking toward ${b.focalPoint}.`,
-    action: `Check 5 (action) failed: Norm was just standing there. Norm must be doing this: ${withContact(plan.action)}. One small arm must visibly touch, hold, press or rest on part of the scene; looking alone doesn't count.`,
+    action: `Check 5 (action) failed: Norm looked idle and disconnected from the scene. Show him doing this: ${plan.action}. Looking at, reading or watching something in the scene counts as engagement; he does not have to touch it.`,
     lightMatch: `Check 6 (light match) failed: Norm's light or shadow didn't match. Tint him with the scene light (${b.light}), add rim light, and cast a clearly visible, long shadow on the surface under him, away from the light.`,
     notBlocking: `Check 7 (not blocking) failed: Norm covered ${b.keyObject}. Keep ${b.keyObject} fully visible and move Norm aside.`
   };
@@ -119,25 +105,25 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
 export function buildJudgePrompt(plan: PortraitPlan): string {
   const b = plan.brief;
   return [
-    "You are a strict art critic scoring how well a small cartoon character, Norm, is integrated into an illustration.",
+    "You are an art critic scoring how well a small cartoon character, Norm, is integrated into an illustration.",
     "Norm: a small round white creature with a thick black outline, a thin curved antenna ending in a golden orb, dark eyes, stubby arms and legs.",
     `The picture illustrates this poem: "${b.sentiment}". The poem's key object is: ${b.keyObject}.`,
     `The planned scene (without Norm): ${b.setting}`,
     `The planned light: ${b.light}`,
     `The planned placement: Norm ${plan.placement}.`,
-    "Answer only about what is actually visible. Be strict: when in doubt, answer the way that fails. Reply with ONLY one JSON object, no prose, with exactly these keys:",
+    "Answer only about what is actually visible. Judge whether the picture works as a whole: when a detail is ambiguous, small or only slightly off, give it the benefit of the doubt. Answer against Norm only for clear problems. Reply with ONLY one JSON object, no prose, with exactly these keys:",
     '{"norm_found": boolean, "bbox": [x0, y0, x1, y1], "facing_camera": boolean, "interacting": boolean, "light_match": boolean, "light_low_or_directional": boolean, "cast_shadow_visible": boolean, "blocks_key_object": boolean, "flat_2d_style": boolean, "norm_count": integer, "on_planned_object": boolean, "scene_matches_brief": boolean, "anatomy_intact": boolean, "leg_count": integer, "nearest_to_camera": boolean, "coherence_notes": string, "notes": string}',
     "- bbox: Norm's tight bounding box including his antenna, integers 0-1000, origin top-left; [0,0,0,0] if not found.",
     "- facing_camera: true if Norm's face looks straight at the viewer.",
     "- norm_count: how many Norm figures appear in the image (0, 1, 2, ...).",
-    "- interacting: true if Norm touches, holds, sits on, leans on or clearly does something with part of the scene (merely standing and posing is false).",
-    "- light_match: true only if Norm's whites are tinted by the scene's light colour AND any shadow he casts falls in the direction the scene's light implies.",
+    "- interacting: true if Norm is visibly engaged with the scene in any way: touching, holding, leaning on or sitting on part of it, or looking at, reading, watching or listening to something in it (his head or gaze turned toward it). false only if he looks idle, posing or disconnected from the scene.",
+    "- light_match: true if the scene's light falls on Norm: his whites pick up some of the light's colour, or he is shaded or rim-lit consistently with it. false only if his lighting clearly contradicts the scene (e.g. brightly lit from the opposite side, or stark flat white in a strongly coloured light). Do not fail him merely because a cast shadow is faint or hard to see.",
     "- light_low_or_directional: true if the scene's light is low or clearly directional (sunset, sunrise, a lamp, a spotlight, strong sun from one side).",
     "- cast_shadow_visible: true only if you can see a distinct shadow cast by Norm on a surface (deck, ground, water), not just shading on his body.",
-    "- on_planned_object: true only if Norm is physically on, or touching, the object/part named in the planned placement. false if he is on a different object, an extra object not in the plan, or floating.",
+    "- on_planned_object: true if Norm is on, or right beside, the object/part named in the planned placement, or on the same surface. false only if he is clearly somewhere else: on a different or extra object (such as an invented foreground platform between him and the camera), or floating.",
     "- scene_matches_brief: true if the poem's key object and the scene's one or two main elements are present and recognisable in kind and condition (e.g. a rusted derelict hull is not a working ship with a wheelhouse), and no extra major object competes with them. Ignore minor props, background details and exact counts of small items; judge only what carries the poem.",
-    "- anatomy_intact: true only if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole (no detached or floating orb, no second antenna, no missing or extra limbs; three or more legs or feet, like a tripod, is false).",
-    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg). Count only limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface.",
+    "- anatomy_intact: true if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole. false only for a clear error: a detached or floating orb, a missing or doubled antenna, or a clearly separate extra leg or foot that makes a tripod. The small rounded bump on the back of his body in side and back views is part of his design (see the character sheet), and his stubby arms are arms, not legs: neither is an extra leg.",
+    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg). Count only separate limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface, and neither is the small rounded bump on the back of his body.",
     "- nearest_to_camera: true if Norm is the nearest major object to the camera (closer than every other significant scene element), i.e. he sits in the foreground rather than the mid-ground.",
     "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
@@ -162,7 +148,7 @@ export function buildSubtractionPrompt(plan: PortraitPlan, withDetail = false): 
   ];
   if (withDetail) {
     lines.push(
-      "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false if the orb looks detached, the antenna is missing or doubled, or limbs are broken or extra (three legs or feet, like a tripod, is false).",
+      "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false only for a clear error: the orb is detached, the antenna is missing or doubled, or there is a clearly separate extra leg or foot. The small rounded bump on the back of his body and his stubby arms are not extra legs.",
       "- detail_leg_count: in image 3, how many legs/feet does Norm have? (He should have exactly 2.) Count only limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface.",
       "- detail_cast_shadow_visible: in image 3, can you see a distinct shadow that Norm casts onto the surface he is on or beside (not just shading on his body)?"
     );

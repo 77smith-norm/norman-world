@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { planPortrait } from "./plan";
-import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, withContact, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
 import { computeAutoMetrics, scoreCandidate } from "./score";
 import { brief } from "./testkit";
 
@@ -150,11 +150,26 @@ describe("judge replies", () => {
   });
 });
 
-describe("withContact", () => {
-  it("adds a point of contact to a looking-only action, and keeps actions that already touch", () => {
-    expect(withContact("tilts his head back, reading the pane")).toBe("tilts his head back, reading the pane, one small arm resting on the surface beside him");
-    expect(withContact("keeps very still, one stubby arm resting on the table.")).toBe("keeps very still, one stubby arm resting on the table");
-    expect(withContact("holds one splayed page down flat")).toBe("holds one splayed page down flat");
+// 2026-12-06: the action "tilts his head back, reading the pane" was looking-only, and Check 5 demanded touching.
+// 2026-12-07 (Russell): any visible engagement counts, including looking or reading, so the brief's action is used as written.
+describe("looking-only actions (2026-12-06 / 12-07)", () => {
+  const plan = { ...planPortrait(brief()), action: "tilts his head back, reading the pane" };
+  it("uses the brief's action as written, without adding a contact clause", () => {
+    const prompt = buildPortraitPrompt(plan, "Norm.");
+    expect(prompt).toContain("tilts his head back, reading the pane.");
+    expect(prompt).not.toContain("one small arm resting on the surface beside him");
+  });
+  it("Check 5 retry text is grammatical and counts looking as engagement", () => {
+    const score = scoreCandidate(computeAutoMetrics(null, null, null), parseJudgeReply('{"norm_found": true, "bbox": [600, 400, 750, 700], "facing_camera": false, "interacting": false, "light_match": true, "blocks_key_object": false, "flat_2d_style": true}'), { sceneCarriesPoem: true, normAddsSomething: true });
+    const fb = feedbackFor(score, plan).find((f) => f.startsWith("Check 5"));
+    expect(fb).toContain("Show him doing this: tilts his head back, reading the pane.");
+    expect(fb).toContain("Looking at, reading or watching something in the scene counts as engagement");
+    expect(fb).not.toContain("looking alone doesn't count");
+  });
+  it("the judge counts looking, reading or watching as engagement and is not told to fail when in doubt", () => {
+    const judge = buildJudgePrompt(plan);
+    expect(judge).toContain("or looking at, reading, watching or listening to something in it");
+    expect(judge).not.toContain("when in doubt, answer the way that fails");
   });
 });
 
