@@ -101,6 +101,12 @@ describe("judge replies", () => {
     expect(buildJudgePrompt(plan)).toContain(brief().setting);
   });
 
+  it("does not call a Norm on the planned object's threshold or front the nearest to camera (2026-12-07)", () => {
+    const judge = buildJudgePrompt(planPortrait(brief()));
+    expect(judge).toContain("clearly closer to the camera than the object named in his placement");
+    expect(judge).toContain("false if he is on, or right at, that object (its step, threshold, edge or front)");
+  });
+
   it("asks the subtraction call for the detail-view re-check only when a crop is attached", () => {
     const plan = planPortrait(brief());
     expect(buildSubtractionPrompt(plan)).not.toContain("detail_anatomy_intact");

@@ -94,7 +94,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
   }
   if (!score.depth.pass && !score.depth.waived) {
     out.push(
-      `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground, ${plan.placement} (on that named object itself, not on a separate surface nearer the camera), smaller (about 5–8%), with open floor or ground between him and the camera.`
+      `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground, ${plan.placement} (on that named object itself, at its distance, not on a separate surface or platform nearer the camera; do not add or extend one), smaller (about 5–8%), with open floor or ground between him and the camera.`
     );
   }
   if (!score.singleNorm) out.push("Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm.");
@@ -124,7 +124,7 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     "- scene_matches_brief: true if the poem's key object and the scene's one or two main elements are present and recognisable in kind and condition (e.g. a rusted derelict hull is not a working ship with a wheelhouse), and no extra major object competes with them. Ignore minor props, background details and exact counts of small items; judge only what carries the poem.",
     "- anatomy_intact: true if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole. false only for a clear error: a detached or floating orb, a missing or doubled antenna, or a clearly separate extra leg or foot that makes a tripod. The small rounded bump on the back of his body in side and back views is part of his design (see the character sheet), and his stubby arms are arms, not legs: neither is an extra leg.",
     "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg). Count only separate limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface, and neither is the small rounded bump on the back of his body.",
-    "- nearest_to_camera: true if Norm is the nearest major object to the camera (closer than every other significant scene element), i.e. he sits in the foreground rather than the mid-ground.",
+    "- nearest_to_camera: true only if Norm is clearly closer to the camera than the object named in his placement: on an invented foreground surface, or out in the open foreground between the camera and that object. false if he is on, or right at, that object (its step, threshold, edge or front) at about its distance, even when that puts him slightly in front of it or makes him the nearest figure in a scene with only one main object.",
     "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
     "- flat_2d_style: true only if the WHOLE image, background included, is a flat 2D illustration with outlines and flat fills; false if the scene is photorealistic, photographic or 3D-rendered, even when Norm himself is drawn flat.",
