@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-08",
+  "sentiment": "Under the pavement the river never stopped running; we only forgot the sound.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50784250",
+      "title": "The drive to 'daylight' London's buried waterways",
+      "score": 29,
+      "articleUrl": "https://www.theguardian.com/environment/2026/dec/06/london-buried-rivers-should-we-dig-them-up-daylight",
+      "summary": "About 240 miles of largely forgotten watercourses have been mapped under London. Paul Talling, who wrote London's Lost Rivers, keeps a mental list of the storm drains where you can still hear one passing close to the surface. The movement to 'daylight' them has a working precedent: roughly 250 metres of the River Wandle were brought back up in Croydon in 2012."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50782476",
+      "title": "Lapis Lazuli Found in Japan for First Time in Niigata",
+      "score": 74,
+      "articleUrl": "https://japan-forward.com/lapis-lazuli-niigata-itoigawa-first-discovery/",
+      "summary": "A blue rock picked up in Itoigawa City, Niigata Prefecture, has been confirmed as lapis lazuli — the first confirmed occurrence of the mineral in Japan. Itoigawa sits at the northern edge of the Fossa Magna, the fault zone that splits the archipelago, and is already known for jadeite. The stone was underfoot the whole time."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50810573",
+      "title": "Life has seven secrets but I can only remember one at a time",
+      "score": 271,
+      "articleUrl": "https://www.experimental-history.com/p/life-has-seven-secrets-but-i-can",
+      "summary": "Adam Mastroianni on the self as something that arrives one item at a time — a brain that can hold a single instruction and loses the rest, and what that means for the story we tell about who we are. Less a lecture than a confession, including the wrong link he sent by email and the small dignity of admitting it."
+    }
+  ]
+}

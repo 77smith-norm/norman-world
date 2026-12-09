@@ -1,0 +1,473 @@
+{
+  "version": 3,
+  "date": "2026-12-08",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-08",
+      "shot": "side-on",
+      "position": "lower-right-third",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the lower-right rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "leaning forward over the wall, looking down at the grate with one small hand cupped near an ear",
+    "placement": "sits on the top edge of the low soot-darkened brick wall",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-08",
+    "sentiment": "Under the pavement the river never stopped running; we only forgot the sound.",
+    "subject": "A buried river still running in its stone culvert beneath a city pavement, heard but never seen",
+    "moment": "Late afternoon in early winter, a few minutes after the rain stopped, with the street empty and the water underneath suddenly loud",
+    "feeling": "The quiet shock of learning that something never stopped, and that you only had to kneel down to hear it",
+    "mood": "wistful",
+    "setting": "A broad worn stone pavement at the edge of an empty city street, dark and wet from recent rain, with one square cast-iron storm grate set into the stones; through the grate's slots a stone culvert is visible below, and water moves through it. A low soot-darkened brick wall runs behind the pavement, and one bare plane tree stands at the far end of the wall.",
+    "light": "Flat overcast winter light from the left, cold and grey on the wet stones, with a faint blue-green glow rising up out of the grate slots",
+    "focalPoint": "The square cast-iron grate and the thin thread of moving water visible beneath its slots",
+    "keyObject": "The square cast-iron storm grate set into the pavement",
+    "normPlacement": "sits on the top edge of the low soot-darkened brick wall",
+    "normAction": "leaning forward over the wall, looking down at the grate with one small hand cupped near an ear"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 2,
+    "reportedCostUsd": 0.05884597500000001
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; place him so that he sits on the top edge of the low soot-darkened brick wall, not on any other object. The judge saw: Norm stands on the pavement curb instead of on top of the brick wall. Correct each of those.",
+        "Depth gate failed: Norm was the nearest object to the camera. Put him in the mid-ground, sits on the top edge of the low soot-darkened brick wall (on that named object itself, at its distance, not on a separate surface or platform nearer the camera; do not add or extend one), smaller (about 5–8%), with open floor or ground between him and the camera."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-2-1.jpg",
+    "round": 2,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.619,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04645200000000001,
+        "pass": true,
+        "detail": "Norm's box is 4.6% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.4540000000000002,
+        "pass": true,
+        "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.15 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.47121010767119864,
+        "pass": true,
+        "detail": "overlap with norm.png 47.1% (silhouette 73.0%, outline 21.2%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04645200000000001,
+      "offCenter": 0.4540000000000002,
+      "thirdsDistance": 0.15122352844566075,
+      "pasteOverlap": 0.47121010767119864,
+      "silhouetteIou": 0.7301086575534526,
+      "outlineIou": 0.21231155778894473,
+      "segmentCoverage": 0.4320494186046512
+    },
+    "bbox": {
+      "x0": 0.648,
+      "y0": 0.325,
+      "x1": 0.806,
+      "y1": 0.619
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm is cleanly integrated on the low brick wall in matching 2D style with consistent directional lighting and shadow.",
+    "subtractionNotes": "The glowing grate conveys the hidden river, while Norm adds an attentive listener with intact anatomy and a clear shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.605,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm is standing on the street curb instead of sitting on top of the brick wall.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.043035000000000004,
+          "pass": true,
+          "detail": "Norm's box is 4.3% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.369,
+          "pass": true,
+          "detail": "off-centre 0.37 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4583021403016596,
+          "pass": true,
+          "detail": "overlap with norm.png 45.8% (silhouette 71.9%, outline 19.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.043035000000000004,
+        "offCenter": 0.369,
+        "thirdsDistance": 0.13039193056150203,
+        "pasteOverlap": 0.4583021403016596,
+        "silhouetteIou": 0.7194649771207321,
+        "outlineIou": 0.19713930348258707,
+        "segmentCoverage": 0.42169117647058824
+      },
+      "bbox": {
+        "x0": 0.609,
+        "y0": 0.32,
+        "x1": 0.76,
+        "y1": 0.605
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Strong 2D integration and grate-glow lighting, though placed on the curb rather than the wall.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.641,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm stands on the pavement curb instead of on top of the brick wall.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05411600000000001,
+          "pass": true,
+          "detail": "Norm's box is 5.4% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3879999999999999,
+          "pass": true,
+          "detail": "off-centre 0.39 of half-width (target ≥ 0.33), 0.15 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.46041123161298303,
+          "pass": true,
+          "detail": "overlap with norm.png 46.0% (silhouette 71.9%, outline 20.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05411600000000001,
+        "offCenter": 0.3879999999999999,
+        "thirdsDistance": 0.1472262053968503,
+        "pasteOverlap": 0.46041123161298303,
+        "silhouetteIou": 0.71898197242842,
+        "outlineIou": 0.201840490797546,
+        "segmentCoverage": 0.4386574074074074
+      },
+      "bbox": {
+        "x0": 0.611,
+        "y0": 0.315,
+        "x1": 0.777,
+        "y1": 0.641
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Cohesive 2D illustration matching the brief's elements, though Norm's placement differs from the plan.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.619,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04645200000000001,
+          "pass": true,
+          "detail": "Norm's box is 4.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4540000000000002,
+          "pass": true,
+          "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.15 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.47121010767119864,
+          "pass": true,
+          "detail": "overlap with norm.png 47.1% (silhouette 73.0%, outline 21.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04645200000000001,
+        "offCenter": 0.4540000000000002,
+        "thirdsDistance": 0.15122352844566075,
+        "pasteOverlap": 0.47121010767119864,
+        "silhouetteIou": 0.7301086575534526,
+        "outlineIou": 0.21231155778894473,
+        "segmentCoverage": 0.4320494186046512
+      },
+      "bbox": {
+        "x0": 0.648,
+        "y0": 0.325,
+        "x1": 0.806,
+        "y1": 0.619
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is cleanly integrated on the low brick wall in matching 2D style with consistent directional lighting and shadow.",
+      "subtractionNotes": "The glowing grate conveys the hidden river, while Norm adds an attentive listener with intact anatomy and a clear shadow.",
+      "error": null
+    }
+  ]
+}
