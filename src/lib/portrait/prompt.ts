@@ -18,7 +18,7 @@ export const STYLE_CLOSE =
   "Keep the whole picture, scene and Norm alike, in that same flat 2D illustration style — never photorealistic, never a 3D render, no glossy or plastic shading. Norm stays round, never flattened or stretched. Do not include any text, letters, or words in the image.";
 
 export const ANATOMY_LINE =
-  "Norm's anatomy stays intact: exactly one thin curved antenna rising from the top of his head, with the small golden orb attached at its tip (never floating loose or drawn as a separate light), one round body, two small arms, exactly two short legs (never a third leg, stump or prop).";
+  "Norm's anatomy stays intact: exactly one thin curved antenna rising from the top of his head, with the small golden orb attached at its tip (never floating loose or drawn as a separate light); one round body; two small stubby arms attached at the sides of the body about halfway up; and exactly two short rounded feet under the body, one on each side (in a side or three-quarter view that reads as a front foot and a back foot, with nothing between them). His arms are not feet: even when an arm touches or rests on something it stays an arm reaching out from mid-body, never planted on the ground like a foot. The small bumps along the bottom edge of the character sheet are only these two feet seen from different angles, so draw exactly two feet in every view.";
 
 function depthLine(plan: PortraitPlan): string {
   if (plan.shot.foregroundWitness) {
@@ -87,7 +87,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
     const parts: string[] = [];
     if (!score.coherence.onPlannedObject) parts.push(`Norm wasn't where the brief puts him; place him so that he ${plan.placement}, not on any other object`);
     if (!score.coherence.sceneMatchesBrief) parts.push(`the scene's objects didn't match the brief; draw exactly what it describes (${b.keyObject}) and add nothing else`);
-    if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short feet (no third leg)");
+    if (!score.coherence.anatomyIntact) parts.push("Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short rounded feet under his body (one on each side, nothing between them) and two stubby arms at mid-body, held off the ground");
     const notes = coherenceNotes?.trim();
     const seen = notes && notes.toLowerCase() !== "ok" ? ` The judge saw: ${notes.replace(/[.\s]+$/, "")}. Correct each of those.` : "";
     out.push(`Scene-coherence gate failed: ${parts.join("; ") || "draw exactly one Norm, on the planned spot"}.${seen}`);
@@ -123,7 +123,7 @@ export function buildJudgePrompt(plan: PortraitPlan): string {
     "- on_planned_object: true if Norm is on, or right beside, the object/part named in the planned placement, or on the same surface. false only if he is clearly somewhere else: on a different or extra object (such as an invented foreground platform between him and the camera), or floating.",
     "- scene_matches_brief: true if the poem's key object and the scene's one or two main elements are present and recognisable in kind and condition (e.g. a rusted derelict hull is not a working ship with a wheelhouse), and no extra major object competes with them. Ignore minor props, background details and exact counts of small items; judge only what carries the poem.",
     "- anatomy_intact: true if there is one antenna rising from the top of Norm's head with the golden orb attached at its tip, and his body is whole. false only for a clear error: a detached or floating orb, a missing or doubled antenna, or a clearly separate extra leg or foot that makes a tripod. The small rounded bump on the back of his body in side and back views is part of his design (see the character sheet), and his stubby arms are arms, not legs: neither is an extra leg.",
-    "- leg_count: how many legs/feet Norm visibly has (he should have 2; count a third stump or prop-like leg). Count only separate limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface, and neither is the small rounded bump on the back of his body.",
+    "- leg_count: how many feet Norm visibly has (he should have 2). Look along the underside of his body and count the distinct rounded foot stubs he stands or sits on. In a side or three-quarter view his two feet read as a front and a back foot. Report 3 only when you can point to three separate foot-like stubs of similar size underneath him. Note that his two stubby arms are not legs (an arm is attached higher up, on the flank at mid-body, even when it rests on a surface), and neither is the small rounded bump on the back of his body, a shadow, or a fold of his outline.",
     "- nearest_to_camera: true only if Norm is clearly closer to the camera than the object named in his placement: on an invented foreground surface, or out in the open foreground between the camera and that object. false if he is on, or right at, that object (its step, threshold, edge or front) at about its distance, even when that puts him slightly in front of it or makes him the nearest figure in a scene with only one main object.",
     "- coherence_notes: one short sentence naming any coherence problem (wrong object, extra object, broken anatomy), or \"ok\".",
     "- blocks_key_object: true if Norm covers or hides a meaningful part of the key object.",
@@ -149,7 +149,7 @@ export function buildSubtractionPrompt(plan: PortraitPlan, withDetail = false): 
   if (withDetail) {
     lines.push(
       "- detail_anatomy_intact: in image 3, is there exactly one thin antenna growing out of the top of Norm's head, with the golden orb joined to its tip by the antenna line (not floating loose, not sitting on or in front of another object), and is his body whole? Answer false only for a clear error: the orb is detached, the antenna is missing or doubled, or there is a clearly separate extra leg or foot. The small rounded bump on the back of his body and his stubby arms are not extra legs.",
-      "- detail_leg_count: in image 3, how many legs/feet does Norm have? (He should have exactly 2.) Count only limbs at the bottom of his body that he stands or sits on; his two stubby arms are not legs, even when an arm rests on a surface.",
+      "- detail_leg_count: in image 3, how many feet does Norm have? (He should have exactly 2.) Count only the distinct rounded foot stubs under his body that he stands or sits on; in side view that is a front and a back foot. Note that his two stubby arms are not legs (they attach higher up, at mid-body, even when an arm rests on a surface), nor is a bump on his back or a shadow.",
       "- detail_cast_shadow_visible: in image 3, can you see a distinct shadow that Norm casts onto the surface he is on or beside (not just shading on his body)?"
     );
   }

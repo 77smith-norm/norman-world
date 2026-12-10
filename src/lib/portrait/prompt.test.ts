@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { planPortrait } from "./plan";
-import { INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
-import { computeAutoMetrics, scoreCandidate } from "./score";
+import { ANATOMY_LINE, INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { computeAutoMetrics, scoreCandidate, type CandidateScore } from "./score";
 import { brief } from "./testkit";
 
 const NORM_TXT = "Norm is a small, round, plump white creature with a thick black outline.";
@@ -207,3 +207,33 @@ describe("thirds point vs placement (2026-12-09)", () => {
   });
 });
 
+
+// 2026-12-09 "3 legs": across 19 judged candidates since 12-05, 5 were counted as 3-legged (12-05 x4, 12-09 x1).
+// The character sheet itself draws three bottom bumps in its three-quarter and side views, and arms "resting"
+// on a surface sit at foot level. Describe what Norm IS (two feet, arms at mid-body) instead of only forbidding a third leg.
+describe("feet and arms are described positively (2026-12-09)", () => {
+  const plan = planPortrait(brief());
+  const prompt = buildPortraitPrompt(plan, "Norm.");
+  it("says exactly two feet, where the arms attach, and that a resting arm is still an arm", () => {
+    expect(ANATOMY_LINE).toContain("exactly two short rounded feet under the body");
+    expect(ANATOMY_LINE).toContain("front foot and a back foot, with nothing between them");
+    expect(ANATOMY_LINE).toContain("attached at the sides of the body about halfway up");
+    expect(ANATOMY_LINE).toContain("never planted on the ground like a foot");
+    expect(prompt).toContain(ANATOMY_LINE);
+  });
+  it("tells the generator the character sheet's bottom bumps are just two feet", () => {
+    expect(ANATOMY_LINE).toContain("bumps along the bottom edge of the character sheet are only these two feet");
+  });
+  it("gives the judges a way to count feet without calling arms or a back bump a leg", () => {
+    expect(buildJudgePrompt(plan)).toContain("Report 3 only when you can point to three separate foot-like stubs");
+    expect(buildJudgePrompt(plan)).toContain("an arm is attached higher up");
+    expect(buildSubtractionPrompt(plan, true)).toContain("a front and a back foot");
+  });
+  it("retry feedback names the feet and arms specifically, without a new gate", () => {
+    const score = { failed: [], subtraction: { skipped: true, sceneCarriesPoem: true, normAddsSomething: true, pass: true }, coherence: { onPlannedObject: true, sceneMatchesBrief: true, anatomyIntact: false, pass: false }, depth: { pass: true, waived: false, proxyOk: true, nearestToCamera: false, bottomEdge: 0.5 }, singleNorm: true, styleOk: true, metrics: { frameShare: 0.08 } } as unknown as CandidateScore;
+    const text = feedbackFor(score, plan, "The main Norm has three legs.").join("\n");
+    expect(text).toContain("exactly two short rounded feet under his body (one on each side, nothing between them)");
+    expect(text).toContain("two stubby arms at mid-body, held off the ground");
+    expect(text).toContain("The judge saw: The main Norm has three legs");
+  });
+});
