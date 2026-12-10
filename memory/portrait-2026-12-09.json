@@ -1,0 +1,580 @@
+{
+  "version": 3,
+  "date": "2026-12-09",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 6/7; failed check offCenter, subtraction test (not run), single Norm, scene coherence",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-09",
+      "shot": "framed-through",
+      "position": "lower-left-third",
+      "role": "stowaway",
+      "facing": "profile"
+    },
+    "shot": "Shot through a natural frame in the scene (a doorway, window, branches or rigging) toward the focal point.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a half-hidden stowaway the viewer discovers second",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "one small arm resting beside the stone without touching it",
+    "placement": "sits on the near corner of the low flat rock shelf, clear of the stone",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-09",
+    "sentiment": "We carried a stone home to hold the day, and the song outlived the company that made it.",
+    "subject": "A small smooth stone carried home from a far place and set down on a shelf, doing the work of remembering",
+    "moment": "Dusk in early winter, the moment just after the hand withdrew and the stone was left alone on the shelf",
+    "feeling": "The quiet of a day that has been kept, and the small steady fact of a thing still holding it",
+    "mood": "wistful",
+    "setting": "The mouth of a shallow dry cave at dusk, a low flat rock shelf just inside the opening, one small smooth water-worn stone resting on the shelf, and dry winter grass bent at the cave entrance.",
+    "light": "Low dusk light entering from the right, dim amber, reaching only the top of the shelf and the stone",
+    "focalPoint": "The small smooth water-worn stone on the flat rock shelf",
+    "keyObject": "One small smooth water-worn stone",
+    "normPlacement": "sits on the near corner of the low flat rock shelf, clear of the stone",
+    "normAction": "one small arm resting beside the stone without touching it"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.052681500000000006
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; place him so that he sits on the near corner of the low flat rock shelf, clear of the stone, not on any other object. The judge saw: Norm sits on an extra foreground rock instead of the rock shelf. Correct each of those.",
+        "Depth gate failed: Norm was the nearest object to the camera. Put him in the mid-ground, sits on the near corner of the low flat rock shelf, clear of the stone (on that named object itself, at its distance, not on a separate surface or platform nearer the camera; do not add or extend one), smaller (about 5–8%), with open floor or ground between him and the camera."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-2-1.jpg",
+    "round": 2,
+    "passed": 6,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": true,
+    "singleNorm": false,
+    "normCount": 2,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.67,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "A duplicate miniature Norm appears in the lower left, and the main Norm has three legs.",
+    "legCount": 3,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.08079999999999998,
+        "pass": true,
+        "detail": "Norm's box is 8.1% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.17399999999999993,
+        "pass": false,
+        "detail": "off-centre 0.17 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.43871992979308533,
+        "pass": true,
+        "detail": "overlap with norm.png 43.9% (silhouette 71.1%, outline 16.7%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.08079999999999998,
+      "offCenter": 0.17399999999999993,
+      "thirdsDistance": 0.15819151543479051,
+      "pasteOverlap": 0.43871992979308533,
+      "silhouetteIou": 0.7105541828450406,
+      "outlineIou": 0.16688567674113008,
+      "segmentCoverage": 0.4497685185185185
+    },
+    "bbox": {
+      "x0": 0.486,
+      "y0": 0.27,
+      "x1": 0.688,
+      "y1": 0.67
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "The lighting and cave setting match the brief well, aside from the extra Norm and extra leg.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.772,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm sits on an extra foreground rock instead of the rock shelf.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08859600000000001,
+          "pass": true,
+          "detail": "Norm's box is 8.9% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.381,
+          "pass": true,
+          "detail": "off-centre 0.38 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4305867006149892,
+          "pass": true,
+          "detail": "overlap with norm.png 43.1% (silhouette 67.6%, outline 18.5%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08859600000000001,
+        "offCenter": 0.381,
+        "thirdsDistance": 0.11124959425643853,
+        "pasteOverlap": 0.4305867006149892,
+        "silhouetteIou": 0.6758104738154613,
+        "outlineIou": 0.1853629274145171,
+        "segmentCoverage": 0.4233173076923077
+      },
+      "bbox": {
+        "x0": 0.206,
+        "y0": 0.344,
+        "x1": 0.413,
+        "y1": 0.772
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and warm rim lighting, though Norm is placed on a separate foreground rock.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.798,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm sits on an extra foreground rock slab rather than the planned cave shelf.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.10164000000000002,
+          "pass": true,
+          "detail": "Norm's box is 10.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.29400000000000004,
+          "pass": false,
+          "detail": "off-centre 0.29 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40087024718700837,
+          "pass": true,
+          "detail": "overlap with norm.png 40.1% (silhouette 66.7%, outline 13.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.10164000000000002,
+        "offCenter": 0.29400000000000004,
+        "thirdsDistance": 0.10158849453664624,
+        "pasteOverlap": 0.40087024718700837,
+        "silhouetteIou": 0.6673766418175364,
+        "outlineIou": 0.13436385255648037,
+        "segmentCoverage": 0.43182565789473687
+      },
+      "bbox": {
+        "x0": 0.243,
+        "y0": 0.336,
+        "x1": 0.463,
+        "y1": 0.798
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Warm directional lighting and 2D style integrate well, though Norm sits on a separate foreground rock.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.67,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "A duplicate miniature Norm appears in the lower left, and the main Norm has three legs.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08079999999999998,
+          "pass": true,
+          "detail": "Norm's box is 8.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.17399999999999993,
+          "pass": false,
+          "detail": "off-centre 0.17 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43871992979308533,
+          "pass": true,
+          "detail": "overlap with norm.png 43.9% (silhouette 71.1%, outline 16.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08079999999999998,
+        "offCenter": 0.17399999999999993,
+        "thirdsDistance": 0.15819151543479051,
+        "pasteOverlap": 0.43871992979308533,
+        "silhouetteIou": 0.7105541828450406,
+        "outlineIou": 0.16688567674113008,
+        "segmentCoverage": 0.4497685185185185
+      },
+      "bbox": {
+        "x0": 0.486,
+        "y0": 0.27,
+        "x1": 0.688,
+        "y1": 0.67
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The lighting and cave setting match the brief well, aside from the extra Norm and extra leg.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.738,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Two Norms appear instead of one, and both sit on the ground in front of the rock shelf rather than on it.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08709800000000002,
+          "pass": true,
+          "detail": "Norm's box is 8.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3820000000000001,
+          "pass": true,
+          "detail": "off-centre 0.38 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41670728285427683,
+          "pass": true,
+          "detail": "overlap with norm.png 41.7% (silhouette 68.4%, outline 14.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08709800000000002,
+        "offCenter": 0.3820000000000001,
+        "thirdsDistance": 0.13438801616546353,
+        "pasteOverlap": 0.41670728285427683,
+        "silhouetteIou": 0.6843191196698762,
+        "outlineIou": 0.14909544603867747,
+        "segmentCoverage": 0.4270833333333333
+      },
+      "bbox": {
+        "x0": 0.584,
+        "y0": 0.331,
+        "x1": 0.798,
+        "y1": 0.738
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The 2D cave scene, stone, and directional amber light match the brief, though Norm is duplicated and misplaced on the ground.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}

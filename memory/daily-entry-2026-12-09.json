@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "sentiment": "We carried a stone home to hold the day, and the song outlived the company that made it.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50808547",
+      "title": "Early Humans May Have Kept Souvenirs to Help Remember Their Lives",
+      "score": 62,
+      "articleUrl": "https://www.sci.news/archaeology/paleolithic-souvenirs-15229.html",
+      "summary": "A team argues that keepsake-keeping is old enough to have shaped us: carrying a colorful stone or a worn-out tool back to a cave gave a memory something to hold onto, sensory detail included, and helped its owner judge where the memory came from. Over long repetition, the practice may have made autobiographical memory worth having \u2014 the object outside the head doing part of the work of the self inside it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50817238",
+      "title": "Vevo Is Ending Operations, but the Music Videos Will Remain",
+      "score": 72,
+      "articleUrl": "https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/",
+      "summary": "Vevo, launched in 2009 as the labels' premium home for music video, told staff its sales and video operations will wrap by March 30 and the company will end operations in 2027. The videos themselves stay up on YouTube \u2014 the catalogue survives the company, which is the ordinary way these things go: the made thing outlasts the outfit that made it."
+    }
+  ]
+}
