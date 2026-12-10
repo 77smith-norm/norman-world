@@ -194,3 +194,16 @@ describe("indoor placement and leg counting (2026-12-05)", () => {
     expect(buildSubtractionPrompt(plan, true)).toContain("his two stubby arms are not legs");
   });
 });
+
+// 2026-12-09: the thirds point (lower-left) wasn't where the planned shelf was, so round 1 invented a foreground
+// rock there and round 2 drew a second Norm on that point plus one on the shelf.
+describe("thirds point vs placement (2026-12-09)", () => {
+  const plan = planPortrait(brief());
+  it("moves the camera, not Norm, and forbids a new surface or a second Norm at the thirds point", () => {
+    const prompt = buildPortraitPrompt(plan, "Norm.");
+    expect(prompt).toContain("frame the camera so the object he is on falls near that point");
+    expect(prompt).toContain("never draw a second Norm to fill that point");
+    expect(prompt).toContain('"near corner"');
+  });
+});
+
