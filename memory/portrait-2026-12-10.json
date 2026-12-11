@@ -1,0 +1,576 @@
+{
+  "version": 3,
+  "date": "2026-12-10",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-10",
+      "shot": "low-angle",
+      "position": "left-third-line",
+      "role": "passenger",
+      "facing": "three-quarter-back"
+    },
+    "shot": "Low camera close to the ground or water line, looking up toward the focal point.",
+    "position": "on the left vertical thirds line, at mid height",
+    "role": "a passenger riding along with the story",
+    "facing": "seen from a three-quarter back angle, turned away from the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "facing the drawing, very still, antenna tilted toward it",
+    "placement": "sits on the wooden bench a few steps back from the wall",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-10",
+    "sentiment": "A screen can send me the picture; only the room can lend it light.",
+    "subject": "a pencil drawing that only comes alive when it is seen up close, in a room",
+    "moment": "late afternoon, the hour when the light crosses a studio wall and the paper stops looking flat",
+    "feeling": "the quiet privilege of standing in front of something made by hand",
+    "mood": "quiet",
+    "setting": "a small empty studio room: one pale plaster wall with a single pencil drawing pinned to it at eye height, a bare wooden bench a few steps back, one tall window on the left letting in low winter sun",
+    "light": "low late-afternoon sun through the tall window, warm amber from the left, raking across the floor and grazing the pinned paper",
+    "focalPoint": "the pencil drawing pinned to the pale wall",
+    "keyObject": "the single pencil drawing pinned to the pale wall",
+    "normPlacement": "sits on the wooden bench a few steps back from the wall",
+    "normAction": "facing the drawing, very still, antenna tilted toward it"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 7,
+    "visionCallsSkipped": 1,
+    "reportedCostUsd": 0.08870040000000001
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Check 2 (off-center) failed: Norm sat near the middle. Put him on the left vertical thirds line, at mid height.",
+        "Scene-coherence gate failed: Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short rounded feet under his body (one on each side, nothing between them) and two stubby arms at mid-body, held off the ground."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-2-2.jpg",
+    "round": 2,
+    "passed": 6,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.708,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.052947,
+        "pass": true,
+        "detail": "Norm's box is 5.3% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.263,
+        "pass": false,
+        "detail": "off-centre 0.26 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.052947,
+      "offCenter": 0.263,
+      "thirdsDistance": 0.1300130335346764,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.008603896103896103
+    },
+    "bbox": {
+      "x0": 0.289,
+      "y0": 0.375,
+      "x1": 0.448,
+      "y1": 0.708
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the wooden bench looking toward the drawing, matching the warm directional window light.",
+    "subtractionNotes": "The sunlit room and framed sketch convey the poem well, and Norm sits cleanly on the bench with two feet, an intact antenna, and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.739,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.052643999999999996,
+          "pass": true,
+          "detail": "Norm's box is 5.3% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.15599999999999992,
+          "pass": false,
+          "detail": "off-centre 0.16 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.44048357801550764,
+          "pass": true,
+          "detail": "overlap with norm.png 44.0% (silhouette 71.1%, outline 17.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.052643999999999996,
+        "offCenter": 0.15599999999999992,
+        "thirdsDistance": 0.12504054897867686,
+        "pasteOverlap": 0.44048357801550764,
+        "silhouetteIou": 0.711421410669531,
+        "outlineIou": 0.1695457453614843,
+        "segmentCoverage": 0.3976371951219512
+      },
+      "bbox": {
+        "x0": 0.34,
+        "y0": 0.418,
+        "x1": 0.504,
+        "y1": 0.739
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the wooden bench looking at the drawing, lit consistently by the window light with a clear cast shadow.",
+      "subtractionNotes": "The sunlit room and Norm's contemplative pose suit the poem, and his cast shadow is clear, but he has an extra third foot stub at the bottom right.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.707,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm has three leg-like stubs along his underside and a doubled arm on his flank.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03787499999999999,
+          "pass": true,
+          "detail": "Norm's box is 3.8% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.16100000000000003,
+          "pass": false,
+          "detail": "off-centre 0.16 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03787499999999999,
+        "offCenter": 0.16100000000000003,
+        "thirdsDistance": 0.1406510654855562,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.011931818181818182
+      },
+      "bbox": {
+        "x0": 0.357,
+        "y0": 0.404,
+        "x1": 0.482,
+        "y1": 0.707
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The lighting and setting fit the brief well, though Norm has extra limb anatomy.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": false,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.684,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05544,
+          "pass": true,
+          "detail": "Norm's box is 5.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.21199999999999997,
+          "pass": false,
+          "detail": "off-centre 0.21 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05544,
+        "offCenter": 0.21199999999999997,
+        "thirdsDistance": 0.15964300450971497,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0
+      },
+      "bbox": {
+        "x0": 0.31,
+        "y0": 0.354,
+        "x1": 0.478,
+        "y1": 0.684
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits naturally on the wooden bench with matching directional lighting and cast shadow.",
+      "subtractionNotes": "The sunlit pencil drawing on the wall conveys the poem well on its own, while Norm has intact anatomy, two feet, and a clear cast shadow on the bench.",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.708,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.052947,
+          "pass": true,
+          "detail": "Norm's box is 5.3% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.263,
+          "pass": false,
+          "detail": "off-centre 0.26 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.052947,
+        "offCenter": 0.263,
+        "thirdsDistance": 0.1300130335346764,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.008603896103896103
+      },
+      "bbox": {
+        "x0": 0.289,
+        "y0": 0.375,
+        "x1": 0.448,
+        "y1": 0.708
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the wooden bench looking toward the drawing, matching the warm directional window light.",
+      "subtractionNotes": "The sunlit room and framed sketch convey the poem well, and Norm sits cleanly on the bench with two feet, an intact antenna, and a clear cast shadow.",
+      "error": null
+    }
+  ]
+}

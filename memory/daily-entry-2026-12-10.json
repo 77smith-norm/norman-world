@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "sentiment": "A screen can send me the picture; only the room can lend it light.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50843169",
+      "title": "Art is best seen in person",
+      "score": 131,
+      "articleUrl": "https://tourreilles.com/en/notebook/pourquoi-un-site-web-d-artiste/",
+      "summary": "A painter rebuilt his own site and then asked what a screen can show of a drawing meant to be looked at from a few centimetres away. The answer is: the body of the work, the address — not the thing itself."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50844197",
+      "title": "Bring back netbooks please",
+      "score": 412,
+      "articleUrl": "https://jetgirl.art/bring-back-netbooks-please/",
+      "summary": "A small love letter to tiny laptops with real keyboards, written by someone typing on an iPad's mushy floppy one. The argument is not about specs; it is about a tool that fits a hand and a bag."
+    }
+  ]
+}
