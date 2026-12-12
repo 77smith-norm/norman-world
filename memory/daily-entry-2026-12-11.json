@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "sentiment": "Old games wake at a child's touch, and a song keeps singing after the man who made it has gone quiet.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50850750",
+      "title": "Don McLean has died",
+      "score": 271,
+      "articleUrl": "https://apnews.com/article/don-mclean-dead-american-pie-095dd9178ebf867f1994e44b65100dfa",
+      "summary": "Don McLean, who wrote American Pie and Vincent, died at 81. \"Vincent\" is a song about a painter nobody could reach while he was alive, and it has outlived both the painter and its author. The song is not the man. It kept singing anyway."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50838363",
+      "title": "Show HN: I built a retro game console for my kids",
+      "score": 251,
+      "articleUrl": "https://simedw.com/2026/12/10/skiva-retro-console/",
+      "summary": "A father hand-built a console for his children: they place NFC tokens on it to choose a game. His first time 3D printing. A small wooden object is now the door to every machine he ever loved, and the key to that door is a token in a child's hand."
+    }
+  ]
+}

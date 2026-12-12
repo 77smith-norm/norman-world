@@ -1,0 +1,269 @@
+{
+  "version": 3,
+  "date": "2026-12-11",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-11",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "looking toward the token, one small hand lifted slightly as if he has just let go of it",
+    "placement": "stands on the near edge of the wooden table, to the left of the console",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-11",
+    "sentiment": "Old games wake at a child's touch, and a song keeps singing after the man who made it has gone quiet.",
+    "subject": "A small handmade game console on a kitchen table at night, one round token resting on its top plate, the screen just beginning to glow.",
+    "moment": "The instant after a child sets the token down and the old machine has only just started to remember.",
+    "feeling": "That a small object can hold an evening that is otherwise gone.",
+    "mood": "wistful",
+    "setting": "a plain wooden kitchen table at night with one small handmade wooden game console standing on it, a single round wooden token resting flat on the console's top plate, one dark window behind showing a single bright star, a warm lamp hanging low at the right",
+    "light": "low warm amber lamp light from the right, raking across the tabletop; a cold pale star through the window behind, the only other light",
+    "focalPoint": "the round wooden token on the console's top plate",
+    "keyObject": "the small handmade wooden game console with the round token resting on it",
+    "normPlacement": "stands on the near edge of the wooden table, to the left of the console",
+    "normAction": "looking toward the token, one small hand lifted slightly as if he has just let go of it"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.02039655
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 6,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.755,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.07177999999999998,
+        "pass": true,
+        "detail": "Norm's box is 7.2% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.30000000000000004,
+        "pass": false,
+        "detail": "off-centre 0.30 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.42264484336501235,
+        "pass": true,
+        "detail": "overlap with norm.png 42.3% (silhouette 69.7%, outline 14.8%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.07177999999999998,
+      "offCenter": 0.30000000000000004,
+      "thirdsDistance": 0.09809292646374763,
+      "pasteOverlap": 0.42264484336501235,
+      "silhouetteIou": 0.6972896867300247,
+      "outlineIou": 0.148,
+      "segmentCoverage": 0.4055803571428571
+    },
+    "bbox": {
+      "x0": 0.553,
+      "y0": 0.385,
+      "x1": 0.747,
+      "y1": 0.755
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm is well-integrated on the wooden table, facing and gesturing toward the console with matching rim lighting and cast shadow.",
+    "subtractionNotes": "Norm adds scale and curiosity to the wooden console scene with clean anatomy, two feet, and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.755,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07177999999999998,
+          "pass": true,
+          "detail": "Norm's box is 7.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.30000000000000004,
+          "pass": false,
+          "detail": "off-centre 0.30 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42264484336501235,
+          "pass": true,
+          "detail": "overlap with norm.png 42.3% (silhouette 69.7%, outline 14.8%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07177999999999998,
+        "offCenter": 0.30000000000000004,
+        "thirdsDistance": 0.09809292646374763,
+        "pasteOverlap": 0.42264484336501235,
+        "silhouetteIou": 0.6972896867300247,
+        "outlineIou": 0.148,
+        "segmentCoverage": 0.4055803571428571
+      },
+      "bbox": {
+        "x0": 0.553,
+        "y0": 0.385,
+        "x1": 0.747,
+        "y1": 0.755
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well-integrated on the wooden table, facing and gesturing toward the console with matching rim lighting and cast shadow.",
+      "subtractionNotes": "Norm adds scale and curiosity to the wooden console scene with clean anatomy, two feet, and a clear cast shadow.",
+      "error": null
+    }
+  ]
+}
