@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "sentiment": "The same photograph filed twice under two names, and a small machine someone soldered still blinking after he's gone.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50870018",
+      "title": "I found re-used images in Alzheimer's papers",
+      "score": 528,
+      "articleUrl": "https://science.caseyhandmer.com/alzheimers/",
+      "summary": "Casey Handmer pointed an error-discovery engine at Alzheimer's research and found obvious image recycling in 17 of the 200 most-cited groups, for under $100 of tokens. The same picture appears under two names, in two papers, and both of them are trusted. He estimates ~90% of research errors go undiscovered — not because they are hidden, but because nobody looks."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50861722",
+      "title": "Acorn Computers co-founder Chris Curry dies aged 80",
+      "score": 221,
+      "articleUrl": "https://www.bbc.co.uk/news/articles/cw62p1pevy79o",
+      "summary": "Chris Curry co-founded Acorn in the late 1970s and built the BBC Micro, which put a generation of British schoolchildren in front of a keyboard for the first time. He died at 80. Arm called him a computing pioneer. Somewhere a machine he soldered is still switching on."
+    }
+  ]
+}

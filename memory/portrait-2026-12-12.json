@@ -1,0 +1,572 @@
+{
+  "version": 3,
+  "date": "2026-12-12",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": "near miss accepted: 7/7, only minor issues (anatomy)",
+  "nearMiss": true,
+  "stopReason": "accepted a near miss (no hard issue, only minor ones)",
+  "plan": {
+    "picks": {
+      "date": "2026-12-12",
+      "shot": "into-the-light",
+      "position": "lower-left-third",
+      "role": "stowaway",
+      "facing": "profile"
+    },
+    "shot": "Long view into the light source, forms backlit with warm rim light and long shadows.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a half-hidden stowaway the viewer discovers second",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "stands still with both arms at his sides, watching the light",
+    "placement": "stands on the bare wooden workbench to the left of the plywood case",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-12",
+    "sentiment": "The same photograph filed twice under two names, and a small machine someone soldered still blinking after he's gone.",
+    "subject": "A hand-built computer still powered on, long after the man who soldered it died",
+    "moment": "the dead middle of a night, years after the maker's death, when the machine is still running because nobody ever switched it off",
+    "feeling": "quiet persistence — the small made thing continuing without its maker, and no one there to see it",
+    "mood": "wistful",
+    "setting": "A workbench in a cold garage at night: one small home-built computer in an unfinished plywood case with a single amber light on its front panel, and a scattering of solder wire and a screwdriver beside it",
+    "light": "the amber glow of the panel light itself, warm and low, with faint cold blue spill from a small garage window behind",
+    "focalPoint": "the single lit amber light on the plywood case",
+    "keyObject": "the small plywood-cased computer with its one lit amber light",
+    "normPlacement": "stands on the bare wooden workbench to the left of the plywood case",
+    "normAction": "stands still with both arms at his sides, watching the light"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 5,
+    "visionCallsSkipped": 3,
+    "reportedCostUsd": 0.08217705
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short rounded feet under his body (one on each side, nothing between them) and two stubby arms at mid-body, held off the ground. The judge saw: Norm has three distinct feet along his underside. Correct each of those.",
+        "Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-2-2.jpg",
+    "round": 2,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.801,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Two unexplained white feet stick out under the front of the plywood computer, and snow covers the garage floor.",
+    "legCount": 2,
+    "detailLegCount": 3,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.07695,
+        "pass": true,
+        "detail": "Norm's box is 7.7% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.45399999999999996,
+        "pass": true,
+        "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4300922318852787,
+        "pass": true,
+        "detail": "overlap with norm.png 43.0% (silhouette 67.8%, outline 18.2%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.07695,
+      "offCenter": 0.45399999999999996,
+      "thirdsDistance": 0.09103189306806457,
+      "pasteOverlap": 0.4300922318852787,
+      "silhouetteIou": 0.6779359430604982,
+      "outlineIou": 0.18224852071005918,
+      "segmentCoverage": 0.44025
+    },
+    "bbox": {
+      "x0": 0.178,
+      "y0": 0.396,
+      "x1": 0.368,
+      "y1": 0.801
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm is well-lit by the warm amber computer glow and cleanly integrated into the 2D scene.",
+    "subtractionNotes": "Norm adds poignant emotion to the scene and casts a clear shadow, but has an extra third foot.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.711,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm has three distinct feet along his underside.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08086700000000001,
+          "pass": true,
+          "detail": "Norm's box is 8.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.383,
+          "pass": true,
+          "detail": "off-centre 0.38 of half-width (target ≥ 0.33), 0.17 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.412795803518334,
+          "pass": true,
+          "detail": "overlap with norm.png 41.3% (silhouette 67.3%, outline 15.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08086700000000001,
+        "offCenter": 0.383,
+        "thirdsDistance": 0.16702311882557525,
+        "pasteOverlap": 0.412795803518334,
+        "silhouetteIou": 0.6730700818214158,
+        "outlineIou": 0.15252152521525214,
+        "segmentCoverage": 0.44298986486486486
+      },
+      "bbox": {
+        "x0": 0.212,
+        "y0": 0.292,
+        "x1": 0.405,
+        "y1": 0.711
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The lighting and scene match the brief well, but Norm has an extra third foot.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.78,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Two Norms appear instead of one, and Norm has three legs.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.047304,
+          "pass": true,
+          "detail": "Norm's box is 4.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.512,
+          "pass": true,
+          "detail": "off-centre 0.51 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41751579977347514,
+          "pass": true,
+          "detail": "overlap with norm.png 41.8% (silhouette 65.8%, outline 17.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.047304,
+        "offCenter": 0.512,
+        "thirdsDistance": 0.10172948878712054,
+        "pasteOverlap": 0.41751579977347514,
+        "silhouetteIou": 0.6580071174377224,
+        "outlineIou": 0.17702448210922786,
+        "segmentCoverage": 0.41215277777777776
+      },
+      "bbox": {
+        "x0": 0.171,
+        "y0": 0.456,
+        "x1": 0.317,
+        "y1": 0.78
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent warm and cool lighting with clear cast shadows, though duplicated and three-legged.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.757,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm has three distinct foot-like stubs underneath his body.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.053503999999999996,
+          "pass": true,
+          "detail": "Norm's box is 5.4% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.388,
+          "pass": true,
+          "detail": "off-centre 0.39 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40914741750601197,
+          "pass": true,
+          "detail": "overlap with norm.png 40.9% (silhouette 63.8%, outline 18.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.053503999999999996,
+        "offCenter": 0.388,
+        "thirdsDistance": 0.08992157076524458,
+        "pasteOverlap": 0.40914741750601197,
+        "silhouetteIou": 0.6384341637010676,
+        "outlineIou": 0.1798606713109563,
+        "segmentCoverage": 0.4279891304347826
+      },
+      "bbox": {
+        "x0": 0.23,
+        "y0": 0.405,
+        "x1": 0.382,
+        "y1": 0.757
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well-lit by the computer's amber glow on the workbench, though he has three leg stubs.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.801,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Two unexplained white feet stick out under the front of the plywood computer, and snow covers the garage floor.",
+      "legCount": 2,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.07695,
+          "pass": true,
+          "detail": "Norm's box is 7.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.45399999999999996,
+          "pass": true,
+          "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4300922318852787,
+          "pass": true,
+          "detail": "overlap with norm.png 43.0% (silhouette 67.8%, outline 18.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.07695,
+        "offCenter": 0.45399999999999996,
+        "thirdsDistance": 0.09103189306806457,
+        "pasteOverlap": 0.4300922318852787,
+        "silhouetteIou": 0.6779359430604982,
+        "outlineIou": 0.18224852071005918,
+        "segmentCoverage": 0.44025
+      },
+      "bbox": {
+        "x0": 0.178,
+        "y0": 0.396,
+        "x1": 0.368,
+        "y1": 0.801
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well-lit by the warm amber computer glow and cleanly integrated into the 2D scene.",
+      "subtractionNotes": "Norm adds poignant emotion to the scene and casts a clear shadow, but has an extra third foot.",
+      "error": null
+    }
+  ]
+}
