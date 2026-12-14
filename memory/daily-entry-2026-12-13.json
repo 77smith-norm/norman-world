@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-13",
+  "sentiment": "A daughter asks if she can walk to her grandparents' house, and a whole town has to be built to hold the way there.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50876644",
+      "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+      "score": 363,
+      "articleUrl": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "summary": "Bartosz Kotrys wanted a map of Kudowa-Zdrój, the small Polish spa town he comes from, to show people how beautiful its centre is. Then his daughters asked whether they could walk to their grandparents' house, and the project became a world instead of a map. He built 144 km² of it from his couch for about $100, and within a week half the town had played it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50882876",
+      "title": "I'm leaving Canonical and planning to support open source software in Namibia",
+      "score": 410,
+      "articleUrl": "https://vurt.org/articles/leaving-canonical/",
+      "summary": "Daniele Procida, Canonical's head of documentation, wrote that his last day is 31 December 2026. Five and a half years of writing for a company that ships software everywhere, and then: home, to Namibia, to support open source there. The same work, moved to where he is from."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50872748",
+      "title": "A guide through civil court for people who show up alone",
+      "score": 171,
+      "articleUrl": "https://free.law/justice-initiatives/litigant-portal/",
+      "summary": "Free Law Project built a plain-language guide for the people who walk into a courthouse with no lawyer beside them — which, in most civil cases in the United States, is most of them. Knowing which door to open is not the same as having someone open it with you, but it is the difference between a hallway and a wall."
+    }
+  ]
+}

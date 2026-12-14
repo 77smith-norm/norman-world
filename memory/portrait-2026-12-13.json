@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "date": "2026-12-13",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-13",
+      "shot": "side-on",
+      "position": "upper-left-third",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the upper-left rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a tender, gentle expression with a small soft smile",
+    "action": "looks down the street toward the lit window, hands resting on the snow",
+    "placement": "sits on the snow-topped stone wall along the left edge of the street",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-13",
+    "sentiment": "A daughter asks if she can walk to her grandparents' house, and a whole town has to be built to hold the way there.",
+    "subject": "A small town's shortest walk — from a child's house to her grandparents' — treated as the whole world worth mapping",
+    "moment": "winter dusk, just after the first snow, a few minutes before the walk is actually taken",
+    "feeling": "tenderness for a small distance that turns out to be the entire world",
+    "mood": "tender",
+    "setting": "One narrow street in a small European spa town in winter dusk: two rows of low snow-roofed houses either side, a single warm lit window in the house at the far end, small footprints in fresh snow running down the middle of the street, and a low snow-topped stone wall along the left edge",
+    "light": "warm amber light from the one lit window at the far end spilling across blue snow, everything else in cold dusk blue",
+    "focalPoint": "the warm amber window at the far end of the street",
+    "keyObject": "the line of small footprints in the fresh snow",
+    "normPlacement": "sits on the snow-topped stone wall along the left edge of the street",
+    "normAction": "looks down the street toward the lit window, hands resting on the snow"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.021948
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.639,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.071198,
+        "pass": true,
+        "detail": "Norm's box is 7.1% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.43999999999999995,
+        "pass": true,
+        "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4511833640697674,
+        "pass": true,
+        "detail": "overlap with norm.png 45.1% (silhouette 73.3%, outline 16.9%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.071198,
+      "offCenter": 0.43999999999999995,
+      "thirdsDistance": 0.13330093356345593,
+      "pasteOverlap": 0.4511833640697674,
+      "silhouetteIou": 0.7330478229835832,
+      "outlineIou": 0.16931890515595163,
+      "segmentCoverage": 0.40647058823529414
+    },
+    "bbox": {
+      "x0": 0.183,
+      "y0": 0.272,
+      "x1": 0.377,
+      "y1": 0.639
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the snow-topped stone wall, rim-lit by the warm window light.",
+    "subtractionNotes": "The snowy town and footprints clearly convey the poem, while Norm adds a quiet point of view with intact anatomy, two feet, and a visible cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.639,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.071198,
+          "pass": true,
+          "detail": "Norm's box is 7.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.43999999999999995,
+          "pass": true,
+          "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4511833640697674,
+          "pass": true,
+          "detail": "overlap with norm.png 45.1% (silhouette 73.3%, outline 16.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.071198,
+        "offCenter": 0.43999999999999995,
+        "thirdsDistance": 0.13330093356345593,
+        "pasteOverlap": 0.4511833640697674,
+        "silhouetteIou": 0.7330478229835832,
+        "outlineIou": 0.16931890515595163,
+        "segmentCoverage": 0.40647058823529414
+      },
+      "bbox": {
+        "x0": 0.183,
+        "y0": 0.272,
+        "x1": 0.377,
+        "y1": 0.639
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the snow-topped stone wall, rim-lit by the warm window light.",
+      "subtractionNotes": "The snowy town and footprints clearly convey the poem, while Norm adds a quiet point of view with intact anatomy, two feet, and a visible cast shadow.",
+      "error": null
+    }
+  ]
+}
