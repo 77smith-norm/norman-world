@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14",
+  "sentiment": "The sound cannot be copied because it took a cold century to grow, and that century is gone.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50901760",
+      "title": "Why Scientists Can't Recreate the Sound of Stradivarius Violins",
+      "score": 20,
+      "articleUrl": "https://www.openculture.com/2026/12/why-scientists-cant-recreate-the-sound-of-stradivarius-violins-the-mystery-of-their-inimitable-sound.html",
+      "summary": "Stradivari made about a thousand instruments; some 650 survive. The alpine spruce he used was felled during the Maunder Minimum, a seventy-year cold spell that slowed the trees and left their wood unusually even, and the borax and brine meant only to keep worms out changed the sound by accident. He never wrote down his process, and researchers now say the quality is less a recipe than a place and a century no one can return to."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50896804",
+      "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "score": 328,
+      "articleUrl": "https://github.com/ds-kimi/keytremor",
+      "summary": "A developer built a browser game that reads keystrokes from the accelerometer and gyroscope already inside a MacBook, alongside the full evaluation and a set of defenses. The sensor was put there to notice the machine tilting; with the right model of the vibration, a typing hand speaks through it. What a device is for and what it can be made to hear turn out to be different questions."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50894248",
+      "title": "No home",
+      "score": 445,
+      "articleUrl": "https://ethanmarcotte.com/wrote/no-home/",
+      "summary": "Ethan Marcotte was moving rectangles on a client's design when a modal appeared with a microphone icon lit up blue. He closed the laptop, went for a walk, and came back to write about the permissions we grant one click at a time — furniture installed in your own home by people you don't know. He ended by asking for a tech industry that wouldn't even consider the option."
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "date": "2026-12-14",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-14",
+      "shot": "high-overhead",
+      "position": "left-third-line",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "High view looking down on the scene, so shapes and lines carry the story.",
+    "position": "on the left vertical thirds line, at mid height",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "rests both hands on the bench edge and looks toward the frosted window",
+    "placement": "sits on the near corner of the wooden workbench",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-14",
+    "sentiment": "The sound cannot be copied because it took a cold century to grow, and that century is gone.",
+    "subject": "A pale unvarnished violin body and a sawn spruce log, in the cold hour before the maker begins to carve",
+    "moment": "early winter morning, just after dawn, before any work has started",
+    "feeling": "patience toward a voice that is mostly time",
+    "mood": "quiet",
+    "setting": "One bare wooden luthier's workbench in front of a deep frosted window on a cold winter morning: one pale unvarnished violin body lying on the bench, and one round sawn spruce log with tight growth rings propped at the back of the bench",
+    "light": "cold blue-white morning light through the frosted window behind the bench, with one faint warm lamp glazing the wood",
+    "focalPoint": "the pale unvarnished violin body lying on the bench",
+    "keyObject": "the unvarnished violin body",
+    "normPlacement": "sits on the near corner of the wooden workbench",
+    "normAction": "rests both hands on the bench edge and looks toward the frosted window"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.031929
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.633,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.03187500000000001,
+        "pass": true,
+        "detail": "Norm's box is 3.2% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.581,
+        "pass": true,
+        "detail": "off-centre 0.58 of half-width (target ≥ 0.33), 0.20 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4183252594466511,
+        "pass": true,
+        "detail": "overlap with norm.png 41.8% (silhouette 66.4%, outline 17.3%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.03187500000000001,
+      "offCenter": 0.581,
+      "thirdsDistance": 0.20324711286728983,
+      "pasteOverlap": 0.4183252594466511,
+      "silhouetteIou": 0.6635614475098531,
+      "outlineIou": 0.17308907138344914,
+      "segmentCoverage": 0.39334935897435896
+    },
+    "bbox": {
+      "x0": 0.147,
+      "y0": 0.378,
+      "x1": 0.272,
+      "y1": 0.633
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the workbench corner looking at the unvarnished violin body, fitting the scene's style and lighting.",
+    "subtractionNotes": "The wintery setting and tree rings effectively capture the poem's themes, while the intact character provides a poignant focal point.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.633,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03187500000000001,
+          "pass": true,
+          "detail": "Norm's box is 3.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.581,
+          "pass": true,
+          "detail": "off-centre 0.58 of half-width (target ≥ 0.33), 0.20 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4183252594466511,
+          "pass": true,
+          "detail": "overlap with norm.png 41.8% (silhouette 66.4%, outline 17.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03187500000000001,
+        "offCenter": 0.581,
+        "thirdsDistance": 0.20324711286728983,
+        "pasteOverlap": 0.4183252594466511,
+        "silhouetteIou": 0.6635614475098531,
+        "outlineIou": 0.17308907138344914,
+        "segmentCoverage": 0.39334935897435896
+      },
+      "bbox": {
+        "x0": 0.147,
+        "y0": 0.378,
+        "x1": 0.272,
+        "y1": 0.633
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the workbench corner looking at the unvarnished violin body, fitting the scene's style and lighting.",
+      "subtractionNotes": "The wintery setting and tree rings effectively capture the poem's themes, while the intact character provides a poignant focal point.",
+      "error": null
+    }
+  ]
+}
