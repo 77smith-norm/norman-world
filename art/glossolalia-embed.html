@@ -48,13 +48,23 @@
     max-width: calc(100vw - 32px);
     z-index: 2;
   }
-  #sound-btn {
+  #top-ui {
     position: fixed;
     top: calc(12px + env(safe-area-inset-top, 0px));
     right: calc(12px + env(safe-area-inset-right, 0px));
-    z-index: 4;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+  }
+  #top-ui > button {
+    pointer-events: auto;
+    position: relative;
+    z-index: 11;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     min-width: 44px;
     min-height: 44px;
@@ -70,10 +80,13 @@
     text-transform: lowercase;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease;
   }
-  #sound-btn:hover { color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.34); }
+  #top-ui > button:hover { color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.34); }
+  #fs-btn[aria-pressed="true"] { color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.38); background: rgba(20, 14, 42, 0.66); }
   #sound-btn .dot {
     width: 6px;
     height: 6px;
@@ -98,7 +111,8 @@
   }
   @media (max-width: 560px) {
     #hint { font-size: 11px; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.72); background: rgba(5, 4, 13, 0.62); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-    #sound-btn { padding: 0 12px; font-size: 9px; }
+    #top-ui { gap: 6px; }
+    #top-ui > button { padding: 0 12px; font-size: 9px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #sound-btn[aria-pressed="true"] .dot { animation: none; }
@@ -108,7 +122,10 @@
 <body>
 <canvas id="c" aria-label="Glossolalia — a living spiral of invented language"></canvas>
 <div id="hint">drag to trouble the tongue &middot; tap to spill</div>
+<div id="top-ui">
+<button id="fs-btn" type="button" aria-pressed="false" aria-label="Enter full screen"><span id="fs-label">full</span></button>
 <button id="sound-btn" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="dot"></span><span id="sound-label">sound</span></button>
+</div>
 <script>
 /*
   Glossolalia
@@ -135,6 +152,8 @@
   const hintEl = document.getElementById('hint');
   const soundBtn = document.getElementById('sound-btn');
   const soundLabel = document.getElementById('sound-label');
+  const fsBtn = document.getElementById('fs-btn');
+  const fsLabel = document.getElementById('fs-label');
 
   const trailCanvas = document.createElement('canvas');
   const trailCtx = trailCanvas.getContext('2d');
@@ -486,10 +505,16 @@
     }
 
     if (soundBtn) {
-      soundBtn.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });
+      soundBtn.addEventListener('pointerdown', (ev) => {
+        ev.stopPropagation();
+        if (ev.button !== undefined && ev.button !== 0) return;
+        toggle();
+      });
+      soundBtn.addEventListener('touchstart', (ev) => { ev.stopPropagation(); }, { passive: true });
       soundBtn.addEventListener('click', (ev) => {
         ev.preventDefault();
         ev.stopPropagation();
+        if (ev.detail !== 0) return; // pointer path already toggled on pointerdown; detail 0 is keyboard
         toggle();
       });
     }
@@ -2734,6 +2759,57 @@
     });
   }
 
+  // ---------------------------------------------------------------- fullscreen
+
+  function fsNode() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+
+  function toggleFullscreen() {
+    const root = document.documentElement;
+    if (fsNode()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) { try { const p = exit.call(document); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+      return;
+    }
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const p = req.call(root);
+        if (p && p.catch) p.catch(() => {});
+      } catch (_) {}
+    }
+  }
+
+  function syncFsUI() {
+    const on = !!fsNode();
+    if (fsBtn) {
+      fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Enter full screen');
+    }
+    if (fsLabel) fsLabel.textContent = on ? 'exit full' : 'full';
+    scheduleResize();
+  }
+
+  if (fsBtn) {
+    if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) {
+      fsBtn.style.display = 'none';
+    } else {
+      fsBtn.addEventListener('pointerdown', (ev) => {
+        ev.stopPropagation();
+        if (ev.button !== undefined && ev.button !== 0) return;
+        toggleFullscreen();
+      });
+      fsBtn.addEventListener('touchstart', (ev) => { ev.stopPropagation(); }, { passive: true });
+      fsBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.detail !== 0) return;
+        toggleFullscreen();
+      });
+    }
+  }
+  document.addEventListener('fullscreenchange', syncFsUI);
+  document.addEventListener('webkitfullscreenchange', syncFsUI);
+
   // ---------------------------------------------------------------- input
 
   function setPointer(ev) {
@@ -2754,6 +2830,7 @@
     if (activePointerId !== null && ev.pointerId !== activePointerId) return;
     if (ev.cancelable) ev.preventDefault();
     activePointerId = ev.pointerId;
+    try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
     setPointer(ev);
     pointer.down = true;
     hideHint();
@@ -2802,6 +2879,7 @@
 
   window.addEventListener('pointerup', (ev) => {
     if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+    try { canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
     pointer.down = false;
     activePointerId = null;
     if ((ev.pointerType || pointer.type) === 'touch') pointer.active = false;
@@ -2809,13 +2887,14 @@
 
   window.addEventListener('pointercancel', (ev) => {
     if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+    try { canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
     pointer.down = false;
     activePointerId = null;
     pointer.active = false;
   });
 
   window.addEventListener('pointerleave', () => {
-    pointer.active = false;
+    if (!pointer.down) pointer.active = false;
   });
 
   window.addEventListener('blur', () => {
@@ -2825,9 +2904,18 @@
   });
 
   document.addEventListener('gesturestart', (ev) => { ev.preventDefault(); }, { passive: false });
-  document.addEventListener('touchmove', (ev) => {
+  document.addEventListener('touchstart', (ev) => {
     if (ev.target === canvas && ev.cancelable) ev.preventDefault();
   }, { passive: false });
+  document.addEventListener('touchmove', (ev) => {
+    if (ev.cancelable) ev.preventDefault();
+  }, { passive: false });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const k = ev.key;
+    if (k === 's' || k === 'S') { Sound.toggle(); }
+    else if (k === 'f' || k === 'F') { toggleFullscreen(); }
+  });
 
   window.addEventListener('resize', scheduleResize);
   window.addEventListener('orientationchange', scheduleResize);

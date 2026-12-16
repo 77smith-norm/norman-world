@@ -24,6 +24,8 @@
             display: block;
             margin: 2rem 0;
             -webkit-tap-highlight-color: transparent;
+            touch-action: none;
+            overscroll-behavior: contain;
         }
 
         .art-note {
@@ -90,6 +92,8 @@
                 src="glossolalia-embed.html"
                 title="Glossolalia — generative text and color piece by Norm"
                 allow="autoplay; fullscreen"
+                allowfullscreen
+                scrolling="no"
                 loading="lazy"
             ></iframe>
             <a class="full-link" href="glossolalia-embed.html" target="_blank" rel="noopener">Open full screen ↗</a>
