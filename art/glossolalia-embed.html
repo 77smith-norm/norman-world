@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Glossolalia</title>
 <style>
   html, body {
@@ -11,37 +11,104 @@
     height: 100%;
     overflow: hidden;
     background: #05040d;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
   }
+  body { position: fixed; inset: 0; }
   canvas {
     display: block;
     width: 100%;
     height: 100%;
     touch-action: none;
     cursor: crosshair;
+    -webkit-user-select: none;
+    user-select: none;
   }
   #hint {
     position: fixed;
     left: 50%;
-    bottom: 46px;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
-    font: 11px/1 Menlo, "SF Mono", ui-monospace, monospace;
+    font: 11px/1.5 Menlo, "SF Mono", ui-monospace, monospace;
     letter-spacing: 0.12em;
-    color: rgba(255, 255, 255, 0.28);
+    color: rgba(255, 255, 255, 0.46);
+    background: rgba(5, 4, 13, 0.50);
+    padding: 5px 12px;
+    border-radius: 999px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     pointer-events: none;
     transition: opacity 2.2s ease;
     text-transform: lowercase;
+    text-align: center;
     white-space: nowrap;
-    max-width: 92vw;
+    max-width: calc(100vw - 32px);
     z-index: 2;
   }
+  #sound-btn {
+    position: fixed;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(8, 6, 20, 0.52);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.55);
+    font: 10px/1 Menlo, "SF Mono", ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+  }
+  #sound-btn:hover { color: rgba(255, 255, 255, 0.9); border-color: rgba(255, 255, 255, 0.34); }
+  #sound-btn .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+  #sound-btn[aria-pressed="true"] {
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.38);
+    background: rgba(20, 14, 42, 0.66);
+  }
+  #sound-btn[aria-pressed="true"] .dot {
+    background: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    animation: sound-breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes sound-breathe {
+    0%, 100% { opacity: 0.55; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
   @media (max-width: 560px) {
-    #hint { font-size: 9px; letter-spacing: 0.08em; }
+    #hint { font-size: 11px; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.72); background: rgba(5, 4, 13, 0.62); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    #sound-btn { padding: 0 12px; font-size: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #sound-btn[aria-pressed="true"] .dot { animation: none; }
   }
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Glossolalia — generative text and color artwork"></canvas>
-<div id="hint">move to trouble the tongue &middot; tap to scatter the ghosts</div>
+<canvas id="c" aria-label="Glossolalia — a living spiral of invented language"></canvas>
+<div id="hint">drag to trouble the tongue &middot; tap to spill</div>
+<button id="sound-btn" type="button" aria-pressed="false" aria-label="Turn sound on"><span class="dot"></span><span id="sound-label">sound</span></button>
 <script>
 /*
   Glossolalia
@@ -64,8 +131,10 @@
 
   const TAU = Math.PI * 2;
   const canvas = document.getElementById('c');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false });
   const hintEl = document.getElementById('hint');
+  const soundBtn = document.getElementById('sound-btn');
+  const soundLabel = document.getElementById('sound-label');
 
   const trailCanvas = document.createElement('canvas');
   const trailCtx = trailCanvas.getContext('2d');
@@ -83,6 +152,7 @@
 
   const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const motion = reducedMotion ? 0.55 : 1;
+  const coarsePointer = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
   // ---------------------------------------------------------------- helpers
 
@@ -129,6 +199,306 @@
       return x / 4294967296;
     };
   }
+
+
+  // ---------------------------------------------------------------- sound
+
+  // A tiny generative voice: low formant pad, breath, liquid drops and chimes.
+  // The context is only created inside a user gesture, which iOS requires.
+  const Sound = (() => {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    let ac = null, master = null, padGain = null, filterA = null, filterB = null;
+    let noiseGain = null, noiseFilter = null, revBus = null, revGain = null;
+    let voices = [], ready = false, enabled = false;
+    let eraRoot = 43, eraScale = [0, 2, 3, 7, 10];
+    let moodAccum = 0, dripClock = 0;
+
+    const freqOf = (semi) => 440 * Math.pow(2, ((eraRoot + semi) - 69) / 12);
+
+    function syncUI() {
+      if (!soundBtn) return;
+      soundBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      soundBtn.setAttribute('aria-label', enabled ? 'Turn sound off' : 'Turn sound on');
+      if (soundLabel) soundLabel.textContent = enabled ? 'sound on' : 'sound';
+    }
+
+    function impulse(seconds, decay) {
+      const rate = ac.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buf = ac.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          last = last * 0.72 + white * 0.28;
+          d[i] = last * Math.pow(1 - i / len, decay);
+        }
+      }
+      return buf;
+    }
+
+    function connectWet(node, pan) {
+      let out = node;
+      if (ac.createStereoPanner) {
+        const p = ac.createStereoPanner();
+        p.pan.value = pan || 0;
+        node.connect(p);
+        out = p;
+      }
+      out.connect(master);
+      out.connect(revBus);
+    }
+
+    function initGraph() {
+      if (ac || !Ctx) return false;
+      ac = new Ctx();
+      master = ac.createGain();
+      master.gain.value = 0;
+      const comp = ac.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.01;
+      comp.release.value = 0.6;
+      master.connect(comp);
+      comp.connect(ac.destination);
+
+      revBus = ac.createGain();
+      const conv = ac.createConvolver();
+      conv.buffer = impulse(2.4, 3.0);
+      revGain = ac.createGain();
+      revGain.gain.value = 0.30;
+      revBus.connect(conv);
+      conv.connect(revGain);
+      revGain.connect(master);
+
+      const voiceBus = ac.createGain();
+      voiceBus.gain.value = 0.46;
+      filterA = ac.createBiquadFilter();
+      filterA.type = 'bandpass';
+      filterA.frequency.value = 390;
+      filterA.Q.value = 2.0;
+      filterB = ac.createBiquadFilter();
+      filterB.type = 'bandpass';
+      filterB.frequency.value = 840;
+      filterB.Q.value = 3.1;
+      const filterL = ac.createBiquadFilter();
+      filterL.type = 'lowpass';
+      filterL.frequency.value = 280;
+      filterL.Q.value = 0.6;
+      const gA = ac.createGain(); gA.gain.value = 1.0;
+      const gB = ac.createGain(); gB.gain.value = 0.42;
+      const gL = ac.createGain(); gL.gain.value = 0.72;
+      voiceBus.connect(filterA); filterA.connect(gA); gA.connect(padGain = ac.createGain());
+      voiceBus.connect(filterB); filterB.connect(gB); gB.connect(padGain);
+      voiceBus.connect(filterL); filterL.connect(gL); gL.connect(padGain);
+      padGain.gain.value = 0.075;
+      padGain.connect(master);
+      padGain.connect(revBus);
+
+      const ratios = [1, 1.498, 2.004, 1.189];
+      const detunes = [-5, 5, -3, 4];
+      const types = ['sine', 'triangle', 'sine', 'triangle'];
+      for (let i = 0; i < 4; i++) {
+        const o1 = ac.createOscillator();
+        const o2 = ac.createOscillator();
+        o1.type = types[i];
+        o2.type = i % 2 ? 'sine' : 'triangle';
+        o1.detune.value = detunes[i];
+        o2.detune.value = detunes[i] + 6;
+        const g1 = ac.createGain(); g1.gain.value = 0.075;
+        const g2 = ac.createGain(); g2.gain.value = 0.042;
+        o1.connect(g1); g1.connect(voiceBus);
+        o2.connect(g2); g2.connect(voiceBus);
+        o1.start(); o2.start();
+        voices.push({ o1, o2, ratio: ratios[i] });
+      }
+
+      const lfoA = ac.createOscillator();
+      lfoA.frequency.value = 0.061;
+      const lfoAg = ac.createGain(); lfoAg.gain.value = 135;
+      lfoA.connect(lfoAg); lfoAg.connect(filterA.frequency); lfoA.start();
+      const lfoB = ac.createOscillator();
+      lfoB.frequency.value = 0.047;
+      const lfoBg = ac.createGain(); lfoBg.gain.value = 210;
+      lfoB.connect(lfoBg); lfoBg.connect(filterB.frequency); lfoB.start();
+
+      const nbuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 2), ac.sampleRate);
+      const nd = nbuf.getChannelData(0);
+      let nz = 0;
+      for (let i = 0; i < nd.length; i++) {
+        nz = nz * 0.86 + (Math.random() * 2 - 1) * 0.14;
+        nd[i] = nz;
+      }
+      const src = ac.createBufferSource();
+      src.buffer = nbuf;
+      src.loop = true;
+      noiseFilter = ac.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.value = 240;
+      noiseFilter.Q.value = 0.8;
+      noiseGain = ac.createGain();
+      noiseGain.gain.value = 0;
+      src.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(master);
+      noiseGain.connect(revBus);
+      src.start();
+
+      ready = true;
+      return true;
+    }
+
+    function setEra(e) {
+      if (!e) return;
+      const seed = parseInt(e.seedHex, 16) || 1;
+      const scales = [
+        [0, 2, 3, 7, 10], [0, 1, 5, 7, 8], [0, 3, 5, 7, 10],
+        [0, 2, 5, 6, 9], [0, 1, 3, 7, 9], [0, 2, 6, 7, 11],
+      ];
+      eraRoot = 38 + (seed % 12);
+      eraScale = scales[seed % scales.length];
+      if (!ac || !ready) return;
+      const t = ac.currentTime;
+      for (let i = 0; i < voices.length; i++) {
+        const deg = eraScale[(i * 2 + (seed >> 3)) % eraScale.length];
+        const oct = i === 0 ? 0 : (i === 3 ? 12 : 12);
+        const f = freqOf(deg + oct) * voices[i].ratio;
+        voices[i].o1.frequency.cancelScheduledValues(t);
+        voices[i].o2.frequency.cancelScheduledValues(t);
+        voices[i].o1.frequency.setTargetAtTime(f, t, 1.1);
+        voices[i].o2.frequency.setTargetAtTime(f * 1.004, t, 1.1);
+      }
+    }
+
+    function synth(freq, t, dur, amp, pan, type) {
+      if (!ac) return;
+      const o = ac.createOscillator();
+      const o2 = ac.createOscillator();
+      o.type = type || 'triangle';
+      o2.type = 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq * 2.006, t);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(amp, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.00008, t + dur);
+      const g2 = ac.createGain();
+      g2.gain.value = 0.22;
+      o.connect(g);
+      o2.connect(g2); g2.connect(g);
+      connectWet(g, pan);
+      o.start(t); o2.start(t);
+      o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+    }
+
+    function drop(visualX, level) {
+      if (!ac || !enabled) return;
+      const t = ac.currentTime + 0.01;
+      const deg = eraScale[Math.floor(Math.random() * eraScale.length)];
+      const base = freqOf(deg + (Math.random() < 0.35 ? 12 : 0));
+      const f = base * (1.4 + Math.random() * 1.4);
+      const pan = visualX != null ? clamp((visualX / Math.max(1, W)) * 2 - 1, -0.85, 0.85) : (Math.random() * 1.5 - 0.75);
+      const o = ac.createOscillator();
+      o.type = 'sine';
+      const g = ac.createGain();
+      o.frequency.setValueAtTime(f * 2.1, t);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.11);
+      o.frequency.exponentialRampToValueAtTime(f * 1.03, t + 0.19);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.055 * (level || 1), t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.00008, t + 0.34);
+      o.connect(g);
+      connectWet(g, pan);
+      o.start(t);
+      o.stop(t + 0.4);
+    }
+
+    function pluck(strength) {
+      if (!ac || !enabled) return;
+      const t = ac.currentTime + 0.01;
+      const n = 3 + (Math.random() < 0.4 ? 1 : 0);
+      const start = Math.floor(Math.random() * eraScale.length);
+      for (let i = 0; i < n; i++) {
+        const deg = eraScale[(start + i * 2) % eraScale.length] + (i > 1 ? 12 : 12);
+        const f = freqOf(deg) * (Math.random() < 0.18 ? 1.004 : 1);
+        synth(f, t + i * 0.058, 0.7 + Math.random() * 0.5, (0.055 + Math.random() * 0.025) * (strength || 1), (Math.random() * 1.3 - 0.65), i % 2 ? 'sine' : 'triangle');
+      }
+    }
+
+    function shimmer() {
+      if (!ac || !enabled) return;
+      const t = ac.currentTime + 0.02;
+      for (let i = 0; i < 5; i++) {
+        const f = freqOf(eraScale[(i * 2) % eraScale.length] + (i > 1 ? 24 : 12));
+        synth(f, t + i * 0.04, 1.7, 0.035, (Math.random() * 1.4 - 0.7), 'sine');
+      }
+    }
+
+    function wake() {
+      if (!ac) return;
+      if (ac.state === 'suspended' || ac.state === 'interrupted') {
+        try { ac.resume(); } catch (_) {}
+      }
+    }
+
+    function setEnabled(v) {
+      enabled = !!v;
+      if (enabled) {
+        if (!ac && !initGraph()) { enabled = false; syncUI(); return; }
+        wake();
+        setEra(era);
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setTargetAtTime(0.9, t, 0.45);
+        pluck(1.15);
+      } else if (ac) {
+        const t = ac.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setTargetAtTime(0, t, 0.25);
+      }
+      syncUI();
+    }
+
+    function toggle() {
+      setEnabled(!enabled);
+    }
+
+    function tick(dt, ch) {
+      if (!ac || !enabled) return;
+      moodAccum += dt;
+      if (moodAccum > 0.12) {
+        const t = ac.currentTime;
+        padGain.gain.setTargetAtTime(0.06 + 0.075 * ch, t, 0.7);
+        filterA.frequency.setTargetAtTime(310 + 280 * ch, t, 0.65);
+        filterB.frequency.setTargetAtTime(720 + 640 * ch, t, 0.75);
+        noiseGain.gain.setTargetAtTime(0.006 + 0.032 * ch, t, 0.55);
+        noiseFilter.frequency.setTargetAtTime(170 + 340 * ch, t, 0.7);
+        moodAccum = 0;
+      }
+      dripClock += dt;
+      const wait = Math.max(0.28, 1.05 + Math.random() * 1.3 - ch * 0.75);
+      if (dripClock > wait) {
+        dripClock = Math.random() * 0.25;
+        if (Math.random() < 0.62 + ch * 0.3) drop(null, 0.7 + Math.random() * 0.45);
+      }
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); });
+      soundBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        toggle();
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) wake();
+    });
+
+    return { toggle, setEra, tick, drop, pluck, shimmer, wake, setEnabled, isOn: () => enabled, available: !!Ctx };
+  })();
 
   function freshRng() {
     const b = new Uint32Array(2);
@@ -234,7 +604,7 @@
       squash: 0.78 + r() * 0.30,
       tilt: (r() - 0.5) * 0.9,
       centerFx: 0.5 + (r() - 0.5) * 0.04,
-      centerFy: 0.5 + (r() - 0.5) * 0.04,
+      centerFy: (H > W * 1.15 ? 0.42 : 0.5) + (r() - 0.5) * 0.04,
       orbitAngle: r() * TAU,
       orbitR: 0.018 + r() * 0.045,
       flowA: r() * TAU,
@@ -243,10 +613,12 @@
       t: 0,
       arcs: [],
       bigWords: [],
+      tendrils: [],
       crossA: 23 + Math.floor(r() * 60),
     };
 
-    const arcCount = 5 + Math.floor(r() * 6);
+    const smallScreen = Math.min(W, H) < 560;
+    const arcCount = smallScreen ? 3 + Math.floor(r() * 3) : 5 + Math.floor(r() * 6);
     for (let i = 0; i < arcCount; i++) {
       e.arcs.push({
         r: 0.3 + r() * 1.0,
@@ -258,6 +630,24 @@
         wob: r() * TAU,
         seg: 2 + Math.floor(r() * 5),
         broken: r() < 0.55,
+      });
+    }
+
+    const tendrilCount = smallScreen ? 4 + Math.floor(r() * 2) : 6 + Math.floor(r() * 3);
+    for (let i = 0; i < tendrilCount; i++) {
+      e.tendrils.push({
+        a0: r() * TAU,
+        r0: 0.26 + r() * 0.58,
+        len: 0.10 + r() * 0.20,
+        curl: (r() - 0.5) * 2.3,
+        sway: 0.16 + r() * 0.34,
+        freq: 0.32 + r() * 0.55,
+        spin: (r() - 0.5) * 0.16,
+        phase: r() * TAU,
+        ci: Math.floor(r() * 5),
+        w: 1.0 + r() * 2.8,
+        alpha: 0.55 + r() * 0.6,
+        beads: 1 + Math.floor(r() * 3),
       });
     }
 
@@ -422,6 +812,7 @@
       rot: 0, rotV: 0, ci: 0, tear: 1, spring: 12, echo: false,
       token: ' ', font: 0, bound: true, released: 0, flash: 0,
       arm: 0, slot: 0, u: 0.5, rad: 0.5, fontStr: '', size: 16,
+      flip: 1,
     };
   }
 
@@ -442,6 +833,8 @@
     g.released = 0;
     g.flash = rnd() * TAU;
     g.ci = Math.floor((((g.u * 2.0 + g.arm * 0.31 + rnd() * 0.22) % 1) + 1) % 1 * 5);
+
+    g.flip = rnd() < 0.065 ? -1 : 1;
 
     // the sign this letter becomes when the tongue gives out
     g.sigilFrom = 0.18 + rnd() * 0.50;
@@ -518,16 +911,177 @@
   let hintTimer = null;
   let center = { x: 0, y: 0 };
 
-  let pointer = { x: 0, y: 0, active: false, power: 0, down: false };
+  let pointer = { x: 0, y: 0, active: false, power: 0, down: false, type: 'mouse' };
+  let activePointerId = null;
+  let blink = 0;
+  let blinkTimer = 2.4;
+  let tongue = 0;
+  let tongueTimer = 7.5;
+  let tongueWag = 0;
+  let gazeX = 0;
+  let gazeY = 0;
+  let tapPulse = 0;
+  let dripTimer = 0.6;
+  let bubbleTimer = 0.8;
 
   const echoes = [];
   const rings = [];
+  const drips = [];
+  const bubbles = [];
+  const poolImpacts = [];
+  let spores = [];
 
   function hideHint() {
     if (hintHidden || !hintEl) return;
     hintHidden = true;
     hintEl.style.opacity = '0';
     if (hintTimer) clearTimeout(hintTimer);
+  }
+
+  function glyphTarget(e) {
+    const lengthEst = Math.max(1, e.arms * e.turns * TAU * (minDim * e.radius) * 0.53);
+    const spacing = minDim * (Math.min(W, H) < 560 ? 0.033 : 0.029);
+    const lo = Math.min(W, H) < 560 ? 86 : 115;
+    const hi = Math.min(W, H) < 560 ? 176 : 320;
+    return clamp(Math.round(lengthEst / spacing), lo, hi);
+  }
+
+  function makeSpores() {
+    spores = [];
+    const n = Math.min(W, H) < 560 ? 11 : 22;
+    for (let i = 0; i < n; i++) {
+      spores.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: minDim * (0.0022 + Math.random() * 0.0055),
+        vy: minDim * (0.004 + Math.random() * 0.014),
+        drift: (Math.random() - 0.5) * minDim * 0.018,
+        phase: Math.random() * TAU,
+        speed: 0.35 + Math.random() * 0.8,
+        ci: Math.floor(Math.random() * 5),
+        twinkle: 0.4 + Math.random() * 0.6,
+      });
+    }
+  }
+
+  function spawnDrip(x, y, opts) {
+    const limit = Math.min(W, H) < 560 ? 56 : 88;
+    if (drips.length >= limit) return null;
+    opts = opts || {};
+    const d = {
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * minDim * 0.014,
+      vy: opts.vy != null ? opts.vy : minDim * (0.002 + Math.random() * 0.008),
+      len: 0,
+      grow: minDim * (0.016 + Math.random() * 0.045),
+      maxLen: minDim * (0.060 + Math.random() * 0.135),
+      w: minDim * (0.0075 + Math.random() * 0.0110),
+      ci: opts.ci != null ? opts.ci : Math.floor(Math.random() * 5),
+      phase: Math.random() * TAU,
+      life: 0,
+      max: 3.4 + Math.random() * 4.8,
+      sway: (Math.random() - 0.5) * minDim * 0.028,
+      splash: Math.random() < 0.55,
+    };
+    drips.push(d);
+    return d;
+  }
+
+  function spawnOozeDrip() {
+    if (!glyphs.length) return;
+    let g = null;
+    for (let i = 0; i < 20; i++) {
+      const q = glyphs[Math.floor(Math.random() * glyphs.length)];
+      if (q && q.token !== ' ' && q.token !== '\n' && (q.bound || Math.random() < 0.4)) { g = q; break; }
+    }
+    if (!g) return;
+    if (Math.random() < 0.20) {
+      const ang = 0.35 + Math.random() * 2.45;
+      const rr = minDim * 0.055;
+      spawnDrip(center.x + Math.cos(ang) * rr, center.y + Math.sin(ang) * rr + minDim * 0.035, { ci: g.ci });
+    } else {
+      spawnDrip(g.x + g.size * (Math.random() - 0.5) * 0.7, g.y + g.size * 0.30, { ci: g.ci });
+    }
+  }
+
+  function spawnBubbles(x, y, count, spill) {
+    const limit = Math.min(W, H) < 560 ? 36 : 64;
+    for (let i = 0; i < count; i++) {
+      if (bubbles.length >= limit) break;
+      const ang = Math.random() * TAU;
+      const sp = minDim * (0.03 + Math.random() * 0.12);
+      bubbles.push({
+        x: x + (Math.random() - 0.5) * minDim * 0.035,
+        y: y + (Math.random() - 0.5) * minDim * 0.035,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp * 0.65 - (spill ? 0 : minDim * (0.015 + Math.random() * 0.04)),
+        r: minDim * (0.005 + Math.random() * 0.014),
+        ci: Math.floor(Math.random() * 5),
+        phase: Math.random() * TAU,
+        life: 0,
+        max: 0.9 + Math.random() * 2.2,
+      });
+    }
+  }
+
+  function tapSpill(x, y) {
+    spawnBubbles(x, y, Math.min(W, H) < 560 ? 7 : 9, false);
+    for (let i = 0; i < 4; i++) {
+      spawnDrip(x + (Math.random() - 0.5) * minDim * 0.08, y + (Math.random() - 0.5) * minDim * 0.03, {
+        ci: Math.floor(Math.random() * 5),
+        vy: minDim * (0.012 + Math.random() * 0.035),
+      });
+    }
+    rings.push({
+      x: x, y: y, r: minDim * 0.015, grow: minDim * 0.42,
+      life: 0, max: 0.8, ci: Math.floor(Math.random() * 5), w: 1.6,
+    });
+  }
+
+  function poolDepth() {
+    const n = Math.max(1, minDim);
+    return Math.min(H * 0.24, Math.max(n * 0.17, H * 0.20));
+  }
+
+  function poolYAt(x) {
+    const n = Math.max(1, minDim);
+    let y = H - poolDepth()
+      + Math.sin((x / n) * 6.0 + time * 0.62) * n * 0.014
+      + Math.sin((x / n) * 2.6 - time * 0.41 + 1.2) * n * 0.009;
+    // connected meniscus swells (one surface, not separate domes)
+    for (let k = 0; k < 4; k++) {
+      const cx = W * ((k + 0.42 + 0.13 * Math.sin(time * 0.19 + k * 1.7)) / 4);
+      const s = Math.sin(time * 0.46 + k * 1.9);
+      const width = n * (0.058 + 0.016 * s);
+      const d = (x - cx) / width;
+      y -= n * 0.028 * (0.55 + 0.45 * s) * Math.exp(-d * d);
+    }
+    for (let k = 0; k < poolImpacts.length; k++) {
+      const im = poolImpacts[k];
+      const w = Math.max(n * 0.026, im.w * 5.2);
+      const dd = (x - im.x) / w;
+      y -= n * (0.024 + 0.010 * Math.sin(time * 1.4 + im.x * 0.01)) * Math.exp(-dd * dd);
+    }
+    return y;
+  }
+
+  function spawnPoolBubble() {
+    const cap = Math.min(W, H) < 560 ? 36 : 64;
+    if (bubbles.length >= cap) return;
+    const bx = Math.random() * W;
+    const by = poolYAt(bx) - minDim * 0.004;
+    bubbles.push({
+      x: bx,
+      y: by,
+      vx: (Math.random() - 0.5) * minDim * 0.024,
+      vy: -minDim * (0.010 + Math.random() * 0.024),
+      r: minDim * (0.0065 + Math.random() * 0.012),
+      ci: Math.floor(Math.random() * 5),
+      phase: Math.random() * TAU,
+      life: 0,
+      max: 3.4 + Math.random() * 4.6,
+    });
   }
 
   // ---------------------------------------------------------------- world
@@ -538,20 +1092,30 @@
     era = makeEra();
     eraIndex++;
 
-    const lengthEst = Math.max(1, era.arms * era.turns * TAU * (minDim * era.radius) * 0.53);
-    const target = clamp(Math.round(lengthEst / (minDim * 0.029)), 115, 400);
+    const target = glyphTarget(era);
     if (glyphs.length !== target) adjustGlyphs(target);
 
     era.slotTable = makeSlotTable(era.turns);
     layoutSlots(era);
     for (const g of glyphs) initGlyph(g, era);
     applyFonts(era);
+    makeSpores();
+    Sound.setEra(era);
 
     phase = 0;
     era.t = 0;
     chaos = 0;
     pressure = 0;
     spook = 0;
+    blink = 0;
+    tongue = 0;
+    tongueTimer = 6 + Math.random() * 7;
+    blinkTimer = 2 + Math.random() * 3.5;
+    gazeX = 0;
+    gazeY = 0;
+    tapPulse = 0;
+    dripTimer = 0.4;
+    bubbleTimer = 0.5;
 
     if (initial) {
       for (const g of glyphs) {
@@ -577,7 +1141,16 @@
         life: 0, max: 1.1, ci: Math.floor(Math.random() * 5), w: 1.8,
       });
       spawnEchoes(cx, cy, 12);
+      spawnBubbles(cx, cy, 8, false);
+      for (let i = 0; i < 5; i++) {
+        spawnDrip(cx + (Math.random() - 0.5) * minDim * 0.12, cy + minDim * 0.04, { ci: Math.floor(Math.random() * 5) });
+      }
+      Sound.shimmer();
     }
+
+    const pre = Math.min(W, H) < 560 ? 6 : 8;
+    for (let i = 0; i < pre; i++) spawnOozeDrip();
+    for (let i = 0; i < 3; i++) spawnPoolBubble();
 
     const parts = [];
     for (let i = 0; i < 46; i++) {
@@ -666,9 +1239,41 @@
     spook *= Math.exp(-1.5 * dt);
     if (spook < 0.001) spook = 0;
     flash *= Math.exp(-4.5 * dt);
+    tapPulse *= Math.exp(-3.2 * dt);
     paletteMix = Math.min(1, paletteMix + dt / 1.4);
 
     pointer.power += ((pointer.active ? 1 : 0) - pointer.power) * Math.min(1, dt * 4);
+    Sound.tick(dt, chaos);
+
+    blinkTimer -= dt;
+    if (blinkTimer <= 0) {
+      blinkTimer = 2.3 + Math.random() * 4.6;
+      blink = 1;
+    }
+    blink = Math.max(0, blink - dt * 5.5);
+
+    tongue = Math.max(0, tongue - dt * 1.45);
+    tongueTimer -= dt;
+    if (tongueTimer <= 0) {
+      tongueTimer = 7 + Math.random() * 10;
+      tongue = Math.max(tongue, 0.72);
+    }
+
+    dripTimer -= dt;
+    if (dripTimer <= 0) {
+      const rate = 1.15 + 1.8 * chaos;
+      dripTimer = (0.24 + Math.random() * 0.48) / rate;
+      spawnOozeDrip();
+      if (chaos > 0.45 && Math.random() < 0.30 + 0.30 * chaos) spawnOozeDrip();
+      if (Math.random() < 0.24) Sound.drop(null, 0.55 + Math.random() * 0.3);
+    }
+
+    bubbleTimer -= dt;
+    if (bubbleTimer <= 0) {
+      bubbleTimer = Math.max(0.38, 0.58 + Math.random() * 1.10 - chaos * 0.24);
+      spawnPoolBubble();
+      if (chaos > 0.5 && Math.random() < 0.45) spawnPoolBubble();
+    }
 
     const e = era;
     const orbit = minDim * e.orbitR * (0.3 + ch * 1.5);
@@ -676,6 +1281,11 @@
     const cy = H * e.centerFy + Math.sin(e.orbitAngle + time * 0.13) * orbit;
     center.x = cx;
     center.y = cy;
+
+    const tx = pointer.active ? pointer.x : cx + Math.cos(time * 0.27) * minDim * 0.10;
+    const ty = pointer.active ? pointer.y : cy + Math.sin(time * 0.23) * minDim * 0.07;
+    gazeX += (clamp((tx - cx) / minDim, -1, 1) - gazeX) * Math.min(1, dt * 3.5);
+    gazeY += (clamp((ty - cy) / minDim, -1, 1) - gazeY) * Math.min(1, dt * 3.5);
 
     phase += e.rotSpeed * (0.5 + 1.8 * chaos + 1.2 * spook) * motion * dt;
     phase %= TAU;
@@ -772,6 +1382,69 @@
       r.x += (cx - r.x) * 0.15 * dt;
       r.y += (cy - r.y) * 0.15 * dt;
     }
+
+    for (let i = drips.length - 1; i >= 0; i--) {
+      const d = drips[i];
+      d.life += dt;
+      if (d.life >= d.max) {
+        if (d.splash && d.y > 0 && d.y < H && d.y < H + 4 && Math.random() < 0.45) {
+          rings.push({ x: d.x, y: d.y, r: d.w * 0.8, grow: minDim * 0.09, life: 0, max: 0.55, ci: d.ci, w: 1.0 });
+        }
+        drips.splice(i, 1);
+        continue;
+      }
+      d.vy = Math.min(minDim * 0.135, d.vy + minDim * 0.040 * dt);
+      d.x += (d.vx + Math.sin(time * 1.8 + d.phase) * minDim * 0.012) * dt * motion;
+      d.y += d.vy * dt * motion;
+      const targetLen = Math.min(d.maxLen + minDim * 0.10, d.grow + d.vy * 0.55);
+      d.len += (targetLen - d.len) * Math.min(1, dt * 2.4);
+
+      const surface = poolYAt(d.x);
+      if (d.y >= surface - d.w * 0.5) {
+        if (d.splash) {
+          rings.push({
+            x: d.x, y: surface, r: d.w * 0.8, grow: minDim * 0.055,
+            life: 0, max: 0.55, ci: d.ci, w: 1.25,
+          });
+        }
+        if (Math.random() < 0.22) spawnPoolBubble();
+        drips.splice(i, 1);
+        continue;
+      }
+      if (d.y - d.len > H + 50 || d.y > H + minDim * 0.2) drips.splice(i, 1);
+    }
+
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const q = bubbles[i];
+      q.life += dt;
+      if (q.life >= q.max) {
+        if (Math.random() < 0.4) {
+          rings.push({ x: q.x, y: q.y, r: q.r, grow: minDim * 0.06, life: 0, max: 0.45, ci: q.ci, w: 1.0 });
+        }
+        bubbles.splice(i, 1);
+        continue;
+      }
+      q.vx += Math.sin(time * 1.6 + q.phase) * minDim * 0.055 * dt;
+      q.vy -= minDim * 0.022 * dt * motion;
+      const damp = Math.exp(-0.9 * dt);
+      q.vx *= damp;
+      q.vy *= damp;
+      q.x += q.vx * dt * motion;
+      q.y += q.vy * dt * motion;
+      if (q.y < -minDim * 0.1 || q.x < -minDim * 0.1 || q.x > W + minDim * 0.1 || q.y > H + minDim * 0.15) {
+        bubbles.splice(i, 1);
+      }
+    }
+
+    for (let i = 0; i < spores.length; i++) {
+      const sp = spores[i];
+      sp.y -= sp.vy * dt * motion;
+      sp.x += (sp.drift + Math.sin(time * sp.speed + sp.phase) * minDim * 0.012) * dt * motion;
+      sp.phase += dt * sp.speed;
+      if (sp.y < -12) { sp.y = H + 12; sp.x = Math.random() * W; }
+      if (sp.x < -12) sp.x = W + 12;
+      if (sp.x > W + 12) sp.x = -12;
+    }
   }
 
   // ---------------------------------------------------------------- palette
@@ -836,36 +1509,569 @@
     ctx.fillStyle = g1;
     ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
 
-    const cr = minDim * (0.014 + 0.008 * ch);
+    const cr = minDim * (0.012 + 0.004 * ch);
     const g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr * 4);
-    g2.addColorStop(0, rgba(P[5], 0.55));
-    g2.addColorStop(0.22, rgba(P[0], 0.30));
+    g2.addColorStop(0, rgba(P[5], 0.42));
+    g2.addColorStop(0.22, rgba(P[0], 0.24));
     g2.addColorStop(1, rgba(P[0], 0));
     ctx.fillStyle = g2;
     ctx.fillRect(cx - cr * 4, cy - cr * 4, cr * 8, cr * 8);
   }
 
   function drawCenterSeed(P, ch) {
-    const size = minDim * (0.066 + 0.012 * ch);
+    const size = minDim * (0.078 + 0.016 * ch);
+    const open = clamp(1 - blink, 0.34, 1);
+    const rimRot = era.tilt * 0.22;
     ctx.save();
     ctx.translate(center.x, center.y);
+
+    // dark pool-of-ink that keeps the medallion legible at peak chaos
+    const back = ctx.createRadialGradient(0, 0, size * 0.55, 0, 0, size * 2.15);
+    back.addColorStop(0, 'rgba(5,4,13,0.94)');
+    back.addColorStop(0.68, 'rgba(5,4,13,0.78)');
+    back.addColorStop(1, 'rgba(5,4,13,0)');
+    ctx.fillStyle = back;
     ctx.beginPath();
-    ctx.arc(0, 0, size * 1.06, 0, TAU);
-    ctx.fillStyle = 'rgba(5,4,13,0.80)';
+    ctx.arc(0, 0, size * 2.15, 0, TAU);
     ctx.fill();
-    ctx.strokeStyle = rgba(mixRgb(P[5], P[2], 0.25), 0.70);
-    ctx.lineWidth = Math.max(0.9, minDim * 0.0022);
+
+    // oozing coin medallion socket
+    const wobble = Math.sin(time * 1.1) * 0.024 + Math.sin(time * 2.3 + 1.2) * 0.013;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, size * (1.25 + wobble), size * (1.14 - wobble * 0.6), rimRot, 0, TAU);
+    ctx.fillStyle = 'rgba(5,4,13,0.96)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(2.6, size * 0.145);
+    ctx.strokeStyle = rgba(mixRgb(P[2], P[1], 0.35), 0.62 + 0.12 * ch);
     ctx.stroke();
-    ctx.rotate(time * 0.16 + era.tilt);
-    const col = mixRgb(P[5], P[1], 0.20);
+    ctx.lineWidth = Math.max(1.0, size * 0.030);
+    ctx.strokeStyle = rgba(mixRgb(P[5], P[1], 0.22), 0.80);
+    ctx.stroke();
+
+    // little beaded rim, like a coin that never settled on a face
+    ctx.save();
+    ctx.rotate(rimRot);
+    for (let k = 0; k < 14; k++) {
+      const ang = (k / 14) * TAU + time * 0.045;
+      const bx = Math.cos(ang) * size * (1.25 + wobble);
+      const by = Math.sin(ang) * size * (1.14 - wobble * 0.6);
+      const br = size * (k % 4 === 0 ? 0.074 : 0.042);
+      ctx.fillStyle = rgba(P[(k + era.centerSign) % 5], 0.34 + 0.18 * ch + 0.12 * Math.sin(time * 1.3 + k));
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // little slurping halo
+    ctx.strokeStyle = rgba(P[1], 0.11 + 0.11 * ch);
+    ctx.lineWidth = Math.max(0.8, minDim * 0.0018);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, size * (1.47 + wobble * 1.4), size * (1.34 - wobble), rimRot, 0, TAU);
+    ctx.stroke();
+
+    // eye
+    ctx.save();
+    ctx.rotate(era.tilt * 0.24 + Math.sin(time * 0.45) * 0.04);
+    const eyeW = size * 0.86;
+    const eyeH = size * (0.52 + 0.10 * ch) * Math.max(0.075, open);
+    ctx.beginPath();
+    ctx.moveTo(-eyeW, 0);
+    ctx.quadraticCurveTo(0, -eyeH * 1.38, eyeW, 0);
+    ctx.quadraticCurveTo(0, eyeH * 1.38, -eyeW, 0);
+    ctx.closePath();
+    const sclera = mixRgb(P[5], [255, 255, 255], 0.20);
+    ctx.fillStyle = rgba(sclera, 0.88);
+    ctx.fill();
+    ctx.strokeStyle = rgba(mixRgb(P[2], P[5], 0.45), 0.55);
+    ctx.lineWidth = Math.max(1.0, minDim * 0.0020);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.clip();
+    const gx = clamp(gazeX, -1, 1) * size * 0.23;
+    const gy = clamp(gazeY, -1, 1) * size * 0.14;
+    const irisR = size * (0.35 + 0.045 * ch) * (0.82 + 0.18 * open);
+    const ig = ctx.createRadialGradient(gx, gy, 0, gx, gy, irisR);
+    ig.addColorStop(0, rgba(mixRgb(P[2], P[5], 0.18), 0.98));
+    ig.addColorStop(0.66, rgba(P[1], 0.94));
+    ig.addColorStop(1, rgba(P[3], 0.90));
+    ctx.fillStyle = ig;
+    ctx.beginPath();
+    ctx.arc(gx, gy, irisR, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = rgba(P[5], 0.34);
+    ctx.lineWidth = Math.max(0.8, minDim * 0.0016);
+    ctx.stroke();
+
+    const ink = [8, 6, 20];
+    ctx.save();
+    ctx.translate(gx, gy);
     if (chaos > 0.34) {
-      drawSign(era.centerSign, col, 1.0, size * 1.15);
+      drawSign(era.centerSign, ink, 0.92, size * 0.42);
     } else {
-      ctx.font = 'italic 400 ' + Math.max(11, Math.round(size * 1.15)) + 'px Georgia, "Times New Roman", serif';
+      ctx.font = 'italic 400 ' + Math.max(11, Math.round(size * 0.36)) + 'px Georgia, "Times New Roman", serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = rgba(col, 0.96);
+      ctx.fillStyle = rgba(ink, 0.92);
       ctx.fillText(era.centerChar, 0, 0);
+    }
+    ctx.restore();
+
+    const glint = irisR * (0.15 + 0.02 * Math.sin(time * 1.7));
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.55 + 0.25 * open).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(gx - irisR * 0.34, gy - irisR * 0.36, glint, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    // closed-lid seam during a blink
+    if (open < 0.30) {
+      ctx.strokeStyle = rgba(mixRgb(P[2], P[5], 0.5), 0.62);
+      ctx.lineWidth = Math.max(1.3, minDim * 0.0028);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-eyeW * 0.88, 0);
+      ctx.quadraticCurveTo(0, eyeH * 0.55 + 2, eyeW * 0.88, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // a forked tongue that lolls out and flicks
+    {
+      const extend = Math.sin(clamp(tongue, 0, 1) * Math.PI);
+      const tg = 0.42 + 0.58 * extend;
+      const len = size * (0.92 + 1.12 * tg) * (0.94 + 0.06 * Math.sin(time * 3.4 + 0.4));
+      const wag = (Math.sin(time * 3.1 + 0.6) * size * 0.24 + Math.sin(time * 8.8) * size * 0.17 * extend) * (0.45 + 0.55 * tg);
+      const tongueCol = mixRgb([255, 88, 138], P[1], 0.10);
+      const stem = (t, width, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-size * 0.15 + wag * 0.45, len * 0.54, wag, len * 0.80);
+        ctx.stroke();
+      };
+      const fork = (width, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(wag, len * 0.80);
+        ctx.lineTo(wag + size * 0.205, len * 0.975);
+        ctx.moveTo(wag, len * 0.80);
+        ctx.lineTo(wag - size * 0.195, len * 0.985);
+        ctx.stroke();
+      };
+      ctx.save();
+      ctx.translate(0, size * 0.58);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      // dark wet outline so the tongue survives the bright eye and peak blobs
+      ctx.strokeStyle = 'rgba(38, 8, 24, 0.92)';
+      ctx.lineWidth = size * 0.43;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-size * 0.15 + wag * 0.45, len * 0.54, wag, len * 0.80);
+      ctx.moveTo(wag, len * 0.80);
+      ctx.lineTo(wag + size * 0.205, len * 0.975);
+      ctx.moveTo(wag, len * 0.80);
+      ctx.lineTo(wag - size * 0.195, len * 0.985);
+      ctx.stroke();
+      stem(0, size * 0.30, rgba(tongueCol, 0.98));
+      fork(size * 0.20, rgba(tongueCol, 0.98));
+      stem(0, size * 0.16, rgba(mixRgb(tongueCol, [255, 225, 238], 0.25), 0.95));
+      fork(size * 0.095, rgba(mixRgb(tongueCol, [255, 225, 238], 0.25), 0.95));
+      ctx.strokeStyle = rgba([255, 255, 255], 0.32);
+      ctx.lineWidth = Math.max(0.9, size * 0.032);
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.03, len * 0.10);
+      ctx.quadraticCurveTo(-size * 0.05 + wag * 0.4, len * 0.48, wag * 0.78, len * 0.72);
+      ctx.stroke();
+      ctx.fillStyle = rgba(mixRgb(tongueCol, [255, 255, 255], 0.35), 0.66);
+      ctx.beginPath();
+      ctx.arc(wag + size * 0.11, len * 0.95, Math.max(1.2, size * 0.045), 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawTendrils(e, P, ch) {
+    const cx = center.x, cy = center.y;
+    const R = minDim * e.radius;
+    const ct = Math.cos(e.tilt), st = Math.sin(e.tilt);
+    const pt = (ang, rf) => {
+      const px = Math.cos(ang) * R * rf;
+      const py = Math.sin(ang) * R * rf * e.squash;
+      return [cx + px * ct - py * st, cy + px * st + py * ct];
+    };
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const td of e.tendrils) {
+      const breathe = Math.sin(time * td.freq + td.phase);
+      const th = td.a0 + Math.sin(time * td.freq * 0.7 + td.phase * 1.7) * td.sway + time * td.spin;
+      const len = td.len * (0.84 + 0.42 * ch + 0.10 * breathe);
+      const r0 = td.r0;
+      const p0 = pt(th, r0);
+      const p1 = pt(th + td.curl * 0.16 + 0.05 * breathe, r0 + len * 0.38);
+      const p2 = pt(th + td.curl * 0.34 - 0.07 * breathe, r0 + len * 0.72);
+      const p3 = pt(th + td.curl * 0.48 + 0.12 * breathe, r0 + len);
+      const col = mixRgb(P[td.ci % 5], P[5], 0.18);
+      const alpha = (0.13 + 0.25 * ch) * td.alpha;
+      ctx.strokeStyle = rgba(col, alpha);
+      ctx.lineWidth = td.w * (1.15 + 1.35 * ch);
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+      ctx.stroke();
+      ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.35), alpha * 1.10);
+      ctx.lineWidth = Math.max(0.7, td.w * 0.36);
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+      ctx.stroke();
+      const br = td.w * (1.5 + 1.4 * ch) * (0.8 + 0.2 * breathe);
+      ctx.fillStyle = rgba(mixRgb(col, [255, 255, 255], 0.28), alpha * 1.55);
+      ctx.beginPath();
+      ctx.arc(p3[0], p3[1], br, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba([255, 255, 255], 0.45 * (0.4 + 0.6 * ch));
+      ctx.beginPath();
+      ctx.arc(p3[0] - br * 0.30, p3[1] - br * 0.30, br * 0.28, 0, TAU);
+      ctx.fill();
+      if (td.beads > 1) {
+        const p4 = pt(th + td.curl * 0.42 + 0.20 * breathe, r0 + len * 0.88);
+        ctx.beginPath();
+        ctx.arc(p4[0], p4[1], br * 0.58, 0, TAU);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawDrips(P) {
+    if (!drips.length) return;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (const d of drips) {
+      const f = clamp(d.life / d.max, 0, 1);
+      const fade = smooth(0, 0.10, f) * (1 - smooth(0.72, 1, f));
+      if (fade < 0.015) continue;
+      const col = mixRgb(P[d.ci % 5], [255, 255, 255], 0.10);
+      const bright = mixRgb(col, [255, 255, 255], 0.32);
+      const dark = 'rgba(3,2,9,0.78)';
+      const tail = Math.max(2, d.len);
+      const sway = Math.sin(time * 1.4 + d.phase) * minDim * 0.009;
+      const topX = d.x + sway * 0.4;
+      const topY = d.y - tail;
+
+      ctx.beginPath();
+      ctx.moveTo(topX, topY);
+      ctx.quadraticCurveTo(d.x + sway * 1.5, d.y - tail * 0.46, d.x, d.y);
+      ctx.strokeStyle = dark;
+      ctx.lineWidth = d.w * 1.52;
+      ctx.stroke();
+
+      const grad = ctx.createLinearGradient(topX, topY, d.x, d.y);
+      grad.addColorStop(0, rgba(col, 0));
+      grad.addColorStop(0.30, rgba(col, 0.44 * fade));
+      grad.addColorStop(1, rgba(bright, 0.92 * fade));
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = d.w * 1.12;
+      ctx.beginPath();
+      ctx.moveTo(topX, topY);
+      ctx.quadraticCurveTo(d.x + sway * 1.5, d.y - tail * 0.46, d.x, d.y);
+      ctx.stroke();
+
+      ctx.strokeStyle = rgba(bright, 0.42 * fade);
+      ctx.lineWidth = Math.max(0.8, d.w * 0.30);
+      ctx.beginPath();
+      ctx.moveTo(topX - d.w * 0.25, topY + 2);
+      ctx.quadraticCurveTo(d.x + sway * 1.5 - d.w * 0.25, d.y - tail * 0.46, d.x - d.w * 0.25, d.y);
+      ctx.stroke();
+
+      const gr = d.w * (1.82 + 0.28 * Math.sin(time * 2.1 + d.phase));
+      ctx.fillStyle = dark;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, gr * 1.24, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba(col, 0.90 * fade);
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, gr, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba(mixRgb(col, P[0], 0.40), 0.46 * fade);
+      ctx.beginPath();
+      ctx.arc(d.x + gr * 0.18, d.y + gr * 0.24, gr * 0.62, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba(bright, 0.72 * fade);
+      ctx.beginPath();
+      ctx.arc(d.x - gr * 0.24, d.y - gr * 0.28, gr * 0.56, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba([255, 255, 255], 0.86 * fade);
+      ctx.beginPath();
+      ctx.arc(d.x - gr * 0.36, d.y - gr * 0.38, gr * 0.27, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawBubbles(P) {
+    if (!bubbles.length) return;
+    ctx.save();
+    for (const q of bubbles) {
+      const f = clamp(q.life / q.max, 0, 1);
+      const fade = smooth(0, 0.12, f) * (1 - smooth(0.82, 1, f));
+      if (fade < 0.02) continue;
+      const pop = f > 0.86 ? (f - 0.86) / 0.14 : 0;
+      const r = q.r * (1 + pop * 1.1);
+      const col = mixRgb(P[q.ci % 5], P[5], 0.22);
+      ctx.fillStyle = rgba(P[q.ci % 5], 0.16 * fade);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, r, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(3,2,9,0.55)';
+      ctx.lineWidth = Math.max(1.4, r * 0.30);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, r, 0, TAU);
+      ctx.stroke();
+      ctx.strokeStyle = rgba(col, 0.88 * fade * (1 - pop * 0.45));
+      ctx.lineWidth = Math.max(1.0, r * 0.20);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, r, 0, TAU);
+      ctx.stroke();
+      ctx.fillStyle = rgba([255, 255, 255], 0.86 * fade * (1 - pop));
+      ctx.beginPath();
+      ctx.arc(q.x - r * 0.34, q.y - r * 0.34, Math.max(0.8, r * 0.27), 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawOozeMelts(P, ch) {
+    if (!poolImpacts.length) return;
+    const n = minDim;
+    ctx.save();
+    for (let i = 0; i < poolImpacts.length; i++) {
+      const imp = poolImpacts[i];
+      const px = imp.x;
+      const surf = poolYAt(px);
+      const w = Math.max(4.0, imp.w * 1.7);
+      const bodyCol = mixRgb(imp.col, [255, 255, 255], 0.16);
+
+      // long soft tongue of slime running from the rope down into the gel
+      ctx.save();
+      ctx.translate(px, surf + n * 0.010);
+      ctx.scale(1, 1.85);
+      const rv = w * 1.55;
+      const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, rv);
+      fg.addColorStop(0, rgba(bodyCol, 0.94));
+      fg.addColorStop(0.40, rgba(bodyCol, 0.74));
+      fg.addColorStop(0.72, rgba(mixRgb(imp.col, P[1], 0.35), 0.32));
+      fg.addColorStop(1, rgba(mixRgb(imp.col, P[1], 0.55), 0));
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(0, 0, rv, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // broad soft spread where it mixes into the pool surface
+      ctx.save();
+      ctx.translate(px, surf + n * 0.014);
+      ctx.scale(1, 0.34);
+      const rs = w * 4.2;
+      const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, rs);
+      sg.addColorStop(0, rgba(bodyCol, 0.62));
+      sg.addColorStop(0.42, rgba(mixRgb(imp.col, P[1], 0.25), 0.34));
+      sg.addColorStop(1, rgba(imp.col, 0));
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(0, 0, rs, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+
+      // small wet glow on the flank, no line
+      ctx.fillStyle = rgba([255, 255, 255], 0.32);
+      ctx.beginPath();
+      ctx.ellipse(px - w * 0.42, surf + n * 0.004, w * 0.42, n * 0.0042, -0.22, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawPool(P, ch) {
+    const n = minDim;
+    const steps = Math.max(36, Math.min(120, Math.round(W / 7)));
+    const depth = poolDepth();
+    const top = H - depth;
+    const lift = n * 0.055;
+    const trace = () => {
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, poolYAt(0) - lift);
+      for (let i = 1; i <= steps; i++) {
+        const x = (i / steps) * W;
+        ctx.lineTo(x, poolYAt(x) - lift);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+    };
+    const grad = ctx.createLinearGradient(0, top - lift, 0, H);
+    grad.addColorStop(0, rgba(mixRgb(P[5], P[1], 0.30), 0));
+    grad.addColorStop(0.20, rgba(mixRgb(P[5], P[1], 0.30), 0.26 + 0.05 * ch));
+    grad.addColorStop(0.34, rgba(mixRgb(P[3], P[1], 0.30), 0.78));
+    grad.addColorStop(0.50, rgba(mixRgb(P[0], P[2], 0.34), 0.94));
+    grad.addColorStop(1, rgba(mixRgb(P[0], [3, 2, 8], 0.72), 0.985));
+    ctx.save();
+    trace();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // everything below rides under the shared surface
+    ctx.save();
+    trace();
+    ctx.clip();
+
+    // refracted continuation of the spiral, so the path visibly enters the gel
+    if (era) {
+      const R = minDim * era.radius;
+      const ct = Math.cos(era.tilt), st = Math.sin(era.tilt);
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const u = i / 160;
+        const sp = spiralPoint(u, era.turns);
+        const th = era.dir * sp.theta + phase;
+        const rr = R * sp.rr;
+        const px = Math.cos(th) * rr;
+        const py = Math.sin(th) * rr * era.squash;
+        const x = center.x + px * ct - py * st;
+        const y = center.y + px * st + py * ct;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = rgba(mixRgb(P[5], P[1], 0.30), 0.22 + 0.10 * ch);
+      ctx.lineWidth = Math.max(3, n * 0.016);
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      ctx.strokeStyle = rgba(mixRgb(P[5], [255, 255, 255], 0.30), 0.42 + 0.14 * ch);
+      ctx.lineWidth = Math.max(1.1, n * 0.0052);
+      ctx.stroke();
+    }
+
+    // shared internal glow and depth bands
+    const shimmer = ctx.createLinearGradient(0, top, 0, H);
+    shimmer.addColorStop(0, rgba(mixRgb(P[5], P[1], 0.35), 0.22 + 0.12 * ch));
+    shimmer.addColorStop(0.34, rgba(P[2], 0.07));
+    shimmer.addColorStop(1, rgba([3, 2, 8], 0.34));
+    ctx.fillStyle = shimmer;
+    ctx.fillRect(0, top - n * 0.05, W, depth + n * 0.07);
+
+    // wet vertical refraction streaks under the crest
+    for (let k = 0; k < 9; k++) {
+      const sx = W * ((k + 0.35 + 0.14 * Math.sin(k * 2.1 + 0.7)) / 9);
+      const sy0 = poolYAt(sx) + n * 0.012;
+      const slen = depth * (0.22 + 0.42 * Math.abs(Math.sin(k * 1.7 + 0.4)));
+      const gr = ctx.createLinearGradient(0, sy0, 0, sy0 + slen);
+      gr.addColorStop(0, rgba(mixRgb(P[5], [255, 255, 255], 0.3), 0.34 + 0.12 * ch));
+      gr.addColorStop(1, rgba(P[2], 0));
+      ctx.strokeStyle = gr;
+      ctx.lineWidth = n * (0.003 + 0.004 * Math.abs(Math.sin(k * 1.3)));
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy0);
+      ctx.quadraticCurveTo(sx + Math.sin(time * 0.3 + k) * n * 0.008, sy0 + slen * 0.55, sx + Math.sin(time * 0.22 + k * 1.8) * n * 0.012, sy0 + slen);
+      ctx.stroke();
+    }
+
+    // glossy lozenges sliding just under the skin
+    for (let k = 0; k < 7; k++) {
+      const f = (k + 0.52 + Math.sin(time * 0.21 + k * 2.1) * 0.22) / 7;
+      const gx = clamp(f, 0.02, 0.98) * W;
+      const gy = poolYAt(gx) + n * (0.038 + 0.040 * Math.abs(Math.sin(k * 2.3)));
+      const gw = n * (0.035 + 0.045 * Math.abs(Math.sin(k * 1.7 + time * 0.16)));
+      const ga = 0.26 + 0.18 * (0.5 + 0.5 * Math.sin(time * 0.5 + k * 1.9));
+      ctx.fillStyle = rgba(mixRgb(P[(k + 1) % 5], [255, 255, 255], 0.45), ga);
+      ctx.beginPath();
+      ctx.ellipse(gx, gy, gw, n * 0.009, 0.06 * Math.sin(time * 0.3 + k), 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba([255, 255, 255], 0.28);
+      ctx.beginPath();
+      ctx.ellipse(gx - gw * 0.30, gy - n * 0.003, gw * 0.36, n * 0.003, 0, 0, TAU);
+      ctx.fill();
+    }
+
+    // air trapped in the gel, rising and cycling under the surface
+    for (let k = 0; k < 10; k++) {
+      const bx = W * ((k + 0.28 + 0.16 * Math.sin(k * 2.6)) / 10);
+      const surf = poolYAt(bx);
+      const drift = ((time * (0.035 + 0.025 * (k % 3)) + k * 0.173) % 1);
+      const by = H - depth * (0.06 + 0.86 * drift);
+      if (by < surf + n * 0.022) continue;
+      const br = n * (0.006 + 0.006 * Math.abs(Math.sin(k * 1.9)));
+      ctx.fillStyle = rgba(mixRgb(P[5], [255, 255, 255], 0.35), 0.22);
+      ctx.beginPath();
+      ctx.arc(bx + Math.sin(time * 0.5 + k) * n * 0.008, by, br, 0, TAU);
+      ctx.fill();
+      ctx.strokeStyle = rgba([255, 255, 255], 0.42);
+      ctx.lineWidth = Math.max(0.7, n * 0.0018);
+      ctx.beginPath();
+      ctx.arc(bx + Math.sin(time * 0.5 + k) * n * 0.008, by, br, 0, TAU);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.62)';
+      ctx.beginPath();
+      ctx.arc(bx + Math.sin(time * 0.5 + k) * n * 0.008 - br * 0.32, by - br * 0.34, br * 0.24, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // broad soft swells of thicker gel: light, not outlines
+    for (let k = 0; k < 4; k++) {
+      const cx = W * ((k + 0.5) / 4 + 0.055 * Math.sin(time * 0.23 + k * 1.7));
+      const cy = poolYAt(cx) + n * (0.052 + 0.020 * Math.sin(time * 0.41 + k * 2.1));
+      const rr = n * (0.150 + 0.035 * Math.sin(time * 0.33 + k));
+      const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      sg.addColorStop(0, rgba(mixRgb(P[5], P[1], 0.34), 0.20 + 0.07 * ch));
+      sg.addColorStop(0.55, rgba(mixRgb(P[3], P[1], 0.3), 0.09));
+      sg.addColorStop(1, rgba(P[1], 0));
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rr * 1.35, rr * 0.62, 0, 0, TAU);
+      ctx.fill();
+    }
+
+    // wet glints riding the swells
+    for (let k = 0; k < 4; k++) {
+      const hx = W * ((k + 0.42 + 0.13 * Math.sin(time * 0.19 + k * 1.7)) / 4);
+      const hy = poolYAt(hx) + n * 0.010;
+      const hr = n * (0.014 + 0.006 * Math.sin(time * 0.5 + k));
+      ctx.fillStyle = rgba([255, 255, 255], 0.44 + 0.16 * (0.5 + 0.5 * Math.sin(time * 0.8 + k)));
+      ctx.beginPath();
+      ctx.ellipse(hx - hr * 1.8, hy, hr * 2.5, hr * 0.40, 0, 0, TAU);
+      ctx.fill();
+    }
+
+    // each pouring strand melts into a raised meniscus collar, no shelf line over it
+    drawOozeMelts(P, ch);
+    ctx.restore();
+  }
+
+  function drawSpores(P) {
+    if (!spores.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const sp of spores) {
+      const tw = 0.45 + 0.55 * Math.abs(Math.sin(time * sp.speed * 0.55 + sp.phase));
+      const a = 0.20 * sp.twinkle * tw * (0.7 + 0.5 * chaos);
+      if (a < 0.012) continue;
+      const col = P[sp.ci % 5];
+      ctx.fillStyle = rgba(col, a * 0.45);
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r * 2.8, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba(mixRgb(col, [255, 255, 255], 0.25), a);
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r, 0, TAU);
+      ctx.fill();
     }
     ctx.restore();
   }
@@ -884,7 +2090,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const fade = 1 - 0.95 * smooth(0.02, 0.26, ch);
-      const baseA = (0.12 + 0.05 * ch) * fade * (0.78 + 0.22 * Math.sin(time * 0.4 + bw.phase));
+      const baseA = (0.062 + 0.055 * ch) * fade * (0.78 + 0.22 * Math.sin(time * 0.4 + bw.phase));
       if (ch < 0.26) {
         ctx.fillStyle = rgba(col, baseA);
         ctx.fillText(bw.word, 0, 0);
@@ -1048,6 +2254,250 @@
     }
   }
 
+  function drawHangingDrop(x0, y0, len, sway, halfW, col, P, ch, alpha) {
+    const x2 = x0 + sway;
+    const y2 = y0 + len;
+    const w0 = halfW * 0.46;
+    const wm = halfW * 0.92;
+    const wt = halfW * 1.16;
+    const dark = 'rgba(3,2,9,0.56)';
+    const a = alpha == null ? 1 : alpha;
+    ctx.beginPath();
+    ctx.moveTo(x0 - w0, y0);
+    ctx.bezierCurveTo(
+      x0 - wm + sway * 0.25, y0 + len * 0.34,
+      x2 - wt, y0 + len * 0.66,
+      x2 - wt * 0.58, y2
+    );
+    ctx.quadraticCurveTo(x2, y2 + wt * 0.88, x2 + wt * 0.58, y2);
+    ctx.bezierCurveTo(
+      x2 + wt, y0 + len * 0.66,
+      x0 + wm + sway * 0.25, y0 + len * 0.34,
+      x0 + w0, y0
+    );
+    ctx.closePath();
+    const gr = ctx.createLinearGradient(0, y0, 0, y2 + wt);
+    gr.addColorStop(0, rgba(col, (0.66 + 0.10 * ch) * a));
+    gr.addColorStop(0.58, rgba(mixRgb(col, [255, 255, 255], 0.10), (0.86 + 0.08 * ch) * a));
+    gr.addColorStop(1, rgba(mixRgb(col, [255, 255, 255], 0.22), (0.94) * a));
+    ctx.fillStyle = gr;
+    ctx.fill();
+
+    // thick wet highlight on the belly and a glint low in the drop
+    ctx.beginPath();
+    ctx.moveTo(x0 - w0 * 0.34, y0 + len * 0.14);
+    ctx.bezierCurveTo(
+      x0 + sway * 0.18 - wm * 0.42, y0 + len * 0.34,
+      x2 - wt * 0.50, y0 + len * 0.64,
+      x2 - wt * 0.38, y2 - wt * 0.08
+    );
+    ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.62), 0.48 * a);
+    ctx.lineWidth = Math.max(1.0, halfW * 0.38);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.fillStyle = rgba([255, 255, 255], 0.86 * a);
+    ctx.beginPath();
+    ctx.arc(x2 - wt * 0.28, y2 + wt * 0.12, Math.max(0.9, wt * 0.20), 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = rgba([255, 255, 255], 0.32 * a);
+    ctx.beginPath();
+    ctx.arc(x2 + wt * 0.20, y2 + wt * 0.38, Math.max(1.0, wt * 0.34), 0, TAU);
+    ctx.fill();
+  }
+
+  function drawGlyphOoze(P, ch) {
+    const n = minDim;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < glyphs.length; i++) {
+      const g = glyphs[i];
+      if (g.token === ' ' || g.token === '\n') continue;
+      const ddx = g.x - center.x, ddy = g.y - center.y;
+      if (ddx * ddx + ddy * ddy < n * n * 0.0289) continue;
+      const every = g.bound ? (ch > 0.42 ? 5 : 4) : (ch > 0.44 ? 9 : 6);
+      if ((g.slot % every) !== 0) continue;
+      const pulse = 0.78 + 0.22 * Math.sin(time * 0.9 + g.phase * 1.7);
+      const reach = g.bound ? (2.05 + 1.20 * ch) : (1.10 + 0.95 * ch);
+      const len = g.size * reach * pulse;
+      if (len < g.size * 0.40) continue;
+      const x0 = g.x;
+      const y0 = g.y + g.size * 0.10;
+      const sway = Math.sin(time * 1.10 + g.phase) * g.size * 0.34;
+      const halfW = Math.max(2.0, g.size * (0.205 + 0.075 * ch));
+      const col = P[g.ci % 5];
+      drawHangingDrop(x0, y0, len, sway, halfW, col, P, ch, 1);
+    }
+    ctx.restore();
+  }
+
+  function drawOozeStrand(x0, y0, x1, y1, w0, w1, col, P, ch, phase) {
+    const n = minDim;
+    const segs = 16;
+    const xs = [], ys = [], hw = [];
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const env = Math.sin(t * Math.PI);
+      const swing = (Math.sin(time * 0.40 + phase) * n * 0.032
+                   + Math.sin(time * 0.23 + phase * 1.7) * n * 0.017) * env;
+      const wob = Math.sin(t * 5.2 + phase + time * 0.5) * w0 * 0.85 * env;
+      xs.push(x0 + (x1 - x0) * t + swing + wob);
+      ys.push(y0 + (y1 - y0) * t);
+      let w;
+      if (t < 0.34) {
+        const q = t / 0.34;
+        w = w0 * (0.80 - 0.28 * (q * q * (3 - 2 * q)));
+      } else {
+        const q = (t - 0.34) / 0.66;
+        const sm = q * q * (3 - 2 * q);
+        w = w0 * 0.52 + (w1 * 1.22 - w0 * 0.52) * sm;
+      }
+      // traveling drops sliding down the strand
+      for (let k = 0; k < 2; k++) {
+        const bt = ((time * (0.10 + 0.035 * k) + k * 0.53 + phase * 0.13) % 1);
+        const db = (t - bt) / 0.075;
+        w += w0 * 0.36 * Math.exp(-db * db);
+      }
+      hw.push(Math.max(1.0, w));
+    }
+    const dark = rgba(mixRgb(P[0], [3, 2, 9], 0.55), 0.54);
+    ctx.beginPath();
+    ctx.moveTo(xs[0] - hw[0], ys[0]);
+    for (let i = 1; i <= segs; i++) ctx.lineTo(xs[i] - hw[i], ys[i]);
+    for (let i = segs; i >= 0; i--) ctx.lineTo(xs[i] + hw[i], ys[i]);
+    ctx.closePath();
+    const gr = ctx.createLinearGradient(0, y0, 0, y1);
+    gr.addColorStop(0, rgba(col, 0.62 + 0.10 * ch));
+    gr.addColorStop(0.55, rgba(mixRgb(col, [255, 255, 255], 0.08), 0.78 + 0.10 * ch));
+    gr.addColorStop(1, rgba(mixRgb(col, [255, 255, 255], 0.16), 0.90));
+    ctx.fillStyle = gr;
+    ctx.fill();
+
+    // gelatinous inner streak
+    ctx.beginPath();
+    for (let i = 0; i <= segs; i++) {
+      const hx = xs[i] - hw[i] * 0.34;
+      if (i === 0) ctx.moveTo(hx, ys[i] + 1.5);
+      else ctx.lineTo(hx, ys[i]);
+    }
+    ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.62), 0.34);
+    ctx.lineWidth = Math.max(0.8, w0 * 0.26);
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+
+  function drawOozeColumns(P, ch) {
+    poolImpacts.length = 0;
+    if (!era || !glyphs.length) return;
+    const n = minDim;
+    const cap = W < 620 ? 6 : 8;
+    const cand = [];
+    for (let i = 0; i < glyphs.length; i++) {
+      const g = glyphs[i];
+      if (!g.bound || g.token === ' ' || g.token === '\n') continue;
+      if (g.y < center.y + n * 0.03) continue;
+      const y0 = g.y + g.size * 0.20;
+      const surface = poolYAt(g.x);
+      const reach = surface + n * 0.010 - y0;
+      if (reach < n * 0.030 || reach > n * 0.95) continue;
+      cand.push({ g: g, x0: g.x, y0: y0, surface: surface, ci: g.ci });
+    }
+    if (!cand.length) return;
+    cand.sort((a, b) => a.x - b.x);
+    const count = Math.min(cap, cand.length);
+    const cols = [];
+    for (let k = 0; k < count; k++) {
+      cols.push(cand[Math.floor(((k + 0.5) * cand.length) / count)]);
+    }
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // one broad sagging sheet of slime behind all the individual pours
+    {
+      const first = cols[0], last = cols[cols.length - 1];
+      const faceTop = Math.min(...cols.map((c) => c.y0)) - n * 0.012;
+      const s1 = n * (0.10 + 0.16 * ch);
+      ctx.beginPath();
+      ctx.moveTo(first.x0, first.y0);
+      for (let k = 0; k < cols.length - 1; k++) {
+        const a = cols[k], b = cols[k + 1];
+        const mx = (a.x0 + b.x0) / 2;
+        const my = Math.max(a.y0, b.y0) + s1 + Math.abs(a.y0 - b.y0) * 0.3;
+        ctx.quadraticCurveTo(mx, my, b.x0, b.y0);
+      }
+      ctx.lineTo(last.x0, poolYAt(last.x0) + n * 0.012);
+      for (let k = cols.length - 1; k >= 0; k--) {
+        ctx.lineTo(cols[k].x0, cols[k].surface + n * 0.012);
+      }
+      ctx.closePath();
+      const vg = ctx.createLinearGradient(0, faceTop, 0, last.surface + n * 0.085);
+      const vc = mixRgb(P[1], P[3], 0.45);
+      vg.addColorStop(0, rgba(vc, 0.05));
+      vg.addColorStop(0.25, rgba(vc, 0.16 + 0.06 * ch));
+      vg.addColorStop(0.68, rgba(mixRgb(vc, [255, 255, 255], 0.16), 0.28 + 0.10 * ch));
+      vg.addColorStop(1, rgba(mixRgb(vc, P[0], 0.15), 0.44 + 0.12 * ch));
+      ctx.fillStyle = vg;
+      ctx.fill();
+    }
+
+    // translucent slime curtains sagging between adjacent ropes
+    for (let k = 0; k < cols.length - 1; k++) {
+      const a = cols[k], b = cols[k + 1];
+      const dx = b.x0 - a.x0;
+      if (dx < n * 0.010) continue;
+      const col = mixRgb(P[a.ci % 5], P[b.ci % 5], 0.5);
+      const sag = n * (0.095 + 0.16 * ch) + Math.abs(b.y0 - a.y0) * 0.30;
+      const yTop = Math.min(a.y0, b.y0);
+      const gr = ctx.createLinearGradient(0, yTop, 0, H);
+      gr.addColorStop(0, rgba(col, 0.05));
+      gr.addColorStop(0.20, rgba(col, 0.20 + 0.09 * ch));
+      gr.addColorStop(0.52, rgba(mixRgb(col, [255, 255, 255], 0.14), 0.33 + 0.13 * ch));
+      gr.addColorStop(1, rgba(mixRgb(col, P[1], 0.16), 0.52 + 0.15 * ch));
+      ctx.beginPath();
+      ctx.moveTo(a.x0, a.y0);
+      ctx.quadraticCurveTo((a.x0 + b.x0) / 2, Math.max(a.y0, b.y0) + sag, b.x0, b.y0);
+      ctx.lineTo(b.x0, b.surface + n * 0.012);
+      ctx.lineTo(a.x0, a.surface + n * 0.012);
+      ctx.closePath();
+      ctx.fillStyle = gr;
+      ctx.fill();
+      // thin wet lip on the sagging top edge
+      ctx.beginPath();
+      ctx.moveTo(a.x0, a.y0);
+      ctx.quadraticCurveTo((a.x0 + b.x0) / 2, Math.max(a.y0, b.y0) + sag, b.x0, b.y0);
+      ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.42), 0.46 + 0.16 * ch);
+      ctx.lineWidth = Math.max(1.0, n * 0.0034);
+      ctx.stroke();
+      // inner gelatin ribs inside the curtain
+      for (let r = 1; r <= 2; r++) {
+        const f = r / 3;
+        const rx = a.x0 + (b.x0 - a.x0) * f;
+        const ryTop = a.y0 + (b.y0 - a.y0) * f + sag * Math.sin(f * Math.PI) * 0.5;
+        const ryBot = a.surface + (b.surface - a.surface) * f + n * 0.008;
+        ctx.beginPath();
+        ctx.moveTo(rx, ryTop);
+        ctx.lineTo(rx + Math.sin(time * 0.38 + r + k) * n * 0.006, ryBot);
+        ctx.strokeStyle = rgba(mixRgb(col, [255, 255, 255], 0.55), 0.20 + 0.08 * ch);
+        ctx.lineWidth = Math.max(0.7, n * 0.0022);
+        ctx.stroke();
+      }
+    }
+
+    for (let k = 0; k < cols.length; k++) {
+      const c = cols[k];
+      const g = c.g;
+      const x1 = c.x0 + Math.sin(time * 0.45 + g.phase * 2 + g.slot * 1.3) * n * 0.030;
+      const y1 = c.surface + n * 0.040;
+      const w0 = Math.max(2.0, n * (0.0042 + 0.0038 * ch) + g.size * (0.095 + 0.040 * ch));
+      const w1 = w0 * (1.35 + 0.20 * ch);
+      const col = mixRgb(P[g.ci % 5], [255, 255, 255], 0.10);
+      drawOozeStrand(c.x0, c.y0, x1, y1, w0, w1, col, P, ch, g.phase * 1.7 + g.slot);
+      poolImpacts.push({ x: x1, w: w1, col: col, surf: c.surface });
+    }
+    ctx.restore();
+  }
+
   function drawGlyphs(P, ch) {
     const pr = minDim * 0.24;
     const lifted = [0, 1, 2, 3, 4].map((i) => mixRgb(P[i], P[5], 0.18));
@@ -1056,6 +2506,7 @@
     for (let i = 0; i < glyphs.length; i++) {
       const g = glyphs[i];
       if (g.token === ' ' || g.token === '\n') continue;
+      if (chaos > 0.30 && Math.hypot(g.x - center.x, g.y - center.y) < minDim * 0.088) continue;
       const col = lifted[g.ci % 5];
       let alpha = g.bound ? 0.88 : 0.98;
       alpha *= 0.78 + 0.22 * Math.sin(time * 0.9 + g.flash);
@@ -1070,10 +2521,13 @@
       ctx.save();
       ctx.translate(g.x, g.y);
       ctx.rotate(g.rot);
+      let sx = g.flip || 1;
+      let sy = 1;
       if (chaos > 0.35) {
-        const pulse = 1 + Math.sin(time * 2.1 + g.phase * 3) * 0.16 * chaos;
-        ctx.scale(pulse, 1 + Math.sin(time * 1.6 + g.phase) * 0.12 * chaos);
+        sx *= 1 + Math.sin(time * 2.1 + g.phase * 3) * 0.16 * chaos;
+        sy = 1 + Math.sin(time * 1.6 + g.phase) * 0.12 * chaos;
       }
+      ctx.scale(sx, sy);
       if (chaos > g.sigilFrom) {
         drawSign(g.sign, col, alpha, g.size);
       } else {
@@ -1202,17 +2656,21 @@
 
     drawCoreGlow(P, chaos);
     drawGhostWords(era, P, chaos);
+    drawSpores(P);
+    drawTendrils(era, P, chaos);
     drawArcs(era, P, chaos);
     drawSpine(era, P, chaos);
     drawLinks(era, P, chaos);
+    drawOozeColumns(P, chaos);
+    drawGlyphOoze(P, chaos);
     drawGlyphs(P, chaos);
-    drawCenterSeed(P, chaos);
     drawEchoes(P);
+    drawCenterSeed(P, chaos);
     if (pointer.power > 0.01) drawPointerGlow(P);
     drawRings(P);
 
     if (flash > 0.002) {
-      ctx.fillStyle = rgba(P[5], flash * 0.09);
+      ctx.fillStyle = rgba(P[5], flash * 0.11);
       ctx.fillRect(0, 0, W, H);
     }
 
@@ -1220,15 +2678,24 @@
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, W, H);
 
+    // Wet foreground above the vignette so it keeps its gloss.
+    drawDrips(P);
+    drawPool(P, chaos);
+    drawBubbles(P);
+
     drawLabels(P);
   }
 
   // ---------------------------------------------------------------- resize
 
+  let lastW = 0, lastH = 0;
+
   function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(canvas.clientWidth || window.innerWidth || 1));
+    H = Math.max(1, Math.round(canvas.clientHeight || window.innerHeight || 1));
+    const small = coarsePointer || Math.min(W, H) < 560;
+    const dprCap = small ? 1.5 : 2;
+    DPR = Math.min(window.devicePixelRatio || 1, dprCap);
     minDim = Math.max(1, Math.min(W, H));
 
     canvas.width = Math.round(W * DPR);
@@ -1243,41 +2710,67 @@
     vignette.addColorStop(0.7, 'rgba(5,4,13,0.20)');
     vignette.addColorStop(1, 'rgba(5,4,13,0.66)');
 
+    const changed = Math.abs(W - lastW) > 1 || Math.abs(H - lastH) > 1;
+    lastW = W; lastH = H;
+
     if (era) {
-      const lengthEst = Math.max(1, era.arms * era.turns * TAU * (minDim * era.radius) * 0.53);
-      const target = clamp(Math.round(lengthEst / (minDim * 0.029)), 115, 400);
+      const target = glyphTarget(era);
       const before = glyphs.length;
       if (glyphs.length !== target) adjustGlyphs(target);
       layoutSlots(era);
       for (let i = before; i < glyphs.length; i++) initGlyph(glyphs[i], era);
       applyFonts(era);
+      if (changed) makeSpores();
     }
+  }
+
+  let resizeQueued = false;
+  function scheduleResize() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => {
+      resizeQueued = false;
+      resize();
+    });
   }
 
   // ---------------------------------------------------------------- input
 
   function setPointer(ev) {
-    pointer.x = ev.clientX;
-    pointer.y = ev.clientY;
+    pointer.x = clamp(ev.clientX, 0, W);
+    pointer.y = clamp(ev.clientY, 0, H);
+    pointer.type = ev.pointerType || pointer.type || 'mouse';
     pointer.active = true;
     hideHint();
   }
 
   window.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch' && activePointerId !== null && ev.pointerId !== activePointerId) return;
     setPointer(ev);
   }, { passive: true });
 
   window.addEventListener('pointerdown', (ev) => {
+    if (ev.target !== canvas) return;
+    if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+    if (ev.cancelable) ev.preventDefault();
+    activePointerId = ev.pointerId;
     setPointer(ev);
     pointer.down = true;
-    spook = Math.min(1.6, spook + 0.85);
+    hideHint();
+    if (Sound.isOn()) Sound.wake();
 
-    const R = minDim * 0.32;
+    spook = Math.min(1.7, spook + 0.95);
+    tapPulse = 1;
+    tongue = 1;
+    blink = 1;
+    Sound.pluck(1.0);
+
+    const R = minDim * (pointer.type === 'touch' ? 0.36 : 0.32);
     for (const g of glyphs) {
       const dx = g.x - pointer.x, dy = g.y - pointer.y;
       const d = Math.hypot(dx, dy);
       if (d < R) {
-        if (g.bound && Math.random() < 0.45) {
+        if (g.bound && Math.random() < (pointer.type === 'touch' ? 0.55 : 0.45)) {
           g.bound = false;
           g.released = time;
         }
@@ -1291,19 +2784,33 @@
       }
     }
     spawnEchoes(pointer.x, pointer.y, 5);
-    rings.push({
-      x: pointer.x, y: pointer.y, r: minDim * 14 / 1000,
-      grow: minDim * 0.5, life: 5 / 10, max: 7 / 10,
-      ci: Math.floor(Math.random() * 5), w: 1.4,
-    });
+    tapSpill(pointer.x, pointer.y);
+    flash = Math.max(flash, 0.38);
+
+    const dc = Math.hypot(pointer.x - center.x, pointer.y - center.y);
+    if (dc < minDim * 0.18) {
+      Sound.pluck(1.35);
+      tongue = 1;
+      spawnBubbles(center.x, center.y, 9, false);
+      rings.push({
+        x: center.x, y: center.y, r: minDim * 0.04,
+        grow: minDim * 0.42, life: 0, max: 0.95,
+        ci: Math.floor(Math.random() * 5), w: 1.8,
+      });
+    }
+  }, { passive: false });
+
+  window.addEventListener('pointerup', (ev) => {
+    if (activePointerId !== null && ev.pointerId !== activePointerId) return;
+    pointer.down = false;
+    activePointerId = null;
+    if ((ev.pointerType || pointer.type) === 'touch') pointer.active = false;
   });
 
-  window.addEventListener('pointerup', () => {
+  window.addEventListener('pointercancel', (ev) => {
+    if (activePointerId !== null && ev.pointerId !== activePointerId) return;
     pointer.down = false;
-  });
-
-  window.addEventListener('pointercancel', () => {
-    pointer.down = false;
+    activePointerId = null;
     pointer.active = false;
   });
 
@@ -1314,9 +2821,20 @@
   window.addEventListener('blur', () => {
     pointer.down = false;
     pointer.active = false;
+    activePointerId = null;
   });
 
-  window.addEventListener('resize', resize);
+  document.addEventListener('gesturestart', (ev) => { ev.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', (ev) => {
+    if (ev.target === canvas && ev.cancelable) ev.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('resize', scheduleResize);
+  window.addEventListener('orientationchange', scheduleResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleResize);
+    window.visualViewport.addEventListener('scroll', scheduleResize);
+  }
 
   // ---------------------------------------------------------------- loop
 
@@ -1330,9 +2848,10 @@
     requestAnimationFrame(frame);
   }
 
+  if (soundBtn && !Sound.available) soundBtn.style.display = 'none';
   resize();
   startEra(true);
-  hintTimer = setTimeout(hideHint, 5500);
+  hintTimer = setTimeout(() => { if (pointer.type === 'mouse') hideHint(); else hintEl && (hintEl.style.opacity = '0.10'); }, 5200);
   requestAnimationFrame(frame);
 })();
 </script>

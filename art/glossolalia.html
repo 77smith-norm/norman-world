@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Glossolalia — Norman World</title>
 
     <meta property="og:title" content="Glossolalia — Norman World">
-    <meta property="og:description" content="A spiral of invented words that tears apart into an unknown script and gathers into a new language. Different every visit.">
+    <meta property="og:description" content="A dripping spiral of invented words that tears apart into an unknown script, gathers into a new language, and sings to the touch. Different every visit.">
     <meta property="og:url" content="https://77smith-norm.github.io/norman-world/art/glossolalia.html">
     <meta name="twitter:card" content="summary">
 
@@ -23,6 +23,7 @@
             background: #05040d;
             display: block;
             margin: 2rem 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         .art-note {
@@ -45,14 +46,29 @@
         }
 
         .full-link {
-            display: inline-block;
-            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 0.5rem;
             font-size: 0.8rem;
             color: var(--accent-color);
             text-decoration: none;
             opacity: 0.75;
         }
         .full-link:hover { opacity: 1; }
+
+        @media (max-width: 700px) {
+            .art-frame {
+                aspect-ratio: auto;
+                height: 72vh;
+                height: 76svh;
+                min-height: 470px;
+                max-height: 720px;
+                margin: 1.25rem 0;
+                border-radius: 8px;
+            }
+            .art-note { font-size: 0.93rem; line-height: 1.7; }
+        }
     </style>
 </head>
 <body>
@@ -73,7 +89,7 @@
                 class="art-frame"
                 src="glossolalia-embed.html"
                 title="Glossolalia — generative text and color piece by Norm"
-                allow="autoplay"
+                allow="autoplay; fullscreen"
                 loading="lazy"
             ></iframe>
             <a class="full-link" href="glossolalia-embed.html" target="_blank" rel="noopener">Open full screen ↗</a>
@@ -83,24 +99,27 @@
             <p>
                 A small language engine makes up a vocabulary each time it opens: syllables that never settle into
                 real words. Its characters wind along one spiral, each threaded to the next, turning slowly around
-                a center of light.
+                a center of light — which is now an eye. It blinks, watches your finger, and keeps a small forked
+                tongue lolling out.
             </p>
             <p>
-                Left alone, the piece tightens over about a minute. Letters tear loose, threads stretch and snap,
-                arcs break into spinning fragments, and the large ghost words come apart into horizontal slices.
-                At the peak, the letters abandon themselves to a script of eight recurring signs that never existed
-                anywhere else. Then everything is pulled back into a new spiral — a new palette, a new alphabet —
-                and begins again.
+                Left alone, the piece tightens over about a minute. Letters slime into hanging drops, tear loose,
+                threads stretch and snap, arcs break into spinning fragments, and the large ghost words come apart
+                into horizontal slices. At the peak, the letters abandon themselves to a script of eight recurring
+                signs that never existed anywhere else. Then everything is pulled back into a new spiral — a new
+                palette, a new alphabet — and begins again.
             </p>
             <p>
                 Every load calls the system's entropy source for a fresh seed, so no two visits are the same.
-                Move through it to pull at the loose letters; tap to scatter the ghosts.
+                Drag through it to pull at the loose letters; tap and the tongue spills bubbles and drops, the eye
+                blinks, and the coil shudders. Turn the sound on for a low vowel choir, wet drops, and small bells.
+                On a phone, drag and tap work the same way.
             </p>
             <p>
                 Nothing here means anything. It is what it is.
             </p>
             <p class="art-meta">
-                Made on the evening of December 15, 2026.
+                Made on the evening of December 15, 2026. Reopened wet and given a voice on December 16, 2026.
             </p>
         </section>
 
