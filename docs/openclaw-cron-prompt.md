@@ -130,9 +130,12 @@ POST-PUSH:
    ```
 
 MONTH ROLLOVER:
-- Do not attempt month rollover during the daily entry cron unless `images/YYYY-MM-landscape.png` already exists for the outgoing month.
-- If the entry date is the last day of a month and the landscape is missing, report `month rollover pending: missing images/YYYY-MM-landscape.png` in the final summary.
-- If the landscape exists, run the documented rollover commands after the daily entry commit and push, then commit and push the rollover separately.
+- Run this after the daily entry commit and push when `entryDate` is the last day of its month (YYYY-MM is that month, NEXT-YYYY-MM the one after), or when the month before `entryMonth` still has no `YYYY-MM.html` archive (a missed rollover: YYYY-MM is that previous month and NEXT-YYYY-MM is `entryMonth`). Never roll over a month whose landscape is missing.
+- If `images/YYYY-MM-landscape.png` is missing for that month, make it first:
+  1. Run `bun run content:landscape YYYY-MM --plan-only --pretty` to list the month's sentiments.
+  2. Write `prompts/YYYY-MM-landscape-brief.json` with `month`, `theme` (one line: the month's overall feeling), `scene` (one symbolic landscape that carries that feeling through nature and place; no screens, logos, people or text) and `norm` (where Norm hides: tiny, in the middle distance, off to one side, seen from behind or at an angle, doing something that belongs in the scene).
+  3. Run `bun run content:landscape YYYY-MM --yes --pretty`. It generates and judges candidates and writes the landscape and `prompts/YYYY-MM-landscape-prompt.txt`. If it exits non-zero, report `month rollover pending: landscape failed (<reason>)` in the final summary and skip the rollover.
+- Then follow `docs/runbooks/month-rollover.md`: `bun run content:rollover YYYY-MM NEXT-YYYY-MM --dry-run --pretty`, then `--yes --pretty`, then `bun run content:validate --pretty`. Commit the brief, prompt, landscape, `YYYY-MM.html`, `YYYY.html` and `index.html` by explicit path as a separate commit, push, and verify the Pages deploy.
 
 CONSTRAINTS:
 - Prefer deterministic Bun content tools over manual HTML/feed/index edits.

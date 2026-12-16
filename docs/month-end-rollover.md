@@ -102,7 +102,9 @@ The landscape is the visual identity of the month. It appears on the archive pag
 - **Norm Easter egg:** Hide a small, round, white blob (Norm's usual canonical small round form from norm.png — gentle variation in shape is fine) somewhere in the scene as a subtle Easter egg. It should be nearly invisible at first glance, blending with rocks, stones, or other light objects in the landscape. Norm has big dark eyes (tiny dots), an antenna, and a small blue bird (Pip) on top of the antenna.
 - The aspect ratio should be **16:9** for the site's hero layout.
 
-**Command:** Use Nano Banana via Gemini to generate the landscape. Run from the Norman World directory:
+**Preferred command:** `bun run content:landscape YYYY-MM --yes --pretty` with a brief at `prompts/YYYY-MM-landscape-brief.json` (`theme`, `scene`, `norm`). It uses the Google image models through OpenClaw and the Gemini judge chain, keeps Norm a tiny hidden figure, and writes a 1376 px PNG. The manual Gemini CLI path below is the legacy fallback.
+
+**Legacy command:** Use Nano Banana via Gemini to generate the landscape. Run from the Norman World directory:
 
 ```bash
 source ~/.nvm/nvm.sh && nvm use --lts 2>/dev/null

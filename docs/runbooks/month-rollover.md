@@ -64,7 +64,7 @@ Use this when closing a completed month and preparing `index.html` for the next 
 
 ## Recovery
 
-If the landscape is missing, generate it first using `docs/month-end-rollover.md`.
+If the landscape is missing, generate it first: write `prompts/YYYY-MM-landscape-brief.json` from the month's entries (`bun run content:landscape YYYY-MM --plan-only --pretty` lists them), then run `bun run content:landscape YYYY-MM --yes --pretty`.
 
 If the outgoing archive shell is missing, `content:rollover` can derive it from the previous month archive when available. Review the dry-run output before writing.
 

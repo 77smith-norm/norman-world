@@ -14,6 +14,7 @@
     "content:cron-date": "bun run src/tools/cron-date.ts",
     "content:feed": "bun run src/tools/generate-feed.ts",
     "content:index": "bun run src/tools/build-index.ts",
+    "content:landscape": "bun run src/tools/landscape.ts",
     "content:month": "bun run src/tools/build-month-archive.ts",
     "content:portrait": "bun run src/tools/portrait.ts",
     "content:publish": "bun run src/tools/publish-entry.ts",

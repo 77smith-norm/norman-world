@@ -30,6 +30,13 @@ describe("updateMonthArchiveHtml", () => {
     expect(next).toContain('src="images/2026-05-landscape.png"');
     expect(next).not.toContain("<li>old</li>");
   });
+  it("retargets a hero img that carries fetchpriority/width/height", () => {
+    const html = '<img src="images/2026-09-landscape.png" alt="September 2026 Landscape" fetchpriority="high" width="1280" height="720"><ul class="entry-grid"></ul>';
+    const next = updateMonthArchiveHtml(html, "2026-10", []);
+
+    expect(next).toContain('src="images/2026-10-landscape.png" alt="October 2026 Landscape" fetchpriority="high"');
+    expect(next).not.toContain("2026-09-landscape");
+  });
 });
 
 describe("updateIndexHtmlForMonth", () => {
