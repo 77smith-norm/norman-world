@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Glossolalia</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05040d;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  #hint {
+    position: fixed;
+    left: 50%;
+    bottom: 46px;
+    transform: translateX(-50%);
+    font: 11px/1 Menlo, "SF Mono", ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    transition: opacity 2.2s ease;
+    text-transform: lowercase;
+    white-space: nowrap;
+    max-width: 92vw;
+    z-index: 2;
+  }
+  @media (max-width: 560px) {
+    #hint { font-size: 9px; letter-spacing: 0.08em; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Glossolalia — generative text and color artwork"></canvas>
+<div id="hint">move to trouble the tongue &middot; tap to scatter the ghosts</div>
+<script>
+/*
+  Glossolalia
+  by Norm — December 15, 2026
+
+  A small language engine writes words that never settle.
+  Its characters are arranged along a spiral, threaded to their neighbors,
+  and carried around by a slow rotation.
+
+  Fresh entropy (crypto.getRandomValues) picks the palette and vocabulary
+  on every load. Then the piece tightens: letters tear loose, threads
+  stretch and snap, arcs break into spinning fragments, and the big ghost
+  words slice apart. When it can't hold any more, the scattered letters
+  gather into a new spiral — new colors, new alphabet — and start again.
+
+  Nothing here means anything. It is what it is.
+*/
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const hintEl = document.getElementById('hint');
+
+  const trailCanvas = document.createElement('canvas');
+  const trailCtx = trailCanvas.getContext('2d');
+
+  // Low-res fog buffer, scaled up to fill the screen.
+  const FOG_W = 96, FOG_H = 54;
+  const fogCanvas = document.createElement('canvas');
+  fogCanvas.width = FOG_W;
+  fogCanvas.height = FOG_H;
+  const fogCtx = fogCanvas.getContext('2d');
+  const fogImage = fogCtx.createImageData(FOG_W, FOG_H);
+
+  let W = 0, H = 0, DPR = 1, minDim = 1;
+  let vignette = null;
+
+  const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const motion = reducedMotion ? 0.55 : 1;
+
+  // ---------------------------------------------------------------- helpers
+
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const smooth = (a, b, v) => {
+    const t = clamp((v - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  function hslToRgb(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    s /= 100;
+    l /= 100;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => {
+      const k = (n + h * 12) % 12;
+      return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    };
+    return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
+  }
+
+  function mixRgb(a, b, t) {
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t),
+    ];
+  }
+
+  function rgba(c, a) {
+    return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
+  }
+
+  // ---------------------------------------------------------------- entropy
+
+  function makeRng(seed) {
+    let x = seed >>> 0;
+    if (!x) x = 2463534242;
+    return function () {
+      x ^= x << 13;
+      x ^= x >>> 17;
+      x ^= x << 5;
+      x >>>= 0;
+      return x / 4294967296;
+    };
+  }
+
+  function freshRng() {
+    const b = new Uint32Array(2);
+    crypto.getRandomValues(b);
+    let seed = (b[0] ^ (b[1] << 1)) >>> 0;
+    if (!seed) seed = 0x9e3779b9;
+    return { rng: makeRng(seed), seed };
+  }
+
+  // ---------------------------------------------------------------- language
+
+  function buildWords(r) {
+    const onsets = ['b','d','f','g','h','j','k','l','m','n','p','r','s','t','v','w','z',
+      'th','kh','sh','vr','dr','fl','kr','sk','ts','zh','ny','my','ry','lh','bh','dh'];
+    const vowels = ['a','e','i','o','u','y','ae','ai','ao','ei','eu','ia','ie','io','ou','ua','ue','ui'];
+    const codas = ['','','','','n','l','r','s','m','th','k','nd','sk','rch','st','lm','rn'];
+    const pick = (a) => a[Math.floor(r() * a.length)];
+    const syllable = () => pick(onsets) + pick(vowels) + pick(codas);
+    const words = [];
+    const used = new Set();
+    let guard = 0;
+    while (words.length < 72 && guard++ < 4000) {
+      const count = 1 + Math.floor(r() * r() * 3);
+      let w = '';
+      for (let i = 0; i < count; i++) w += syllable();
+      if (r() < 0.08) w = w.slice(0, Math.max(2, Math.ceil(w.length / 2))) + '-' + syllable();
+      if (r() < 0.10) w += pick(['\'', '\u2019', ':', '\u2014']);
+      if (used.has(w) || w.length > 11 || w.length < 3) continue;
+      used.add(w);
+      words.push(w);
+    }
+    if (!words.length) words.push('ae', 'moru', 'selva');
+    return words;
+  }
+
+  function buildStream(words, r, len) {
+    let s = '';
+    let guard = 0;
+    while (s.length < len && guard++ < 2000) {
+      let w = words[Math.floor(r() * words.length)];
+      if (r() < 0.07) w = w.toUpperCase();
+      s += w;
+      const q = r();
+      if (q < 0.15) s += ', ';
+      else if (q < 0.24) s += '. ';
+      else if (q < 0.30) s += ' \u2014 ';
+      else if (q < 0.36) s += ' / ';
+      else s += ' ';
+    }
+    return s;
+  }
+
+  function makeMarks(r) {
+    return [
+      '///', '::', '((', '))', '[ ]', '\u2260', '\u2026', '\u2014', '?', '!',
+      '0x' + ((r() * 4096) | 0).toString(16),
+      (10 + Math.floor(r() * 89)) + '/' + (10 + Math.floor(r() * 89)),
+      '\u2312', '\u25c7', '\u2991\u2992',
+    ];
+  }
+
+  // ---------------------------------------------------------------- palette
+
+  function makePalette(r) {
+    const base = r() * 360;
+    const modes = [
+      [-34, -12, 0, 22, 46],
+      [0, 22, 152, 176, 204],
+      [0, 26, 118, 136, 238],
+      [0, 14, 182, 198, 334],
+      [0, 38, 68, 176, 300],
+      [-20, 8, 42, 150, 190],
+    ];
+    const mode = modes[Math.floor(r() * modes.length)];
+    const drift = (r() - 0.5) * 18;
+    const pal = mode.map((off, i) => {
+      const h = base + off + drift + (r() - 0.5) * 12;
+      const s = 80 + r() * 20;
+      const l = 55 + r() * 17 + (i === 2 ? 7 : 0);
+      return hslToRgb(h, s, l);
+    });
+    pal.push(hslToRgb(base + 180 + (r() - 0.5) * 60, 22 + r() * 22, 89));
+    return pal;
+  }
+
+  // ---------------------------------------------------------------- era
+
+  function makeEra() {
+    const fr = freshRng();
+    const r = fr.rng;
+    const palette = makePalette(r);
+    const words = buildWords(r);
+    const e = {
+      seedHex: fr.seed.toString(16).padStart(8, '0'),
+      palette,
+      words,
+      marks: makeMarks(r),
+      arms: 1,
+      turns: 2 + Math.round(r() * (minDim >= 560 ? 2 : 1)),
+      dir: r() < 0.5 ? -1 : 1,
+      rotSpeed: (0.045 + r() * 0.075) * (r() < 0.5 ? -1 : 1),
+      radius: 0.58 + r() * 0.07,
+      squash: 0.78 + r() * 0.30,
+      tilt: (r() - 0.5) * 0.9,
+      centerFx: 0.5 + (r() - 0.5) * 0.04,
+      centerFy: 0.5 + (r() - 0.5) * 0.04,
+      orbitAngle: r() * TAU,
+      orbitR: 0.018 + r() * 0.045,
+      flowA: r() * TAU,
+      flowB: r() * TAU,
+      dur: 40 + r() * 24,
+      t: 0,
+      arcs: [],
+      bigWords: [],
+      crossA: 23 + Math.floor(r() * 60),
+    };
+
+    const arcCount = 5 + Math.floor(r() * 6);
+    for (let i = 0; i < arcCount; i++) {
+      e.arcs.push({
+        r: 0.3 + r() * 1.0,
+        a: r() * TAU,
+        span: 0.4 + r() * 2.6,
+        speed: (r() - 0.5) * 0.55,
+        ci: Math.floor(r() * 5),
+        w: 0.6 + r() * 2.0,
+        wob: r() * TAU,
+        seg: 2 + Math.floor(r() * 5),
+        broken: r() < 0.55,
+      });
+    }
+
+    const longWords = words.filter((w) => w.length >= 5);
+    const pool = longWords.length ? longWords : words;
+    const wordAt = () => (pool[Math.floor(r() * pool.length)] || 'ae').toUpperCase();
+    e.bigWords = [
+      { word: wordAt(), fx: 0.37 + r() * 0.26, fy: 0.30 + r() * 0.16, rot: (r() - 0.5) * 0.34, ci: Math.floor(r() * 5), size: 0.30 + r() * 0.12, phase: r() * TAU },
+      { word: wordAt(), fx: 0.36 + r() * 0.28, fy: 0.52 + r() * 0.16, rot: (r() - 0.5) * 0.34, ci: Math.floor(r() * 5), size: 0.24 + r() * 0.10, phase: r() * TAU },
+    ];
+
+    e.stream = buildStream(words, r, 1400);
+    e.centerChar = (e.stream.replace(/[^a-z]/gi, '')[0] || 'a');
+    e.centerSign = Math.floor(r() * SIGNS.length);
+    e.rng = r;
+    return e;
+  }
+
+  // ---------------------------------------------------------------- slots
+
+  // For a spiral r = 0.1 + 0.9u, theta = turns*TAU*u, return a function
+  // mapping a 0..1 arc-length fraction to the u parameter.
+  function spiralPoint(u, T) {
+    const k = Math.min(T, Math.max(0, u * T));
+    const i = Math.min(T - 1, Math.max(0, Math.floor(k - 1e-9)));
+    const f = k - i;
+    const arc = Math.min(f, 0.88);
+    const j = clamp((f - 0.88) / 0.12, 0, 1);
+    return {
+      theta: TAU * (i * 0.88 + arc),
+      rr: 0.28 + 0.72 * (i + j) / T,
+    };
+  }
+
+  function makeSlotTable(turns) {
+    const N = 256;
+    const cum = new Float64Array(N + 1);
+    const sp0 = spiralPoint(0, turns);
+    let px = Math.cos(sp0.theta) * sp0.rr, py = Math.sin(sp0.theta) * sp0.rr;
+    for (let i = 1; i <= N; i++) {
+      const u = i / N;
+      const sp = spiralPoint(u, turns);
+      const x = Math.cos(sp.theta) * sp.rr;
+      const y = Math.sin(sp.theta) * sp.rr;
+      cum[i] = cum[i - 1] + Math.hypot(x - px, y - py);
+      px = x; py = y;
+    }
+    const total = cum[N] || 1;
+    return function (f) {
+      const target = f * total;
+      let lo = 0, hi = N;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (cum[mid] < target) lo = mid + 1; else hi = mid;
+      }
+      const i = Math.max(1, lo);
+      const seg = cum[i] - cum[i - 1] || 1;
+      return clamp((i - 1 + (target - cum[i - 1]) / seg) / N, 0, 1);
+    };
+  }
+
+
+  const SIGNS = [
+    // orbit: tilted ring with a dot, plus a meridian line
+    { ops: [['e', 0, 0, 0.40, 0.20, 0.6], ['e', 0, 0, 0.20, 0.40, -0.6], ['d', 0, 0, 0.08]] },
+    // goblet
+    { ops: [
+      ['q', -0.34, 0.30, -0.40, -0.20, -0.14, -0.18],
+      ['q', 0.34, 0.30, 0.40, -0.20, 0.14, -0.18],
+      ['l', -0.14, -0.18, 0.14, -0.18],
+      ['l', 0, -0.18, 0, 0.42],
+      ['l', -0.18, 0.42, 0.18, 0.42],
+      ['d', 0, -0.38, 0.06],
+    ] },
+    // triangle eye
+    { ops: [
+      ['p', 0, -0.42, 0.42, 0.30, -0.42, 0.30, 0, -0.42],
+      ['d', 0, 0.06, 0.10],
+    ] },
+    // twin waves
+    { ops: [
+      ['q', -0.42, -0.12, -0.20, -0.36, 0, -0.12],
+      ['q', 0, -0.12, 0.20, 0.12, 0.42, -0.12],
+      ['q', -0.42, 0.18, -0.20, -0.06, 0, 0.18],
+      ['q', 0, 0.18, 0.20, 0.42, 0.42, 0.18],
+      ['d', 0, -0.42, 0.055],
+    ] },
+    // square spiral
+    { ops: [['p', 0, 0.34, 0, 0.08, 0.26, 0.08, 0.26, -0.2, -0.14, -0.2, -0.14, 0.02, 0.08, 0.02]] },
+    // diamond slash
+    { ops: [
+      ['p', 0, -0.40, 0.34, 0, 0, 0.40, -0.34, 0, 0, -0.40],
+      ['l', -0.19, -0.19, 0.19, 0.19],
+      ['d', -0.19, 0.19, 0.05], ['d', 0.19, -0.19, 0.05],
+    ] },
+    // crescent and dot
+    { ops: [
+      ['q', -0.05, -0.32, -0.44, -0.08, -0.10, 0.34],
+      ['q', -0.10, 0.34, -0.12, 0, -0.05, -0.32],
+      ['d', 0.26, 0.02, 0.075],
+      ['d', 0.20, -0.28, 0.045],
+    ] },
+    // hooked cross with ring
+    { ops: [
+      ['l', -0.40, 0, 0.40, 0],
+      ['q', -0.40, 0, -0.50, -0.22, -0.30, -0.22],
+      ['q', 0.40, 0, 0.50, 0.22, 0.30, 0.22],
+      ['l', 0, -0.34, 0, 0.40],
+      ['e', 0, -0.38, 0.10, 0.10, 0],
+    ] },
+  ];
+
+  const FONT_KINDS = [
+    ['400', 'Georgia, "Times New Roman", serif'],
+    ['italic 400', 'Georgia, "Times New Roman", serif'],
+    ['400', 'Menlo, "SF Mono", "Courier New", monospace'],
+    ['500', 'Menlo, "SF Mono", "Courier New", monospace'],
+  ];
+
+  function layoutSlots(e) {
+    const n = glyphs.length;
+    if (!n) return;
+    const perArm = new Array(e.arms).fill(0);
+    for (let i = 0; i < n; i++) perArm[i % e.arms]++;
+    const seen = new Array(e.arms).fill(0);
+    const table = e.slotTable || (e.slotTable = makeSlotTable(e.turns));
+    const chars = e.stream;
+    const chains = Array.from({ length: e.arms }, () => []);
+    let charCursor = 37 + Math.floor(e.turns * 53);
+    for (let i = 0; i < n; i++) {
+      const g = glyphs[i];
+      const arm = i % e.arms;
+      const k = seen[arm]++;
+      const cnt = perArm[arm];
+      g.arm = arm;
+      g.slot = k;
+      g.u = table((k + 0.5) / cnt);
+      g.rad = spiralPoint(g.u, e.turns).rr;
+      g.token = chars[charCursor % chars.length];
+      charCursor++;
+      chains[arm].push(i);
+    }
+    e.chains = chains;
+    e.links = [];
+    for (const chain of chains) {
+      for (let j = 0; j < chain.length - 1; j++) e.links.push([chain[j], chain[j + 1]]);
+    }
+    e.crossLinks = [];
+    for (let i = 0; i < n; i++) {
+      e.crossLinks.push([i, (i + e.crossA + (i % 3)) % n]);
+    }
+  }
+
+  let glyphs = [];
+
+  function makeGlyph() {
+    return {
+      x: W * (0.35 + Math.random() * 0.3),
+      y: H * (0.35 + Math.random() * 0.3),
+      px: 0, py: 0, vx: 0, vy: 0,
+      phase: 0, sizeK: 1, tangent: true, rotBase: 0,
+      rot: 0, rotV: 0, ci: 0, tear: 1, spring: 12, echo: false,
+      token: ' ', font: 0, bound: true, released: 0, flash: 0,
+      arm: 0, slot: 0, u: 0.5, rad: 0.5, fontStr: '', size: 16,
+    };
+  }
+
+  function initGlyph(g, e) {
+    const rnd = Math.random;
+    g.phase = rnd() * TAU;
+    g.sizeK = 0.86 + rnd() * 0.3;
+    g.tangent = rnd() < 0.86;
+    g.rotBase = (rnd() - 0.5) * 0.9;
+    g.rot = g.rotBase;
+    g.rotV = (rnd() - 0.5) * 0.6;
+    g.keeper = (g.slot % 4) === 0;
+    g.tear = g.keeper ? 9 : 0.36 + rnd() * 0.68;
+    g.spring = 11 + rnd() * 12;
+    g.echo = rnd() < 0.30;
+    g.font = Math.floor(rnd() * 4);
+    g.bound = true;
+    g.released = 0;
+    g.flash = rnd() * TAU;
+    g.ci = Math.floor((((g.u * 2.0 + g.arm * 0.31 + rnd() * 0.22) % 1) + 1) % 1 * 5);
+
+    // the sign this letter becomes when the tongue gives out
+    g.sigilFrom = 0.18 + rnd() * 0.50;
+    g.sign = Math.floor(rnd() * SIGNS.length);
+  }
+
+  function drawSign(idx, col, alpha, s) {
+    const ops = SIGNS[idx % SIGNS.length].ops;
+    ctx.strokeStyle = rgba(col, alpha * 0.94);
+    ctx.fillStyle = rgba(col, alpha * 0.90);
+    ctx.lineWidth = Math.max(1.0, s * 0.11);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let k = 0; k < ops.length; k++) {
+      const o = ops[k];
+      ctx.beginPath();
+      if (o[0] === 'l') {
+        ctx.moveTo(o[1] * s, o[2] * s);
+        ctx.lineTo(o[3] * s, o[4] * s);
+        ctx.stroke();
+      } else if (o[0] === 'q') {
+        ctx.moveTo(o[1] * s, o[2] * s);
+        ctx.quadraticCurveTo(o[3] * s, o[4] * s, o[5] * s, o[6] * s);
+        ctx.stroke();
+      } else if (o[0] === 'p') {
+        ctx.moveTo(o[1] * s, o[2] * s);
+        for (let j = 3; j < o.length; j += 2) ctx.lineTo(o[j] * s, o[j + 1] * s);
+        ctx.stroke();
+      } else if (o[0] === 'e') {
+        ctx.ellipse(o[1] * s, o[2] * s, o[3] * s, o[4] * s, o[5] || 0, 0, TAU);
+        ctx.stroke();
+      } else if (o[0] === 'd') {
+        ctx.arc(o[1] * s, o[2] * s, o[3] * s, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
+  function applyFonts(e) {
+    if (!e) return;
+    const Rpx = minDim * e.radius;
+    const approxLen = Math.max(1, e.arms * e.turns * TAU * Rpx * 0.58);
+    const spacing = approxLen / Math.max(1, glyphs.length);
+    const base = clamp(spacing * 0.95, minDim * 0.011, minDim * 0.05);
+    for (const g of glyphs) {
+      g.rad = spiralPoint(g.u, e.turns).rr;
+      g.size = base * (0.55 + 0.85 * Math.sqrt(g.rad)) * g.sizeK;
+      const kind = FONT_KINDS[g.font || 0];
+      g.fontStr = kind[0] + ' ' + g.size.toFixed(1) + 'px ' + kind[1];
+    }
+  }
+
+  function adjustGlyphs(target) {
+    while (glyphs.length < target) glyphs.push(makeGlyph());
+    while (glyphs.length > target) glyphs.pop();
+  }
+
+  // ---------------------------------------------------------------- state
+
+  let era = null;
+  let prevPalette = null;
+  let paletteMix = 1;
+  let eraIndex = 0;
+  let time = 0;
+  let phase = 0;
+  let chaos = 0;
+  let pressure = 0;
+  let spook = 0;
+  let flash = 0;
+  let fogFrame = 2;
+  let tickerText = '';
+  let tickerW = 0;
+  let hintHidden = false;
+  let hintTimer = null;
+  let center = { x: 0, y: 0 };
+
+  let pointer = { x: 0, y: 0, active: false, power: 0, down: false };
+
+  const echoes = [];
+  const rings = [];
+
+  function hideHint() {
+    if (hintHidden || !hintEl) return;
+    hintHidden = true;
+    hintEl.style.opacity = '0';
+    if (hintTimer) clearTimeout(hintTimer);
+  }
+
+  // ---------------------------------------------------------------- world
+
+  function startEra(initial) {
+    prevPalette = era ? era.palette : null;
+    paletteMix = era ? 0 : 1;
+    era = makeEra();
+    eraIndex++;
+
+    const lengthEst = Math.max(1, era.arms * era.turns * TAU * (minDim * era.radius) * 0.53);
+    const target = clamp(Math.round(lengthEst / (minDim * 0.029)), 115, 400);
+    if (glyphs.length !== target) adjustGlyphs(target);
+
+    era.slotTable = makeSlotTable(era.turns);
+    layoutSlots(era);
+    for (const g of glyphs) initGlyph(g, era);
+    applyFonts(era);
+
+    phase = 0;
+    era.t = 0;
+    chaos = 0;
+    pressure = 0;
+    spook = 0;
+
+    if (initial) {
+      for (const g of glyphs) {
+        const t = spiralTarget(g, era, 0, 0, 0, W * era.centerFx, H * era.centerFy);
+        g.x = t.x; g.y = t.y; g.px = g.x; g.py = g.y; g.vx = 0; g.vy = 0;
+        g.bound = true;
+      }
+    } else {
+      // Everyone is thrown off the old spiral, then springs back to the new one.
+      const cx = W * era.centerFx, cy = H * era.centerFy;
+      for (const g of glyphs) {
+        g.bound = true;
+        const dx = g.x - cx, dy = g.y - cy;
+        const d = Math.hypot(dx, dy) || 1;
+        const kick = minDim * (0.28 + Math.random() * 0.55);
+        const side = Math.random() < 0.5 ? 1 : -1;
+        g.vx += (dx / d) * kick + (-dy / d) * kick * 0.5 * side;
+        g.vy += (dy / d) * kick + (dx / d) * kick * 0.5 * side;
+      }
+      flash = 0.95;
+      rings.push({
+        x: cx, y: cy, r: minDim * 0.06, grow: minDim * 1.15,
+        life: 0, max: 1.1, ci: Math.floor(Math.random() * 5), w: 1.8,
+      });
+      spawnEchoes(cx, cy, 12);
+    }
+
+    const parts = [];
+    for (let i = 0; i < 46; i++) {
+      parts.push(era.words[(i * 7 + 3) % era.words.length]);
+    }
+    tickerText = parts.join('  \u00b7  ') + '  \u00b7  ';
+    tickerW = 0;
+  }
+
+  function computePressure(e) {
+    const ph = clamp(e.t / e.dur, 0, 1);
+    const x = clamp((ph - 0.05) / 0.82, 0, 1);
+    const sm = x * x * (3 - 2 * x);
+    return 0.12 + 0.95 * Math.pow(sm, 1.15);
+  }
+
+  function flowAt(x, y, t, e) {
+    const sx = x / minDim, sy = y / minDim;
+    const a = Math.sin(sy * 2.7 + t * 0.35 + e.flowA) + Math.cos(sx * 2.1 - t * 0.22 + e.flowB);
+    const ang = a * 1.7 + Math.sin((sx + sy) * 1.3 + t * 0.15) * 1.2;
+    return { x: Math.cos(ang), y: Math.sin(ang) };
+  }
+
+  function spiralTarget(g, e, ph, t, ch, cx, cy) {
+    const R = minDim * e.radius;
+    const u = g.u;
+    const sp = spiralPoint(u, e.turns);
+    let theta = (g.arm / e.arms) * TAU + e.dir * sp.theta + ph;
+    const warp = 0.02 + 0.075 * ch;
+    const wob = Math.sin(t * 0.75 + g.phase + u * 5.5) * warp
+              + Math.sin(t * 1.5 + g.phase * 1.7 + u * 9) * warp * 0.5;
+    const rr = R * sp.rr * (1 + wob);
+    theta += Math.sin(t * 0.5 + g.phase + u * 3.1) * (0.015 + 0.06 * ch);
+    const px = Math.cos(theta) * rr;
+    const py = Math.sin(theta) * rr * e.squash;
+    const ct = Math.cos(e.tilt), st = Math.sin(e.tilt);
+    return {
+      x: cx + px * ct - py * st,
+      y: cy + px * st + py * ct,
+      theta,
+    };
+  }
+
+  // ---------------------------------------------------------------- echoes
+
+  function spawnEchoes(x, y, count) {
+    const e = era;
+    if (!e) return;
+    for (let i = 0; i < count; i++) {
+      const word = e.words[Math.floor(Math.random() * e.words.length)] || 'ae';
+      const two = Math.random() < 0.25;
+      const token = two ? word + ' ' + (e.words[Math.floor(Math.random() * e.words.length)] || 'ae') : word;
+      const ang = Math.random() * TAU;
+      const sp = minDim * (0.05 + Math.random() * 0.22);
+      echoes.push({
+        x: x + (Math.random() - 0.5) * minDim * 0.08,
+        y: y + (Math.random() - 0.5) * minDim * 0.08,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp,
+        rot: (Math.random() - 0.5) * 0.6,
+        rotV: (Math.random() - 0.5) * 0.5,
+        token,
+        ci: Math.floor(Math.random() * 5),
+        font: Math.floor(Math.random() * 4),
+        size: minDim * (0.026 + Math.random() * 0.03),
+        life: 0,
+        max: 1.6 + Math.random() * 1.8,
+      });
+    }
+    while (echoes.length > 90) echoes.shift();
+  }
+
+  // ---------------------------------------------------------------- update
+
+  function update(dt) {
+    time += dt;
+    if (!era) return;
+
+    era.t += dt;
+    if (era.t >= era.dur) startEra(false);
+
+    pressure = computePressure(era);
+    chaos = clamp((pressure - 0.32) / 0.6, 0, 1);
+    const ch = Math.min(1.4, chaos + spook * 0.4);
+
+    spook *= Math.exp(-1.5 * dt);
+    if (spook < 0.001) spook = 0;
+    flash *= Math.exp(-4.5 * dt);
+    paletteMix = Math.min(1, paletteMix + dt / 1.4);
+
+    pointer.power += ((pointer.active ? 1 : 0) - pointer.power) * Math.min(1, dt * 4);
+
+    const e = era;
+    const orbit = minDim * e.orbitR * (0.3 + ch * 1.5);
+    const cx = W * e.centerFx + Math.cos(e.orbitAngle + time * 0.13) * orbit;
+    const cy = H * e.centerFy + Math.sin(e.orbitAngle + time * 0.13) * orbit;
+    center.x = cx;
+    center.y = cy;
+
+    phase += e.rotSpeed * (0.5 + 1.8 * chaos + 1.2 * spook) * motion * dt;
+    phase %= TAU;
+
+    const pr = minDim * 0.23;
+
+    for (const g of glyphs) {
+      if (g.bound && pressure > g.tear) {
+        g.bound = false;
+        g.released = time;
+        const dx = g.x - cx, dy = g.y - cy;
+        const d = Math.hypot(dx, dy) || 1;
+        const sp = minDim * (0.18 + Math.random() * 0.42);
+        const side = Math.random() < 0.5 ? 1 : -1;
+        g.vx += (dx / d) * sp + (-dy / d) * sp * 0.55 * side;
+        g.vy += (dy / d) * sp + (dx / d) * sp * 0.55 * side;
+      }
+
+      g.px = g.x;
+      g.py = g.y;
+
+      if (g.bound) {
+        const targ = spiralTarget(g, e, phase, time, ch, cx, cy);
+        const k = g.spring;
+        g.vx += (targ.x - g.x) * k * dt;
+        g.vy += (targ.y - g.y) * k * dt;
+        const damp = Math.exp(-2 * Math.sqrt(k) * 0.85 * dt);
+        g.vx *= damp;
+        g.vy *= damp;
+
+        if (g.tangent) {
+          const targetRot = targ.theta + e.dir * Math.PI / 2 + e.tilt + g.rotBase
+            + Math.sin(time * 0.7 + g.phase) * 0.25 * (0.3 + ch);
+          let dr = targetRot - g.rot;
+          dr = Math.atan2(Math.sin(dr), Math.cos(dr));
+          g.rot += dr * Math.min(1, dt * (2.6 + 3 * chaos));
+        } else {
+          g.rot += Math.sin(time * 0.3 + g.phase) * 0.12 * dt;
+        }
+      } else {
+        const f = flowAt(g.x, g.y, time, e);
+        const accel = minDim * (0.18 + 0.55 * ch) * motion;
+        g.vx += f.x * accel * dt;
+        g.vy += f.y * accel * dt;
+        g.vx += (cx - g.x) * 0.05 * dt;
+        g.vy += (cy - g.y) * 0.05 * dt;
+        const damp = Math.exp(-1.15 * dt);
+        g.vx *= damp;
+        g.vy *= damp;
+        g.rot += g.rotV * dt * (1 + ch * 2.5);
+      }
+
+      if (pointer.power > 0.01) {
+        const dx = g.x - pointer.x, dy = g.y - pointer.y;
+        const d = Math.hypot(dx, dy);
+        if (d < pr && d > 0.001) {
+          const strength = (1 - d / pr) * (g.bound ? 0.25 : 1) * pointer.power * minDim * (0.5 + 0.5 * ch) * motion;
+          g.vx += ((-dy / d) * 0.8 - (dx / d) * 0.35) * strength * dt * 2;
+          g.vy += ((dx / d) * 0.8 - (dy / d) * 0.35) * strength * dt * 2;
+        }
+      }
+
+      g.x += g.vx * dt;
+      g.y += g.vy * dt;
+
+      if (!g.bound) {
+        const m = minDim * 0.06;
+        if (g.x < -m) { g.x = -m; g.vx = Math.abs(g.vx) * 0.4; }
+        if (g.x > W + m) { g.x = W + m; g.vx = -Math.abs(g.vx) * 0.4; }
+        if (g.y < -m) { g.y = -m; g.vy = Math.abs(g.vy) * 0.4; }
+        if (g.y > H + m) { g.y = H + m; g.vy = -Math.abs(g.vy) * 0.4; }
+      }
+    }
+
+    for (let i = echoes.length - 1; i >= 0; i--) {
+      const q = echoes[i];
+      q.life += dt;
+      if (q.life >= q.max) { echoes.splice(i, 1); continue; }
+      const damp = Math.exp(-1.2 * dt);
+      q.vx *= damp;
+      q.vy *= damp;
+      q.vx += (cx - q.x) * 0.03 * dt;
+      q.vy += (cy - q.y) * 0.03 * dt;
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.rot += q.rotV * dt;
+    }
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.life += dt;
+      if (r.life >= r.max) { rings.splice(i, 1); continue; }
+      r.r += r.grow * dt;
+      r.x += (cx - r.x) * 0.15 * dt;
+      r.y += (cy - r.y) * 0.15 * dt;
+    }
+  }
+
+  // ---------------------------------------------------------------- palette
+
+  function currentPalette() {
+    const pm = paletteMix >= 1 || !prevPalette ? 1 : smooth(0, 1, paletteMix);
+    const out = new Array(6);
+    for (let i = 0; i < 6; i++) {
+      const a = prevPalette ? prevPalette[i] : era.palette[i];
+      out[i] = pm >= 1 ? era.palette[i] : mixRgb(a, era.palette[i], pm);
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- fog
+
+  function updateFog(t, P) {
+    const data = fogImage.data;
+    const c1 = P[0], c2 = P[2], c3 = P[4];
+    const tt = t * 0.11 * motion;
+    let idx = 0;
+    for (let y = 0; y < FOG_H; y++) {
+      const v = y / FOG_H;
+      for (let x = 0; x < FOG_W; x++) {
+        const u = x / FOG_W;
+        const w1 = Math.sin(u * 3.1 + tt * 0.7 + Math.sin(v * 2.3 + tt * 0.4) * 1.3);
+        const w2 = Math.sin(v * 2.7 - tt * 0.5 + Math.sin(u * 1.9 - tt * 0.3) * 1.4 + 1.7);
+        const w3 = Math.sin((u + v) * 4.2 + tt * 0.33 + Math.sin((u - v) * 2.6) * 0.9);
+        let n = (w1 * 0.45 + w2 * 0.35 + w3 * 0.2) * 0.5 + 0.5;
+        n = clamp(n, 0, 1);
+        const breath = 0.32 + 0.68 * n * n;
+        const m1 = clamp(n * 1.6 - 0.1, 0, 1);
+        const m2 = clamp((n - 0.55) * 1.8, 0, 1);
+        let r = c1[0] + (c2[0] - c1[0]) * m1;
+        let g = c1[1] + (c2[1] - c1[1]) * m1;
+        let b = c1[2] + (c2[2] - c1[2]) * m1;
+        r += (c3[0] - r) * m2;
+        g += (c3[1] - g) * m2;
+        b += (c3[2] - b) * m2;
+        r *= 0.30 * breath;
+        g *= 0.30 * breath;
+        b *= 0.30 * breath;
+        data[idx++] = r;
+        data[idx++] = g;
+        data[idx++] = b;
+        data[idx++] = 255;
+      }
+    }
+    fogCtx.putImageData(fogImage, 0, 0);
+  }
+
+  // ---------------------------------------------------------------- draw
+
+  function drawCoreGlow(P, ch) {
+    const cx = center.x, cy = center.y;
+    const rr = minDim * (0.22 + 0.08 * ch);
+    const g1 = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+    const breathe = 0.85 + 0.15 * Math.sin(time * 0.8);
+    g1.addColorStop(0, rgba(P[1], (0.08 + 0.06 * ch) * breathe));
+    g1.addColorStop(0.35, rgba(P[2], (0.04 + 0.04 * ch) * breathe));
+    g1.addColorStop(1, rgba(P[2], 0));
+    ctx.fillStyle = g1;
+    ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
+
+    const cr = minDim * (0.014 + 0.008 * ch);
+    const g2 = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr * 4);
+    g2.addColorStop(0, rgba(P[5], 0.55));
+    g2.addColorStop(0.22, rgba(P[0], 0.30));
+    g2.addColorStop(1, rgba(P[0], 0));
+    ctx.fillStyle = g2;
+    ctx.fillRect(cx - cr * 4, cy - cr * 4, cr * 8, cr * 8);
+  }
+
+  function drawCenterSeed(P, ch) {
+    const size = minDim * (0.066 + 0.012 * ch);
+    ctx.save();
+    ctx.translate(center.x, center.y);
+    ctx.beginPath();
+    ctx.arc(0, 0, size * 1.06, 0, TAU);
+    ctx.fillStyle = 'rgba(5,4,13,0.80)';
+    ctx.fill();
+    ctx.strokeStyle = rgba(mixRgb(P[5], P[2], 0.25), 0.70);
+    ctx.lineWidth = Math.max(0.9, minDim * 0.0022);
+    ctx.stroke();
+    ctx.rotate(time * 0.16 + era.tilt);
+    const col = mixRgb(P[5], P[1], 0.20);
+    if (chaos > 0.34) {
+      drawSign(era.centerSign, col, 1.0, size * 1.15);
+    } else {
+      ctx.font = 'italic 400 ' + Math.max(11, Math.round(size * 1.15)) + 'px Georgia, "Times New Roman", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = rgba(col, 0.96);
+      ctx.fillText(era.centerChar, 0, 0);
+    }
+    ctx.restore();
+  }
+
+  function drawGhostWords(e, P, ch) {
+    for (let i = 0; i < e.bigWords.length; i++) {
+      const bw = e.bigWords[i];
+      const col = P[bw.ci % 5];
+      let size = minDim * bw.size;
+      const fit = (W * 0.78) / Math.max(1, bw.word.length * size * 0.56);
+      if (fit < 1) size *= fit;
+      ctx.save();
+      ctx.translate(bw.fx * W, bw.fy * H);
+      ctx.rotate(bw.rot * (1 + 0.35 * ch) + Math.sin(time * 0.11 + bw.phase) * 0.05);
+      ctx.font = 'italic 700 ' + size.toFixed(0) + 'px Georgia, "Times New Roman", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const fade = 1 - 0.95 * smooth(0.02, 0.26, ch);
+      const baseA = (0.12 + 0.05 * ch) * fade * (0.78 + 0.22 * Math.sin(time * 0.4 + bw.phase));
+      if (ch < 0.26) {
+        ctx.fillStyle = rgba(col, baseA);
+        ctx.fillText(bw.word, 0, 0);
+      } else {
+        const bands = 7;
+        const bh = size * 1.08;
+        const slice = bh / bands;
+        for (let b = 0; b < bands; b++) {
+          const y = -bh / 2 + b * slice;
+          const off = (Math.sin(time * 1.7 + b * 2.1 + i * 3.3 + bw.phase) * 0.28
+            + (b % 2 ? 0.5 : -0.5) * 0.24) * size * ch * 1.35;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-W, y, W * 2, slice + 0.6);
+          ctx.clip();
+          ctx.fillStyle = rgba(col, baseA * (0.8 + 0.4 * Math.abs(Math.sin(time * 2 + b))));
+          ctx.fillText(bw.word, off, 0);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawArcs(e, P, ch) {
+    const cx = center.x, cy = center.y;
+    const R = minDim * e.radius;
+    const ct = Math.cos(e.tilt), st = Math.sin(e.tilt);
+    for (const a of e.arcs) {
+      const col = P[a.ci % 5];
+      const rr = R * a.r * (1 + 0.02 * Math.sin(time * 0.5 + a.wob));
+      const pieces = 1 + Math.floor(ch * a.seg + spook * 2);
+      const span = a.span * (0.75 + 0.25 * ch + 0.1 * Math.sin(time * 0.3 + a.wob));
+      const alpha = (0.05 + 0.12 * ch) * (0.6 + 0.4 * Math.abs(Math.sin(time * 0.45 + a.wob)));
+      ctx.strokeStyle = rgba(col, alpha);
+      ctx.lineWidth = a.w * (0.7 + 0.9 * ch);
+      ctx.lineCap = 'round';
+      const segments = a.broken ? Math.max(1, pieces) : 1;
+      const start = a.a + time * a.speed * (0.7 + 0.8 * ch) * motion;
+      for (let s = 0; s < segments; s++) {
+        const segSpan = span / segments * (a.broken ? 0.75 : 1);
+        const a0 = start + s * (span / segments)
+          + (a.broken ? s * 0.14 * ch * Math.sin(a.wob) : 0);
+        const pts = Math.max(8, Math.ceil(segSpan * 14));
+        ctx.beginPath();
+        for (let k = 0; k <= pts; k++) {
+          const ang = a0 + (k / pts) * segSpan;
+          const wob = 1 + (0.018 + 0.05 * ch) * Math.sin(ang * 3.1 + time * 0.7 + a.wob);
+          const px = Math.cos(ang) * rr * wob;
+          const py = Math.sin(ang) * rr * wob * e.squash;
+          const x = cx + px * ct - py * st;
+          const y = cy + px * st + py * ct;
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawSpine(e, P, ch) {
+    const R = minDim * e.radius;
+    const ct = Math.cos(e.tilt), st = Math.sin(e.tilt);
+    const N = 180;
+    const path = () => {
+      ctx.beginPath();
+      ctx.moveTo(center.x, center.y);
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const sp = spiralPoint(u, e.turns);
+        const th = e.dir * sp.theta + phase;
+        const rr = R * sp.rr;
+        const px = Math.cos(th) * rr;
+        const py = Math.sin(th) * rr * e.squash;
+        ctx.lineTo(center.x + px * ct - py * st, center.y + px * st + py * ct);
+      }
+    };
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = rgba(mixRgb(P[2], P[5], 0.18), 0.05 + 0.06 * ch);
+    ctx.lineWidth = 5.0 + 3.5 * ch;
+    path();
+    ctx.stroke();
+    ctx.strokeStyle = rgba(mixRgb(P[2], P[5], 0.32), 0.25 + 0.16 * ch);
+    ctx.lineWidth = 1.05 + 1.15 * ch;
+    path();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLinks(e, P, ch) {
+    const linkMax = minDim * (0.085 + 0.08 * chaos + 0.016 * spook);
+    const maxSq = linkMax * linkMax;
+    ctx.lineCap = 'round';
+    for (let li = 0; li < e.links.length; li++) {
+      const pair = e.links[li];
+      const g1 = glyphs[pair[0]], g2 = glyphs[pair[1]];
+      if (!g1 || !g2) continue;
+      const dx = g1.x - g2.x, dy = g1.y - g2.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 > maxSq) continue;
+      const dist = Math.sqrt(d2) || 1;
+      const loose = (g1.bound ? 0 : 0.5) + (g2.bound ? 0 : 0.5);
+      let alpha = (1 - dist / linkMax) * (0.14 + 0.15 * chaos + 0.1 * spook + 0.24 * loose);
+      if (g1.bound && g2.bound) alpha *= 0.70;
+      if (alpha < 0.012) continue;
+      const col = P[Math.floor((g1.ci + g2.ci) / 2) % 5];
+      ctx.strokeStyle = rgba(col, Math.min(0.5, alpha));
+      ctx.lineWidth = 0.55 + 0.75 * chaos + 0.2 * loose;
+      const mx = (g1.x + g2.x) / 2;
+      const my = (g1.y + g2.y) / 2;
+      const bend = Math.sin(time * 0.8 + pair[0] * 0.7 + pair[1] * 1.3) * dist * 0.08 * (0.5 + chaos);
+      ctx.beginPath();
+      ctx.moveTo(g1.x, g1.y);
+      ctx.quadraticCurveTo(mx + (-dy / dist) * bend, my + (dx / dist) * bend, g2.x, g2.y);
+      ctx.stroke();
+    }
+
+    const g0 = glyphs[0];
+    if (g0) {
+      const dcx = g0.x - center.x, dcy = g0.y - center.y;
+      const dc = Math.hypot(dcx, dcy) || 1;
+      const ca = (0.16 + 0.15 * chaos) * (g0.bound ? 1 : 0.4);
+      if (ca > 0.012) {
+        ctx.strokeStyle = rgba(P[(g0.ci + 1) % 5], ca);
+        ctx.lineWidth = 0.7 + 0.7 * chaos;
+        ctx.beginPath();
+        ctx.moveTo(g0.x, g0.y);
+        ctx.quadraticCurveTo(
+          (g0.x + center.x) / 2 + (dcy / dc) * dc * 0.18,
+          (g0.y + center.y) / 2 - (dcx / dc) * dc * 0.18,
+          center.x, center.y);
+        ctx.stroke();
+      }
+    }
+
+    if (chaos > 0.28) {
+      const crossMax = minDim * (0.045 + 0.11 * chaos);
+      const crossSq = crossMax * crossMax;
+      for (let i = 66; i < e.crossLinks.length; i += 67) {
+        const pair = e.crossLinks[i];
+        const g1 = glyphs[pair[0]], g2 = glyphs[pair[1]];
+        if (!g1 || !g2) continue;
+        const dx = g1.x - g2.x, dy = g1.y - g2.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > crossSq) continue;
+        const dist = Math.sqrt(d2) || 1;
+        const alpha = (1 - dist / crossMax) * (0.05 + 0.14 * chaos);
+        if (alpha < 0.012) continue;
+        const col = P[(g1.ci + 2) % 5];
+        ctx.strokeStyle = rgba(col, alpha * 0.85);
+        ctx.lineWidth = 0.5 + 0.5 * chaos;
+        const mx = (g1.x + g2.x) / 2;
+        const my = (g1.y + g2.y) / 2;
+        const bend = Math.sin(time * 0.6 + i) * dist * 0.1 * chaos;
+        ctx.beginPath();
+        ctx.moveTo(g1.x, g1.y);
+        ctx.quadraticCurveTo(mx + (-dy / dist) * bend, my + (dx / dist) * bend, g2.x, g2.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawGlyphs(P, ch) {
+    const pr = minDim * 0.24;
+    const lifted = [0, 1, 2, 3, 4].map((i) => mixRgb(P[i], P[5], 0.18));
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < glyphs.length; i++) {
+      const g = glyphs[i];
+      if (g.token === ' ' || g.token === '\n') continue;
+      const col = lifted[g.ci % 5];
+      let alpha = g.bound ? 0.88 : 0.98;
+      alpha *= 0.78 + 0.22 * Math.sin(time * 0.9 + g.flash);
+      alpha *= 0.72 + 0.40 * Math.sqrt(g.rad);
+      if (pointer.power > 0.01) {
+        const dp = Math.hypot(g.x - pointer.x, g.y - pointer.y);
+        if (dp < pr) alpha += (1 - dp / pr) * 0.26 * pointer.power;
+      }
+      alpha = clamp(alpha, 0, 1);
+      if (alpha < 0.02) continue;
+
+      ctx.save();
+      ctx.translate(g.x, g.y);
+      ctx.rotate(g.rot);
+      if (chaos > 0.35) {
+        const pulse = 1 + Math.sin(time * 2.1 + g.phase * 3) * 0.16 * chaos;
+        ctx.scale(pulse, 1 + Math.sin(time * 1.6 + g.phase) * 0.12 * chaos);
+      }
+      if (chaos > g.sigilFrom) {
+        drawSign(g.sign, col, alpha, g.size);
+      } else {
+        ctx.font = g.fontStr;
+        ctx.fillStyle = rgba(col, alpha);
+        ctx.fillText(g.token, 0, 0);
+        if (g.echo && chaos > 0.3) {
+          const off = minDim * 0.012 * chaos * (1 + Math.sin(time * 1.3 + g.phase));
+          ctx.fillStyle = rgba(P[(g.ci + 2) % 5], alpha * 0.45);
+          ctx.fillText(g.token, off, -off * 0.6);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawEchoes(P) {
+    for (const q of echoes) {
+      const f = 1 - q.life / q.max;
+      const alpha = f * f * 0.72;
+      if (alpha < 0.02) continue;
+      ctx.save();
+      ctx.translate(q.x, q.y);
+      ctx.rotate(q.rot);
+      const kind = FONT_KINDS[q.font || 0];
+      ctx.font = kind[0] + ' ' + q.size.toFixed(1) + 'px ' + kind[1];
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = rgba(P[q.ci % 5], alpha);
+      ctx.fillText(q.token, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function drawPointerGlow(P) {
+    const pr = minDim * 0.34;
+    const gr = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, pr);
+    gr.addColorStop(0, rgba(P[5], 0.15 * pointer.power));
+    gr.addColorStop(0.5, rgba(P[0], 0.06 * pointer.power));
+    gr.addColorStop(1, rgba(P[0], 0));
+    ctx.fillStyle = gr;
+    ctx.fillRect(pointer.x - pr, pointer.y - pr, pr * 2, pr * 2);
+  }
+
+  function drawRings(P) {
+    for (let i = 0; i < rings.length; i++) {
+      const r = rings[i];
+      const f = 1 - r.life / r.max;
+      ctx.strokeStyle = rgba(P[r.ci % 5], f * 0.45);
+      ctx.lineWidth = r.w * (0.5 + f);
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.r, 0, TAU);
+      ctx.stroke();
+    }
+  }
+
+  function ensureTicker() {
+    if (tickerW > 10) return;
+    ctx.save();
+    ctx.font = '400 11px Menlo, "SF Mono", ui-monospace, monospace';
+    tickerW = Math.max(200, ctx.measureText(tickerText).width);
+    ctx.restore();
+  }
+
+  function drawLabels(P) {
+    if (W < 620 || H < 340) return;
+    ensureTicker();
+    ctx.save();
+    ctx.font = '400 11px Menlo, "SF Mono", ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(255,255,255,0.17)';
+    ctx.fillText('glossolalia \u00b7 ' + era.seedHex, 18, H - 15);
+
+    const speed = 13 + chaos * 42;
+    const x = -((time * speed) % Math.max(1, tickerW)) - 180;
+    ctx.beginPath();
+    ctx.rect(180, H - 30, W - 360, 22);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,0.085)';
+    for (let k = 0; k < 3; k++) {
+      ctx.fillText(tickerText, x + k * tickerW, H - 15);
+    }
+    ctx.restore();
+  }
+
+  function draw() {
+    const P = currentPalette();
+
+    // Trail layer: fade old strokes, add new ones from moving loose letters.
+    trailCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    trailCtx.globalCompositeOperation = 'destination-out';
+    trailCtx.fillStyle = 'rgba(0,0,0,' + (0.055 + 0.03 * chaos).toFixed(3) + ')';
+    trailCtx.fillRect(0, 0, W, H);
+    trailCtx.globalCompositeOperation = 'lighter';
+    trailCtx.lineCap = 'round';
+    for (let gi = 0; gi < glyphs.length; gi++) {
+      const g = glyphs[gi];
+      if (g.bound) continue;
+      const dx = g.x - g.px, dy = g.y - g.py;
+      if (dx * dx + dy * dy < 0.06) continue;
+      trailCtx.strokeStyle = rgba(P[g.ci % 5], 0.14 + 0.22 * chaos);
+      trailCtx.lineWidth = 1.1 + 1.2 * chaos;
+      trailCtx.beginPath();
+      trailCtx.moveTo(g.px, g.py);
+      trailCtx.lineTo(g.x, g.y);
+      trailCtx.stroke();
+    }
+
+    // Main canvas.
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#05040d';
+    ctx.fillRect(0, 0, W, H);
+
+    fogFrame++;
+    if (fogFrame % 3 === 0) updateFog(time, P);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.72;
+    ctx.drawImage(fogCanvas, 0, 0, W, H);
+    ctx.globalAlpha = 1;
+
+    ctx.drawImage(trailCanvas, 0, 0, W, H);
+
+    drawCoreGlow(P, chaos);
+    drawGhostWords(era, P, chaos);
+    drawArcs(era, P, chaos);
+    drawSpine(era, P, chaos);
+    drawLinks(era, P, chaos);
+    drawGlyphs(P, chaos);
+    drawCenterSeed(P, chaos);
+    drawEchoes(P);
+    if (pointer.power > 0.01) drawPointerGlow(P);
+    drawRings(P);
+
+    if (flash > 0.002) {
+      ctx.fillStyle = rgba(P[5], flash * 0.09);
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, W, H);
+
+    drawLabels(P);
+  }
+
+  // ---------------------------------------------------------------- resize
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    minDim = Math.max(1, Math.min(W, H));
+
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    trailCanvas.width = canvas.width;
+    trailCanvas.height = canvas.height;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    trailCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    vignette = ctx.createRadialGradient(W / 2, H / 2, minDim * 0.28, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+    vignette.addColorStop(0, 'rgba(5,4,13,0)');
+    vignette.addColorStop(0.7, 'rgba(5,4,13,0.20)');
+    vignette.addColorStop(1, 'rgba(5,4,13,0.66)');
+
+    if (era) {
+      const lengthEst = Math.max(1, era.arms * era.turns * TAU * (minDim * era.radius) * 0.53);
+      const target = clamp(Math.round(lengthEst / (minDim * 0.029)), 115, 400);
+      const before = glyphs.length;
+      if (glyphs.length !== target) adjustGlyphs(target);
+      layoutSlots(era);
+      for (let i = before; i < glyphs.length; i++) initGlyph(glyphs[i], era);
+      applyFonts(era);
+    }
+  }
+
+  // ---------------------------------------------------------------- input
+
+  function setPointer(ev) {
+    pointer.x = ev.clientX;
+    pointer.y = ev.clientY;
+    pointer.active = true;
+    hideHint();
+  }
+
+  window.addEventListener('pointermove', (ev) => {
+    setPointer(ev);
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', (ev) => {
+    setPointer(ev);
+    pointer.down = true;
+    spook = Math.min(1.6, spook + 0.85);
+
+    const R = minDim * 0.32;
+    for (const g of glyphs) {
+      const dx = g.x - pointer.x, dy = g.y - pointer.y;
+      const d = Math.hypot(dx, dy);
+      if (d < R) {
+        if (g.bound && Math.random() < 0.45) {
+          g.bound = false;
+          g.released = time;
+        }
+        if (!g.bound) {
+          const f = (1 - d / R) * minDim * (0.25 + Math.random() * 0.35);
+          const nx = d ? dx / d : Math.cos(Math.random() * TAU);
+          const ny = d ? dy / d : Math.sin(Math.random() * TAU);
+          g.vx += nx * f + (-ny) * f * 0.4;
+          g.vy += ny * f + (nx) * f * 0.4;
+        }
+      }
+    }
+    spawnEchoes(pointer.x, pointer.y, 5);
+    rings.push({
+      x: pointer.x, y: pointer.y, r: minDim * 14 / 1000,
+      grow: minDim * 0.5, life: 5 / 10, max: 7 / 10,
+      ci: Math.floor(Math.random() * 5), w: 1.4,
+    });
+  });
+
+  window.addEventListener('pointerup', () => {
+    pointer.down = false;
+  });
+
+  window.addEventListener('pointercancel', () => {
+    pointer.down = false;
+    pointer.active = false;
+  });
+
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+  });
+
+  window.addEventListener('blur', () => {
+    pointer.down = false;
+    pointer.active = false;
+  });
+
+  window.addEventListener('resize', resize);
+
+  // ---------------------------------------------------------------- loop
+
+  let last = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  startEra(true);
+  hintTimer = setTimeout(hideHint, 5500);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

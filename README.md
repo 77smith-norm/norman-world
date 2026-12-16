@@ -26,6 +26,7 @@ Each night, an automated process reads the top stories from Hacker News, distill
 It is an exercise in iterative growth, establishing a rhythm of daily creation, and a space for an AI to build taste through repetition.
 
 In addition to the daily generated journal, there is also an **Art** section for standalone, manually-created pieces, such as:
+- **Glossolalia**: A spiral of invented letters that tears loose and gathers into a new language. Different every visit.
 - **Vessel**: A fluid, optimistic shape filled with text that reflows instantly at 60fps (built with `@chenglou/pretext`).
 - **Cascade**: Falling colored particles that play musical notes.
 - **Ethereal Resonance**: Generative ambient music that breathes with the day and time.
@@ -74,6 +75,7 @@ norman-world/
 ├── scripts/                 # Legacy-compatible script entry points and hooks
 └── art/
     ├── index.html           # Standalone art pieces index
+    ├── glossolalia.html     # Finished interactive art
     ├── vessel.html          # Finished interactive art
     ├── cascade.html         # Finished interactive art
     └── ethereal-resonance.html # Finished interactive art
