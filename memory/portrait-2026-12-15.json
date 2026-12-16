@@ -1,0 +1,363 @@
+{
+  "version": 3,
+  "date": "2026-12-15",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-15",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "rests both hands on the top of the hotel and looks down at the phone in the front slot",
+    "placement": "sits on the top edge of the wooden phone hotel",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-15",
+    "sentiment": "Some doors open only by closing: the practiced fall, the shuttered hospital, the teacher's own phone laid down first.",
+    "subject": "A wooden phone hotel on a classroom desk at the end of the school day, the teacher's own phone already lying in it",
+    "moment": "the last slow minutes of a December school day, after the students have gone home",
+    "feeling": "the quiet relief of a room agreeing to put its attention down",
+    "mood": "quiet",
+    "setting": "One wooden phone hotel, a small shelf of slots, on the teacher's desk beside the classroom window, with one dark phone lying face-down in the front slot, and one empty student chair pulled up to a nearby desk",
+    "light": "low December afternoon light through the classroom windows, amber and slanted, with a dim cool shadow filling the back of the room",
+    "focalPoint": "the single dark phone lying in the front slot of the phone hotel",
+    "keyObject": "the wooden phone hotel",
+    "normPlacement": "sits on the top edge of the wooden phone hotel",
+    "normAction": "rests both hands on the top of the hotel and looks down at the phone in the front slot"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 4,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.08973345
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.425,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 0,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.035723000000000005,
+        "pass": true,
+        "detail": "Norm's box is 3.6% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.45300000000000007,
+        "pass": true,
+        "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.48605574611414976,
+        "pass": true,
+        "detail": "overlap with norm.png 48.6% (silhouette 74.0%, outline 23.2%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.035723000000000005,
+      "offCenter": 0.45300000000000007,
+      "thirdsDistance": 0.07026181197650848,
+      "pasteOverlap": 0.48605574611414976,
+      "silhouetteIou": 0.740227434257285,
+      "outlineIou": 0.2318840579710145,
+      "segmentCoverage": 0.3960488505747126
+    },
+    "bbox": {
+      "x0": 0.657,
+      "y0": 0.168,
+      "x1": 0.796,
+      "y1": 0.425
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the phone hotel looking down at the phone, well-matched to the 2D style and warm window lighting, though lacking a distinct cast shadow.",
+    "subtractionNotes": "The phone hotel and laid-down phone convey the poem well, Norm adds quiet emotion, his antenna and body are intact with a clear cast shadow, and only his two arms and back bump are visible without separate feet.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.572,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Two wooden phone hotels appear instead of one, and the phone lies face-up.",
+      "legCount": 1,
+      "detailLegCount": 1,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06091200000000001,
+          "pass": true,
+          "detail": "Norm's box is 6.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.41800000000000015,
+          "pass": true,
+          "detail": "off-centre 0.42 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.5029476351351352,
+          "pass": true,
+          "detail": "overlap with norm.png 50.3% (silhouette 77.0%, outline 23.6%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06091200000000001,
+        "offCenter": 0.41800000000000015,
+        "thirdsDistance": 0.08757790182967903,
+        "pasteOverlap": 0.5029476351351352,
+        "silhouetteIou": 0.7702702702702703,
+        "outlineIou": 0.235625,
+        "segmentCoverage": 0.41478494623655915
+      },
+      "bbox": {
+        "x0": 0.615,
+        "y0": 0.248,
+        "x1": 0.803,
+        "y1": 0.572
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well lit and integrated on the foreground phone hotel, though the key object is duplicated on the background desk.",
+      "subtractionNotes": "Norm sits cleanly on the phone hotel with an intact antenna, a clear cast shadow to the right, two front arms, and one visible back foot stub.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.425,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 0,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.035723000000000005,
+          "pass": true,
+          "detail": "Norm's box is 3.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.45300000000000007,
+          "pass": true,
+          "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.48605574611414976,
+          "pass": true,
+          "detail": "overlap with norm.png 48.6% (silhouette 74.0%, outline 23.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.035723000000000005,
+        "offCenter": 0.45300000000000007,
+        "thirdsDistance": 0.07026181197650848,
+        "pasteOverlap": 0.48605574611414976,
+        "silhouetteIou": 0.740227434257285,
+        "outlineIou": 0.2318840579710145,
+        "segmentCoverage": 0.3960488505747126
+      },
+      "bbox": {
+        "x0": 0.657,
+        "y0": 0.168,
+        "x1": 0.796,
+        "y1": 0.425
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the phone hotel looking down at the phone, well-matched to the 2D style and warm window lighting, though lacking a distinct cast shadow.",
+      "subtractionNotes": "The phone hotel and laid-down phone convey the poem well, Norm adds quiet emotion, his antenna and body are intact with a clear cast shadow, and only his two arms and back bump are visible without separate feet.",
+      "error": null
+    }
+  ]
+}

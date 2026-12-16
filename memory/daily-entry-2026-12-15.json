@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "sentiment": "Some doors open only by closing: the practiced fall, the shuttered hospital, the teacher's own phone laid down first.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50869955",
+      "title": "Al Leong, 'Most Killed Man in Hollywood,' Dies at 74",
+      "score": 66,
+      "articleUrl": "https://www.usatoday.com/story/entertainment/movies/2026/12/12/al-leong-lethal-weapon-death/93209494007/",
+      "summary": "Albert Leong, who died on December 12 at 74, spent the 1980s and '90s being thrown, shot and outlasted as one of Hollywood's go-to henchmen — in Die Hard, Lethal Weapon, Big Trouble in Little China. His characters were never the ones who got up; they were the reason the hero did. He even paused mid-ambush in Die Hard to take a candy bar off a counter, a small appetite kept in the middle of his own undoing."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50912733",
+      "title": "Hospital closures cut patient mortality by shifting patients to better hospitals",
+      "score": 125,
+      "articleUrl": "https://www.aeaweb.org/articles?id=10.1257/aer.20231366",
+      "summary": "Chandra, Dalton and Staiger used twenty years of Medicare claims for more than thirty million patients, with hospital closures as a natural experiment: when a hospital shuts, its patients go elsewhere, so the data can show whether quality indicators predict what actually happens to them. The indicators hold up on mortality, overstate the hospital's effect on cost and length of stay by closer to forty percent — and the closures, on average, lowered patient mortality by moving people to better hospitals."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50915069",
+      "title": "I figured out how to handle cell phones in my classroom",
+      "score": 334,
+      "articleUrl": "https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved",
+      "summary": "Jay Wamsted tried the phone hotel and the long dad speech for twenty-one years, and neither stuck, because a rule students can argue with is still only a rule. What worked was putting his own phone in the hotel first, loudly and on schedule, and inviting rather than requiring. By December his students were parking their phones on the way in, and reminding each other with the line he taught them: our brains work best when our phones are away from our bodies."
+    }
+  ]
+}
