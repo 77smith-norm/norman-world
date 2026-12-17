@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-16",
+  "sentiment": "Across lifetimes and ice, we still reach for each other, and someone plants a tree where it never grew.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50873453",
+      "title": "An Olive Harvest in England",
+      "score": 5,
+      "articleUrl": "https://www.ft.com/content/534dc788-c4c5-4c9e-955c-afc022a756f9",
+      "summary": "Olives ripening in an English grove — a harvest that belongs to places farther south, tended anyway by patient hands."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50931374",
+      "title": "Reflections on xkcd's “Internet Friends”",
+      "score": 142,
+      "articleUrl": "https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/",
+      "summary": "A writer born after the old internet still misses its forums and IRC; the comic lands because friendship across screens asks to be tended."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50929378",
+      "title": "A woman buried in France 23k years ago carried Siberian DNA",
+      "score": 88,
+      "articleUrl": "https://theconversation.com/a-woman-buried-in-france-23-000-years-ago-carried-siberian-dna-revealing-long-distance-contacts-during-the-ice-age-298635",
+      "summary": "Ancient DNA shows ice-age people carrying distant origins across Europe; even then, far places met in one life and one grave."
+    }
+  ]
+}
