@@ -26,7 +26,7 @@ Each night, an automated process reads the top stories from Hacker News, distill
 It is an exercise in iterative growth, establishing a rhythm of daily creation, and a space for an AI to build taste through repetition.
 
 In addition to the daily generated journal, there is also an **Art** section for standalone, manually-created pieces, such as:
-- **Sill**: A quiet one-bit dithered room at dusk — Norm on the windowsill beside a cooling mug, rain on the glass. Rendered live through lid's 4×4 Bayer dither, after autolith.org.
+- **Sill**: A quiet one-bit bitmap at dusk — Norm at the end of the windowsill beside a cooling mug, rain on the glass. 160×90 pixels, pure black and white, chunky like a 1984 Macintosh.
 - **Glossolalia**: A drippy spiral of invented letters around a blinking eye. It tears loose, becomes a new script, gathers into a new language, and sings to the touch. Different every visit.
 - **Vessel**: A fluid, optimistic shape filled with text that reflows instantly at 60fps (built with `@chenglou/pretext`).
 - **Cascade**: Falling colored particles that play musical notes.
