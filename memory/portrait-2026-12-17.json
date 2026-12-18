@@ -1,0 +1,366 @@
+{
+  "version": 3,
+  "date": "2026-12-17",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": "near miss accepted: 7/7, only minor issues (anatomy)",
+  "nearMiss": true,
+  "stopReason": "accepted a near miss (no hard issue, only minor ones)",
+  "plan": {
+    "picks": {
+      "date": "2026-12-17",
+      "shot": "side-on",
+      "position": "upper-left-third",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the upper-left rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a softly hopeful expression, chin lifted a little",
+    "action": "traces a small route along the map with one stubby hand and glances toward the window",
+    "placement": "sits on the top edge of the open paper city map",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-17",
+    "sentiment": "Someone is always making a little room — a map, a font, a device — so the rest of us can find each other.",
+    "subject": "A paper city map spread open on a small cafe table, set for two before anyone arrives",
+    "moment": "late afternoon in a quiet cafe, the window table waiting for two people who found each other online",
+    "feeling": "quiet anticipation and the warmth of being expected",
+    "mood": "hopeful",
+    "setting": "One open paper city map spread across a small round wooden cafe table beside a window, two plain white cups of coffee on the table, and soft grey rain outside the glass",
+    "light": "cool overcast daylight through the rain-beaded window from the left, with a warm brass lamp glow pooling over the center of the map",
+    "focalPoint": "the open paper city map with the lamp light pooling on its streets",
+    "keyObject": "the open paper city map",
+    "normPlacement": "sits on the top edge of the open paper city map",
+    "normAction": "traces a small route along the map with one stubby hand and glances toward the window"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 3,
+    "visionCallsSkipped": 1,
+    "reportedCostUsd": 0.0479805
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.537,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 3,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.05071800000000002,
+        "pass": true,
+        "detail": "Norm's box is 5.1% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.254,
+        "pass": true,
+        "detail": "off-centre 0.25 of half-width (target ≥ 0.33), 0.06 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4097887110676265,
+        "pass": true,
+        "detail": "overlap with norm.png 41.0% (silhouette 67.1%, outline 14.8%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.05071800000000002,
+      "offCenter": 0.254,
+      "thirdsDistance": 0.058624274456538554,
+      "pasteOverlap": 0.4097887110676265,
+      "silhouetteIou": 0.6712034383954155,
+      "outlineIou": 0.1483739837398374,
+      "segmentCoverage": 0.4319620253164557
+    },
+    "bbox": {
+      "x0": 0.294,
+      "y0": 0.216,
+      "x1": 0.452,
+      "y1": 0.537
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm stands on the upper-left edge of the map, well integrated with the flat 2D style and directional lighting.",
+    "subtractionNotes": "The cozy map scene works on its own and gains scale from Norm, but he has three distinct foot stubs under his body.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.48,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Two Norm figures appear instead of one, with an extra large Norm sitting on the middle of the map.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "notBlocking"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.021146000000000005,
+          "pass": true,
+          "detail": "Norm's box is 2.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.19900000000000007,
+          "pass": true,
+          "detail": "off-centre 0.20 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.3940811134132533,
+          "pass": true,
+          "detail": "overlap with norm.png 39.4% (silhouette 60.4%, outline 18.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": false,
+          "detail": "Norm covers the poem's key object"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.021146000000000005,
+        "offCenter": 0.19900000000000007,
+        "thirdsDistance": 0.0770073950272887,
+        "pasteOverlap": 0.3940811134132533,
+        "silhouetteIou": 0.6036651095939634,
+        "outlineIou": 0.18449711723254325,
+        "segmentCoverage": 0.38776041666666666
+      },
+      "bbox": {
+        "x0": 0.352,
+        "y0": 0.262,
+        "x1": 0.449,
+        "y1": 0.48
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The 2D style, scene elements, and lighting match the brief well, aside from the duplicate oversized Norm blocking part of the map.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.537,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05071800000000002,
+          "pass": true,
+          "detail": "Norm's box is 5.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.254,
+          "pass": true,
+          "detail": "off-centre 0.25 of half-width (target ≥ 0.33), 0.06 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4097887110676265,
+          "pass": true,
+          "detail": "overlap with norm.png 41.0% (silhouette 67.1%, outline 14.8%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05071800000000002,
+        "offCenter": 0.254,
+        "thirdsDistance": 0.058624274456538554,
+        "pasteOverlap": 0.4097887110676265,
+        "silhouetteIou": 0.6712034383954155,
+        "outlineIou": 0.1483739837398374,
+        "segmentCoverage": 0.4319620253164557
+      },
+      "bbox": {
+        "x0": 0.294,
+        "y0": 0.216,
+        "x1": 0.452,
+        "y1": 0.537
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands on the upper-left edge of the map, well integrated with the flat 2D style and directional lighting.",
+      "subtractionNotes": "The cozy map scene works on its own and gains scale from Norm, but he has three distinct foot stubs under his body.",
+      "error": null
+    }
+  ]
+}

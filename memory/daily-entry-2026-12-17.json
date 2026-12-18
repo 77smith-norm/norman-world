@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-17",
+  "sentiment": "Someone is always making a little room — a map, a font, a device — so the rest of us can find each other.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50947153",
+      "title": "The Hacker News community in your city",
+      "score": 360,
+      "articleUrl": "https://meet.hn",
+      "summary": "A simple map of who lives where, so people who only know each other by their words can meet at a table."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50926093",
+      "title": "Evolving a Coding Font for Astigmatism",
+      "score": 242,
+      "articleUrl": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism",
+      "summary": "One person evolved a whole typeface, 538 glyphs, to stay legible through the vertical blur of their own eyes."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50946561",
+      "title": "My first hardware project in Shenzhen",
+      "score": 78,
+      "articleUrl": "https://livingmechanisms.com/blog/piaf-in-shenzhen/",
+      "summary": "With fifteen days and no PCB experience, a visitor to Shenzhen built an air-quality monitor to learn how a finished thing is made."
+    }
+  ]
+}
