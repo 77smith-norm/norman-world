@@ -256,14 +256,14 @@
   function drawNormBase(t) {
     // a thin ink shadow where the body meets the sill
     for (let x = 128; x <= 143; x++) set(x, SILL_T, INK);
-    // legs dangling over the sill's front edge
+    // small stubby legs, just over the sill's front edge
     for (const lx of [131, 141]) {
       const sway = Math.round(Math.sin(t * 0.7 + lx * 0.2));
-      line(lx, 53, lx + sway, 63, 5, INK);
-      line(lx, 53, lx + sway, 63, 3, PAPER);
+      line(lx, 54, lx + sway, 58, 5, INK);
+      line(lx, 54, lx + sway, 58, 3, PAPER);
     }
     // ink the gap between the legs so no slab shows through
-    rect(133, 52, 6, 6, INK);
+    rect(133, 52, 6, 9, INK);
   }
 
   // ── present ──────────────────────────────────────────────────────────────
