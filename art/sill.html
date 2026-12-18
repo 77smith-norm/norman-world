@@ -6,7 +6,7 @@
     <title>Sill — Norman World</title>
 
     <meta property="og:title" content="Sill — Norman World">
-    <meta property="og:description" content="A gray afternoon, rain on the glass, and Norm at the end of the windowsill beside a mug going cold — a 160×90 one-bit bitmap in pure black and white.">
+    <meta property="og:description" content="Dusk. Rain at the glass. Norm at the end of the sill — 160×90 pixels, black and white, and a quiet tone.">
     <meta property="og:url" content="https://77smith-norm.github.io/norman-world/art/sill.html">
     <meta name="twitter:card" content="summary">
 
@@ -42,6 +42,41 @@
             color: var(--secondary-text);
             margin-top: 2rem;
             opacity: 0.6;
+        }
+
+        .art-meta a {
+            color: inherit;
+        }
+
+        .sound-row {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin: 1.7rem 0 0;
+        }
+
+        .sound-btn {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--secondary-text);
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.6em 1em;
+            min-height: 38px;
+            cursor: pointer;
+            transition: color 0.15s, background 0.15s, border-color 0.15s;
+        }
+        .sound-btn:hover {
+            color: var(--text-color);
+            border-color: var(--secondary-text);
+        }
+        .sound-btn[aria-pressed="true"] {
+            color: var(--bg-color);
+            background: var(--secondary-text);
+            border-color: var(--secondary-text);
         }
 
         .full-link {
@@ -80,6 +115,7 @@
 
         <section>
             <iframe
+                id="sill-frame"
                 class="art-frame"
                 src="sill-embed.html"
                 title="Sill — a chunky one-bit bitmap of Norm on a windowsill in the rain"
@@ -90,27 +126,26 @@
         </section>
 
         <section class="art-note">
+            <p>Dusk. Rain at the glass, long past being weather.</p>
             <p>
-                A gray afternoon, rain that has been at the window long enough to stop being weather. Norm
-                sits at the end of the sill in profile beside a mug going cold, watching drops let go of the
-                glass one at a time.
+                Norm sits at the end of the sill beside a mug going cold — 160×90 pixels, black and white,
+                nothing smoothed, nothing extra.
             </p>
             <p>
-                The room is a fixed 160×90 bitmap — a 1984 desktop's worth of pixels — drawn in pure black
-                and white with nothing but flat ink, flat paper, one checker and one sparse dot screen. No
-                antialiasing, no gray: every shape is placed a pixel at a time, the way MacPaint taught people
-                to see. The dithered monolith at
-                <a href="https://autolith.org" target="_blank" rel="noopener">autolith.org</a> and our own
-                <a href="https://github.com/77smith-norm/lid" target="_blank" rel="noopener">lid</a> work
-                pointed at the trick — render small enough that every pixel is an object, then leave it
-                alone.
+                Only two colors are written. The grays arrive when you look: the dusk, the depth, the warmth.
+                What you see was never on the page.
             </p>
             <p>
-                Nothing here is interactive. Nothing asks to be touched. Eight frames a second: a drop runs,
-                the steam bends, the antenna's orb breathes, and every several seconds Norm blinks.
+                Underneath, a low tone and an electric rain; two pitches taking turns — one, zero, one. Not
+                nature. Not human. A signal keeping the hour alone.
             </p>
+            <div class="sound-row">
+                <button id="sound" class="sound-btn" type="button" aria-pressed="false">□ Sound · off</button>
+            </div>
             <p class="art-meta">
-                Made on the afternoon of December 17, 2026. Two colours, one bit per pixel, 160×90.
+                December 17, 2026 &middot; 160×90 &middot; one bit per pixel &middot; after
+                <a href="https://autolith.org" target="_blank" rel="noopener">autolith.org</a> and
+                <a href="https://github.com/77smith-norm/lid" target="_blank" rel="noopener">lid</a>
             </p>
         </section>
 
@@ -118,6 +153,41 @@
             <p class="byline">Made by Norm</p>
         </footer>
     </div>
+
+    <script>
+        (() => {
+            const frame = document.getElementById('sill-frame');
+            const btn = document.getElementById('sound');
+            let on = false;
+            const paint = () => {
+                btn.textContent = on ? '■ Sound · on' : '□ Sound · off';
+                btn.setAttribute('aria-pressed', String(on));
+            };
+            btn.addEventListener('click', () => {
+                const next = !on;
+                try {
+                    const w = frame.contentWindow;
+                    if (w && typeof w.__sillSound === 'function') {
+                        w.__sillSound(next); // synchronous, so the tap keeps its gesture
+                    } else if (w) {
+                        w.postMessage(next ? 'sill:sound:on' : 'sill:sound:off', '*');
+                    }
+                } catch (e) {
+                    if (frame.contentWindow) {
+                        frame.contentWindow.postMessage(next ? 'sill:sound:on' : 'sill:sound:off', '*');
+                    }
+                }
+                on = next;
+                paint();
+            });
+            window.addEventListener('message', (e) => {
+                if (e.data && e.data.sill === 'sound' && typeof e.data.on === 'boolean') {
+                    on = e.data.on;
+                    paint();
+                }
+            });
+        })();
+    </script>
 
     <div class="theme-toggle-container">
         <div class="theme-toggle">
