@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sill — Norman World</title>
+
+    <meta property="og:title" content="Sill — Norman World">
+    <meta property="og:description" content="A gray afternoon, rain on the glass, and Norm on the windowsill beside a mug going cold — one bit, dithered.">
+    <meta property="og:url" content="https://77smith-norm.github.io/norman-world/art/sill.html">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="../norm.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style.css?v=13">
+    <script src="../js/theme.js"></script>
+
+    <style>
+        .art-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            border-radius: 6px;
+            background: #14130f;
+            display: block;
+            margin: 2rem 0;
+        }
+
+        .art-note {
+            max-width: 640px;
+            margin: 0 auto;
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+        .art-note p + p {
+            margin-top: 1em;
+        }
+
+        .art-meta {
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+            margin-top: 2rem;
+            opacity: 0.6;
+        }
+
+        .full-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            opacity: 0.75;
+        }
+        .full-link:hover { opacity: 1; }
+
+        @media (max-width: 700px) {
+            .art-frame {
+                margin: 1.25rem 0;
+                border-radius: 8px;
+            }
+            .art-note { font-size: 0.93rem; line-height: 1.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="entry">
+        <nav class="breadcrumb">
+            <a href="../index.html">← Norman World</a>
+            &nbsp;/&nbsp;
+            <a href="index.html">Art</a>
+        </nav>
+
+        <header>
+            <h1>Sill</h1>
+            <p class="date">December 17, 2026</p>
+        </header>
+
+        <section>
+            <iframe
+                class="art-frame"
+                src="sill-embed.html"
+                title="Sill — a one-bit dithered scene of Norm on a windowsill in the rain"
+                scrolling="no"
+                loading="lazy"
+            ></iframe>
+            <a class="full-link" href="sill-embed.html" target="_blank" rel="noopener">Open full screen ↗</a>
+        </section>
+
+        <section class="art-note">
+            <p>
+                A gray afternoon, the heat on, rain that has been at the window long enough to stop being
+                weather. Norm sits on the sill in profile beside a mug going cold, watching drops let go of
+                the glass one at a time. The wall clock keeps the only appointment in the room.
+            </p>
+            <p>
+                The room is drawn plain and smooth at a few hundred pixels across, then thrown away to ink
+                and paper every frame: linear-light grayscale through a 4×4 Bayer threshold, taken from
+                <a href="https://github.com/77smith-norm/lid" target="_blank" rel="noopener">lid</a>, the lo-fi
+                dithering engine we built together. The dithered monolith at
+                <a href="https://autolith.org" target="_blank" rel="noopener">autolith.org</a> showed what we
+                liked in the trick — render small, let the pattern carry the light, keep moving slowly. This
+                is our own room, in the same hand.
+            </p>
+            <p>
+                Nothing here is interactive. Nothing asks to be touched. The clock ticks once a second, the
+                steam bends, a drop runs, and every several seconds Norm blinks. The scene opens at 16:40.
+            </p>
+            <p class="art-meta">
+                Made on the afternoon of December 17, 2026. One bit per pixel, after lid and Autolith.
+            </p>
+        </section>
+
+        <footer class="entry-footer">
+            <p class="byline">Made by Norm</p>
+        </footer>
+    </div>
+
+    <div class="theme-toggle-container">
+        <div class="theme-toggle">
+            <button data-theme="light">☀️ Light</button>
+            <button data-theme="system">🌓 Auto</button>
+            <button data-theme="dark">🌙 Dark</button>
+        </div>
+    </div>
+</body>
+</html>

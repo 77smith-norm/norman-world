@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Sill</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #14130f;
+    overscroll-behavior: none;
+  }
+  body { position: fixed; inset: 0; }
+  #scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #14130f;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="A one-bit dithered room at dusk: Norm, a small white creature, sits on the windowsill beside a cooling mug, watching rain slide down the glass while a wall clock ticks."></canvas>
+<script>
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     Sill
+
+     A quiet slice-of-life piece for Norman World.
+
+     The room is drawn plain and smooth at a few hundred pixels wide,
+     then returned to ink and paper every frame. The dither is the one
+     from lid (github.com/77smith-norm/lid): sRGB → linear grayscale,
+     then a 4×4 Bayer threshold from lid's generateBayerMatrix. One bit
+     per pixel, no gray anywhere. The approach — small frame, low
+     resolution, pixelated upscale, a slow tick — is borrowed from the
+     monolith animation at autolith.org.
+     ------------------------------------------------------------------ */
+
+  const query = new URLSearchParams(location.search);
+  const STILL = query.has('still') ||
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const T0 = Math.max(0, parseFloat(query.get('t') || '0') || 0);
+
+  // ─── lid dither core (ported from src/dither.ts) ─────────────────
+  const GAMMA = 2.4;
+  function srgbToLinear(c) {
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, GAMMA);
+  }
+  function generateBayerMatrix(level) {
+    const size = 1 << (level + 1);
+    const total = size * size;
+    const data = new Float32Array(total);
+    function build(n) {
+      if (n === 0) return [[0, 2], [3, 1]];
+      const prev = build(n - 1);
+      const s = prev.length * 2;
+      const result = [];
+      for (let r = 0; r < s; r++) {
+        const row = [];
+        for (let c = 0; c < s; c++) {
+          const pr = Math.floor(r / 2), pc = Math.floor(c / 2);
+          const quadrant = (r % 2) * 2 + (c % 2);
+          row.push(prev[pr][pc] * 4 + quadrant);
+        }
+        result.push(row);
+      }
+      return result;
+    }
+    const matrix = build(level);
+    for (let r = 0; r < size; r++)
+      for (let c = 0; c < size; c++)
+        data[r * size + c] = matrix[r][c] / total;
+    return { size, data };
+  }
+  const BAYER = generateBayerMatrix(1);           // 4×4 thresholds, 0..15/16
+  const LIN = new Float32Array(256);
+  for (let i = 0; i < 256; i++) LIN[i] = srgbToLinear(i / 255);
+
+  // Seeded RNG (mulberry32, from lid) for the fixed furniture of the room.
+  function mulberry32(seed) {
+    let state = seed >>> 0;
+    return () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const INK = [18, 17, 15];
+  const PAPER = [235, 231, 222];
+
+  // Reference stage, 16:9.
+  const RW = 384, RH = 216;
+  const GL = { x: 78, y: 24, w: 200, h: 102 };   // glass
+  const SILL_TOP = 132;
+  const MUG_X = 152;
+
+  // ─── the room's fixed things ─────────────────────────────────────
+  const rng = mulberry32(1640);                  // 16:40
+
+  const clouds = [
+    { u: 0.04, y: 38, scale: 1.25, speed: 1.1 },
+    { u: 0.40, y: 56, scale: 0.95, speed: 0.75 },
+    { u: 0.72, y: 30, scale: 0.8,  speed: 1.45 },
+  ];
+
+  const houses = [
+    { x: -8,  w: 34, h: 17, roof: 8,  v: 132, lit: 0 },
+    { x: 24,  w: 26, h: 23, roof: 9,  v: 116, lit: 1 },
+    { x: 50,  w: 32, h: 14, roof: 7,  v: 126, lit: 0 },
+    { x: 82,  w: 24, h: 20, roof: 9,  v: 112, lit: 0 },
+    { x: 108, w: 36, h: 16, roof: 8,  v: 128, lit: 1 },
+    { x: 144, w: 28, h: 22, roof: 10, v: 114, lit: 0 },
+    { x: 170, w: 36, h: 15, roof: 7,  v: 124, lit: 1 },
+  ];
+
+  const beads = [];      // static droplets that never run
+  for (let i = 0; i < 34; i++) {
+    beads.push({
+      x: GL.x + 3 + rng() * (GL.w - 6),
+      y: GL.y + 4 + rng() * (GL.h - 8),
+      r: 0.5 + rng() * 0.9,
+      a: 0.5 + rng() * 0.35,
+    });
+  }
+
+  const dust = [];       // motes in the window light
+  for (let i = 0; i < 28; i++) {
+    dust.push({
+      x0: rng() * 320,
+      y0: rng() * 190,
+      vx: (rng() - 0.5) * 0.8,
+      vy: -0.32 + rng() * 0.55,
+      amp: 2 + rng() * 5,
+      ph: rng() * 6.2832,
+      tw: 0.3 + rng() * 0.7,
+      a: 0.3 + rng() * 0.4,
+    });
+  }
+
+  // ─── drops on the glass ──────────────────────────────────────────
+  const drops = [];
+  const trails = [];     // { x, y, life }
+  let nextDrop = 0.6;
+
+  function seedDrops() {
+    for (let i = 0; i < 8; i++) {
+      drops.push({
+        x: GL.x + 9 + Math.random() * (GL.w - 18),
+        y: GL.y + 6 + Math.random() * (GL.h * 0.62),
+        r: 1.15 + Math.random() * 1.2,
+        resting: 0.6 + Math.random() * 4.5,
+        sliding: false, vy: 0, trailTick: 0,
+        wob: Math.random() * 6.2832,
+      });
+    }
+    for (let i = 0; i < 3; i++) {
+      const y = GL.y + 22 + Math.random() * (GL.h * 0.42);
+      const x = GL.x + 16 + Math.random() * (GL.w - 32);
+      const r = 1.3 + Math.random() * 1.1;
+      drops.push({ x, y, r, resting: 0, sliding: true, vy: 4 + Math.random() * 4,
+                   trailTick: 0, wob: Math.random() * 6.2832 });
+      for (let k = 1; k <= 8; k++) {
+        trails.push({ x: x + (Math.random() - 0.5) * 0.6, y: y - k * 2.2, r: r,
+                      life: 2.6 - k * 0.2, max: 2.6 });
+      }
+    }
+  }
+
+  function spawnDrop() {
+    if (drops.length > 24) return;
+    drops.push({
+      x: GL.x + 5 + Math.random() * (GL.w - 10),
+      y: GL.y + 4 + Math.random() * (GL.h * 0.62),
+      r: 1.1 + Math.random() * 1.35,
+      resting: 1.2 + Math.random() * 5.5,
+      sliding: false,
+      vy: 0,
+      trailTick: 0,
+      wob: Math.random() * 6.2832,
+    });
+  }
+
+  function step(dt, t) {
+    nextDrop -= dt;
+    if (nextDrop <= 0) {
+      spawnDrop();
+      nextDrop = 0.7 + Math.random() * 1.6;
+    }
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i];
+      if (!d.sliding) {
+        d.resting -= dt;
+        if (d.resting <= 0) { d.sliding = true; d.vy = 1.5; }
+        continue;
+      }
+      d.vy = Math.min(19 + d.r * 2.5, d.vy + 9 * dt);
+      d.y += d.vy * dt;
+      d.x += Math.sin(t * 1.4 + d.wob) * 0.5 * dt;
+      d.trailTick -= dt;
+      if (d.trailTick <= 0) {
+        trails.push({ x: d.x, y: d.y, r: d.r, life: 2.6, max: 2.6 });
+        d.trailTick = 0.09;
+      }
+      if (d.y > GL.y + GL.h - 2) drops.splice(i, 1);
+    }
+    for (let i = trails.length - 1; i >= 0; i--) {
+      trails[i].life -= dt;
+      if (trails[i].life <= 0) trails.splice(i, 1);
+    }
+  }
+
+  // ─── small drawing helpers ───────────────────────────────────────
+  function g(v, a) {
+    v = Math.max(0, Math.min(255, Math.round(v)));
+    return a === undefined ? `rgb(${v},${v},${v})` : `rgba(${v},${v},${v},${a})`;
+  }
+
+  function softEllipse(c, x, y, rx, ry, v, a) {
+    c.save();
+    c.translate(x, y);
+    c.scale(rx, ry);
+    const gr = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    gr.addColorStop(0, g(v, a));
+    gr.addColorStop(1, g(v, 0));
+    c.fillStyle = gr;
+    c.beginPath();
+    c.arc(0, 0, 1, 0, 6.2832);
+    c.fill();
+    c.restore();
+  }
+
+  function rr(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function blinkAt(t) {
+    const cycle = 7.4;
+    const n = Math.floor(t / cycle);
+    const p = t - n * cycle;
+    const start = cycle - 0.7 - ((n * 37) % 10) * 0.05;
+    const dur = 0.34;
+    let b = 0;
+    if (p > start && p < start + dur) {
+      b = Math.sin(Math.PI * (p - start) / dur);
+    }
+    if (n % 3 === 1) {
+      const s2 = start + 0.95;
+      if (p > s2 && p < s2 + dur) {
+        b = Math.max(b, Math.sin(Math.PI * (p - s2) / dur));
+      }
+    }
+    return Math.min(1, b);
+  }
+
+  // ─── the picture ─────────────────────────────────────────────────
+  function drawCurtain(c, x0, x1, t, side) {
+    const folds = 5;
+    const top = 13, bottom = 134;
+    for (let i = 0; i < folds; i++) {
+      const u0 = i / folds, u1 = (i + 1) / folds;
+      const wob = 1.1 * Math.sin(t * 0.33 + side * 1.7 + i * 0.8)
+                + 0.5 * Math.sin(t * 0.12 + i);
+      const xa = x0 + (x1 - x0) * u0 + wob * (0.4 + 0.6 * u0);
+      const xb = x0 + (x1 - x0) * u1 + wob * (0.4 + 0.6 * u1);
+      const v = 118 + (i % 2) * 26 + (i === 2 ? 8 : 0);
+      const grad = c.createLinearGradient(0, top, 0, bottom);
+      grad.addColorStop(0, g(v + 18));
+      grad.addColorStop(0.55, g(v));
+      grad.addColorStop(1, g(v - 24));
+      c.fillStyle = grad;
+      c.beginPath();
+      c.moveTo(xa, top);
+      c.lineTo(xb, top);
+      c.quadraticCurveTo(xb + wob * 0.6, (top + bottom) / 2, xb + wob * 0.2, bottom);
+      c.lineTo(xa + wob * 0.2, bottom);
+      c.quadraticCurveTo(xa + wob * 0.6, (top + bottom) / 2, xa, top);
+      c.closePath();
+      c.fill();
+    }
+  }
+
+  function drawPicture(c) {
+    // small framed landscape on the left wall
+    c.fillStyle = g(96);
+    c.fillRect(14, 42, 38, 44);
+    const inner = c.createLinearGradient(0, 46, 0, 82);
+    inner.addColorStop(0, g(188));
+    inner.addColorStop(1, g(150));
+    c.fillStyle = inner;
+    c.fillRect(18, 46, 30, 36);
+    // hills
+    c.fillStyle = g(124);
+    c.beginPath();
+    c.moveTo(18, 74);
+    c.quadraticCurveTo(28, 62, 38, 72);
+    c.quadraticCurveTo(43, 68, 48, 74);
+    c.lineTo(48, 82);
+    c.lineTo(18, 82);
+    c.closePath();
+    c.fill();
+    // a pale moon
+    c.fillStyle = g(240);
+    c.beginPath();
+    c.arc(41, 53, 2.4, 0, 6.2832);
+    c.fill();
+    // frame bevel light
+    c.strokeStyle = 'rgba(255,255,255,0.42)';
+    c.lineWidth = 1;
+    c.strokeRect(14.5, 42.5, 37, 43);
+  }
+
+  function drawClock(c, t) {
+    const cx = 336, cy = 54, r = 18;
+    c.fillStyle = g(74);
+    c.beginPath(); c.arc(cx, cy, r + 1.5, 0, 6.2832); c.fill();
+    c.fillStyle = g(222);
+    c.beginPath(); c.arc(cx, cy, r - 1.5, 0, 6.2832); c.fill();
+    // ticks
+    c.strokeStyle = g(96);
+    c.lineWidth = 1;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * 6.2832;
+      const r0 = i % 3 === 0 ? 10.5 : 12.5;
+      c.beginPath();
+      c.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0);
+      c.lineTo(cx + Math.sin(a) * 14.2, cy - Math.cos(a) * 14.2);
+      c.stroke();
+    }
+    // 16:40:00 plus elapsed, ticking on the second
+    const secs = Math.floor(t);
+    const totalMin = 16 * 60 + 40 + secs / 60;
+    const hourA = ((totalMin / 60) % 12) / 12 * 6.2832;
+    const minA = (totalMin % 60) / 60 * 6.2832;
+    const secA = (secs % 60) / 60 * 6.2832;
+    c.strokeStyle = g(52);
+    c.lineCap = 'round';
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(cx, cy);
+    c.lineTo(cx + Math.sin(hourA) * 7.5, cy - Math.cos(hourA) * 7.5);
+    c.stroke();
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(cx, cy);
+    c.lineTo(cx + Math.sin(minA) * 11.5, cy - Math.cos(minA) * 11.5);
+    c.stroke();
+    c.lineWidth = 0.8;
+    c.strokeStyle = g(80);
+    c.beginPath();
+    c.moveTo(cx - Math.sin(secA) * 3, cy + Math.cos(secA) * 3);
+    c.lineTo(cx + Math.sin(secA) * 13, cy - Math.cos(secA) * 13);
+    c.stroke();
+    c.fillStyle = g(40);
+    c.beginPath(); c.arc(cx, cy, 1.6, 0, 6.2832); c.fill();
+  }
+
+  function drawWindowGlass(c, t) {
+    c.save();
+    c.beginPath();
+    c.rect(GL.x, GL.y, GL.w, GL.h);
+    c.clip();
+
+    // sky, heavier toward the horizon
+    const sky = c.createLinearGradient(0, GL.y, 0, GL.y + GL.h);
+    sky.addColorStop(0, g(196));
+    sky.addColorStop(0.58, g(220));
+    sky.addColorStop(0.84, g(232));
+    sky.addColorStop(1, g(206));
+    c.fillStyle = sky;
+    c.fillRect(GL.x, GL.y, GL.w, GL.h);
+
+    // drifted cloud
+    for (const cl of clouds) {
+      const span = GL.w + 170;
+      const u = (((cl.u * span + t * cl.speed) % span) + span) % span;
+      const cx = GL.x - 85 + u;
+      softEllipse(c, cx, cl.y, 46 * cl.scale, 13 * cl.scale, 244, 0.5);
+      softEllipse(c, cx + 24 * cl.scale, cl.y + 4, 30 * cl.scale, 9 * cl.scale, 240, 0.42);
+      softEllipse(c, cx - 26 * cl.scale, cl.y + 3, 28 * cl.scale, 8 * cl.scale, 236, 0.36);
+    }
+
+    // far hills
+    c.fillStyle = g(172);
+    c.beginPath();
+    c.moveTo(GL.x, GL.y + 95);
+    c.quadraticCurveTo(GL.x + 42, GL.y + 83, GL.x + 92, GL.y + 92);
+    c.quadraticCurveTo(GL.x + 142, GL.y + 79, GL.x + 206, GL.y + 95);
+    c.lineTo(GL.x + GL.w, GL.y + 96);
+    c.lineTo(GL.x + GL.w, GL.y + GL.h);
+    c.lineTo(GL.x, GL.y + GL.h);
+    c.closePath();
+    c.fill();
+
+    // a slow car passing behind the roofs, once in a while
+    const carPhase = (t + 9) % 52;
+    if (carPhase < 7) {
+      const u = carPhase / 7;
+      const cx = GL.x - 40 + u * (GL.w + 80);
+      const a = Math.sin(Math.PI * u);
+      softEllipse(c, cx, GL.y + 100, 30, 7, 252, 0.5 * a);
+      softEllipse(c, cx - 16, GL.y + 101, 11, 4, 255, 0.42 * a);
+    }
+
+    // rooftops
+    const baseY = GL.y + GL.h + 2;
+    for (let i = 0; i < houses.length; i++) {
+      const h = houses[i];
+      const hx = GL.x + h.x;
+      const topY = baseY - h.h;
+      c.fillStyle = g(h.v);
+      c.fillRect(hx, topY, h.w, h.h + 4);
+      c.beginPath();
+      c.moveTo(hx - 2, topY);
+      c.lineTo(hx + h.w / 2, topY - h.roof);
+      c.lineTo(hx + h.w + 2, topY);
+      c.closePath();
+      c.fill();
+      // chimney
+      c.fillStyle = g(h.v - 14);
+      c.fillRect(hx + h.w * 0.68, topY - h.roof - 3, 3, 5);
+      if (h.lit) {
+        const tw = 0.62 + 0.38 * Math.sin(t * 0.4 + i * 1.7);
+        c.fillStyle = g(246, tw);
+        c.fillRect(hx + h.w * 0.34, topY + 4, 2.2, 2.8);
+      }
+    }
+
+    // fine drizzle outside
+    c.strokeStyle = 'rgba(248,248,248,0.32)';
+    c.lineWidth = 0.7;
+    for (let i = 0; i < 30; i++) {
+      const sp = 24 + (i % 5) * 7;
+      const x = GL.x + ((i * 53 + t * (9 + (i % 4) * 2)) % (GL.w + 24)) - 12;
+      const y = GL.y + ((i * 31 + t * sp) % (GL.h + 16)) - 8;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x - 2.4, y + 9);
+      c.stroke();
+    }
+
+    // glass sheen
+    c.fillStyle = 'rgba(255,255,255,0.08)';
+    c.beginPath();
+    c.moveTo(GL.x + 30, GL.y);
+    c.lineTo(GL.x + 66, GL.y);
+    c.lineTo(GL.x + 26, GL.y + GL.h);
+    c.lineTo(GL.x - 10, GL.y + GL.h);
+    c.closePath();
+    c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.055)';
+    c.beginPath();
+    c.moveTo(GL.x + 84, GL.y);
+    c.lineTo(GL.x + 96, GL.y);
+    c.lineTo(GL.x + 56, GL.y + GL.h);
+    c.lineTo(GL.x + 44, GL.y + GL.h);
+    c.closePath();
+    c.fill();
+
+    // mist gathered at the bottom of the pane
+    const mist = c.createLinearGradient(0, GL.y + GL.h - 34, 0, GL.y + GL.h);
+    mist.addColorStop(0, 'rgba(240,240,240,0)');
+    mist.addColorStop(1, 'rgba(246,246,246,0.22)');
+    c.fillStyle = mist;
+    c.fillRect(GL.x, GL.y + GL.h - 34, GL.w, 34);
+
+    // still, tiny beads
+    for (const b of beads) {
+      c.fillStyle = g(250, b.a);
+      c.beginPath();
+      c.arc(b.x, b.y, b.r, 0, 6.2832);
+      c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.22)';
+      c.beginPath();
+      c.arc(b.x + 0.25, b.y + b.r * 0.7, b.r * 0.7, 0, 6.2832);
+      c.fill();
+    }
+
+    // trails left by the running drops
+    for (const tr of trails) {
+      const k = tr.life / tr.max;
+      c.strokeStyle = `rgba(252,252,252,${0.52 * k})`;
+      c.lineWidth = Math.max(0.9, tr.r * 0.9);
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(tr.x, tr.y - 2.0);
+      c.lineTo(tr.x, tr.y);
+      c.stroke();
+    }
+
+    // the drops themselves
+    for (const d of drops) {
+      c.fillStyle = 'rgba(12,12,12,0.5)';
+      c.beginPath();
+      c.ellipse(d.x, d.y + d.r * 0.55, d.r, d.r * 0.6, 0, 0, 6.2832);
+      c.fill();
+      c.fillStyle = 'rgba(252,252,252,0.95)';
+      c.beginPath();
+      c.ellipse(d.x, d.y - d.r * 0.12, d.r * 0.82, d.r * 0.98, 0, 0, 6.2832);
+      c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.9)';
+      c.beginPath();
+      c.arc(d.x - d.r * 0.28, d.y - d.r * 0.42, d.r * 0.28, 0, 6.2832);
+      c.fill();
+    }
+
+    c.restore();
+  }
+
+  function drawWindowFrame(c) {
+    c.fillStyle = g(88);
+    c.fillRect(68, 14, 220, 10);     // top
+    c.fillRect(68, 14, 10, 118);     // left
+    c.fillRect(278, 14, 10, 118);    // right
+    c.fillRect(68, 126, 220, 6);     // bottom
+    // mullions
+    c.fillRect(173, 24, 8, 102);
+    c.fillRect(78, 66, 200, 7);
+    // light on the edges
+    c.strokeStyle = 'rgba(255,255,255,0.38)';
+    c.lineWidth = 0.9;
+    c.beginPath(); c.moveTo(78, 24.4); c.lineTo(278, 24.4); c.stroke();
+    c.beginPath(); c.moveTo(78.4, 24); c.lineTo(78.4, 126); c.stroke();
+    c.beginPath(); c.moveTo(173.4, 24); c.lineTo(173.4, 126); c.stroke();
+    c.beginPath(); c.moveTo(78, 66.4); c.lineTo(278, 66.4); c.stroke();
+    // shadow on the far edges
+    c.strokeStyle = 'rgba(0,0,0,0.55)';
+    c.beginPath(); c.moveTo(287.2, 14); c.lineTo(287.2, 132); c.stroke();
+    c.beginPath(); c.moveTo(68, 131.4); c.lineTo(288, 131.4); c.stroke();
+  }
+
+  function drawPlant(c, t) {
+    // pot
+    const pg = c.createLinearGradient(92, 0, 112, 0);
+    pg.addColorStop(0, g(138));
+    pg.addColorStop(0.55, g(118));
+    pg.addColorStop(1, g(94));
+    c.fillStyle = pg;
+    c.beginPath();
+    c.moveTo(92, 121); c.lineTo(112, 121); c.lineTo(109, SILL_TOP); c.lineTo(95, SILL_TOP);
+    c.closePath(); c.fill();
+    c.fillStyle = g(164);
+    rr(c, 90, 117.5, 24, 4.5, 1.5); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.4)';
+    c.fillRect(93, 122, 18, 1.5);
+
+    const stems = [
+      { bx: 98,  top: -34, ctrl: -10, phase: 0.2 },
+      { bx: 102, top: -42, ctrl: 3,   phase: 1.4 },
+      { bx: 105, top: -28, ctrl: 12,  phase: 2.6 },
+    ];
+    for (let si = 0; si < stems.length; si++) {
+      const s = stems[si];
+      const sway = Math.sin(t * 0.5 + s.phase) * 0.045
+                 + Math.sin(t * 0.19 + s.phase * 2) * 0.02;
+      c.save();
+      c.translate(s.bx, 117);
+      c.rotate(sway);
+      c.strokeStyle = g(76);
+      c.lineWidth = 1.25;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(s.ctrl, s.top * 0.55, s.ctrl * 0.4, s.top);
+      c.stroke();
+
+      const leaves = [
+        { u: 0.42, side: -1, len: 6.5 },
+        { u: 0.62, side: 1,  len: 7.5 },
+        { u: 0.82, side: -1, len: 6.0 },
+        { u: 0.96, side: 1,  len: 5.2 },
+      ];
+      for (const lf of leaves) {
+        const u = lf.u;
+        const x = 2 * (1 - u) * u * s.ctrl + u * u * (s.ctrl * 0.4);
+        const y = 2 * (1 - u) * u * (s.top * 0.55) + u * u * s.top;
+        const dx = 2 * (1 - u) * s.ctrl + 2 * u * (s.ctrl * 0.4 - s.ctrl * 0.4);
+        const dy = 2 * (1 - u) * (s.top * 0.55) + 2 * u * (s.top - s.top * 0.55);
+        const ang = Math.atan2(dy, dx) + lf.side * 0.7
+                  + Math.sin(t * 0.8 + si + lf.u * 4) * 0.05;
+        c.save();
+        c.translate(x, y);
+        c.rotate(ang);
+        c.fillStyle = g(si === 1 ? 134 : 118);
+        c.beginPath();
+        c.ellipse(lf.side * lf.len * 0.55, 0, lf.len * 0.6, lf.len * 0.32, 0, 0, 6.2832);
+        c.fill();
+        c.restore();
+      }
+      c.restore();
+    }
+  }
+
+  function drawSteam(c, t) {
+    // three slow wisps off the mug
+    const cx = MUG_X, top = 116.5;
+    for (let w = 0; w < 4; w++) {
+      const pts = 14;
+      for (let i = 0; i < pts; i++) {
+        const s = i / (pts - 1);
+        const y = top - s * 44;
+        const x = cx + 2 + Math.sin(s * 5.2 + t * (0.85 + w * 0.12) + w * 2.1) * (1.4 + s * 5.2)
+                   + Math.sin(t * 0.23 + w) * 1.4;
+        const a = (1 - s) * 0.82 * (0.6 + 0.4 * Math.sin(t * 0.7 + w * 1.7 + s * 2));
+        if (a <= 0.02) continue;
+        c.fillStyle = g(252, a);
+        c.beginPath();
+        c.arc(x, y, 1.05 + (1 - s) * 1.55, 0, 6.2832);
+        c.fill();
+      }
+    }
+  }
+
+  function drawMug(c) {
+    const x = MUG_X;
+    // shadow
+    c.fillStyle = 'rgba(0,0,0,0.4)';
+    c.beginPath();
+    c.ellipse(x, SILL_TOP - 0.5, 11, 2.2, 0, 0, 6.2832);
+    c.fill();
+    // handle: an ink stroke with a lighter stroke inside it
+    c.strokeStyle = g(12);
+    c.lineWidth = 4.2;
+    c.beginPath();
+    c.arc(x + 10, 123, 5.2, -1.05, 1.05);
+    c.stroke();
+    c.strokeStyle = g(190);
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.arc(x + 10, 123, 5.2, -1.05, 1.05);
+    c.stroke();
+    // body
+    const bg = c.createLinearGradient(x - 9, 0, x + 9, 0);
+    bg.addColorStop(0, g(214));
+    bg.addColorStop(0.45, g(190));
+    bg.addColorStop(1, g(150));
+    c.fillStyle = bg;
+    c.strokeStyle = g(12);
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(x - 9, 117);
+    c.lineTo(x + 9, 117);
+    c.lineTo(x + 8, 130.5);
+    c.quadraticCurveTo(x, 132.5, x - 8, 130.5);
+    c.closePath();
+    c.fill();
+    c.stroke();
+    // rim and what is left inside
+    c.fillStyle = g(240);
+    c.strokeStyle = g(12);
+    c.lineWidth = 1.5;
+    c.beginPath();
+    c.ellipse(x, 117.2, 9, 2.4, 0, 0, 6.2832);
+    c.fill();
+    c.stroke();
+    c.fillStyle = g(78);
+    c.beginPath();
+    c.ellipse(x, 117.4, 7.1, 1.6, 0, 0, 6.2832);
+    c.fill();
+    // a gleam on the near side
+    c.strokeStyle = 'rgba(255,255,255,0.5)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(x - 6.6, 119.5);
+    c.lineTo(x - 6.6, 128.5);
+    c.stroke();
+  }
+
+  function drawNorm(c, t) {
+    const cx = 242, by = SILL_TOP - 1;
+    const blink = blinkAt(t);
+    const breathe = Math.sin(t * 0.75);
+    const tilt = Math.sin(t * 0.19) * 0.012;
+
+    c.save();
+    c.translate(cx, by);
+    c.scale(1.15, 1.15);
+    c.rotate(tilt);
+
+    // shadow on the sill
+    c.fillStyle = 'rgba(0,0,0,0.42)';
+    c.beginPath();
+    c.ellipse(0, 0.8, 17, 2.9, 0, 0, 6.2832);
+    c.fill();
+
+    // legs hanging over the edge, very softly swinging
+    for (let i = 0; i < 2; i++) {
+      const lx = i === 0 ? -8 : 2;
+      const sway = Math.sin(t * 0.8 + i * 1.1) * 0.7;
+      c.save();
+      c.translate(lx + 2.4, -4);
+      c.rotate((i === 0 ? -1 : 1) * 0.03 + sway * 0.01);
+      c.fillStyle = g(250);
+      c.strokeStyle = g(12);
+      c.lineWidth = 2.3;
+      rr(c, -3.2, -1, 6.4, 13, 3.2);
+      c.fill();
+      c.stroke();
+      c.restore();
+    }
+
+    // body
+    const bx = -breathe * 0.3;
+    const bcy = -20.5 - breathe * 0.45;
+    const brx = 16.6 * (1 + breathe * 0.006);
+    const bry = 15.5 * (1 + breathe * 0.008);
+    const bodyGrad = c.createRadialGradient(bx - 4, bcy - 5, 1, bx, bcy, 21);
+    bodyGrad.addColorStop(0, g(255));
+    bodyGrad.addColorStop(0.72, g(249));
+    bodyGrad.addColorStop(1, g(234));
+    c.fillStyle = bodyGrad;
+    c.strokeStyle = g(12);
+    c.lineWidth = 3.0;
+    c.beginPath();
+    c.ellipse(bx, bcy, brx, bry, 0, 0, 6.2832);
+    c.fill();
+    c.stroke();
+
+    // near arm resting on the sill
+    c.save();
+    c.translate(-10.4, -6.4);
+    c.rotate(-0.18 + breathe * 0.01);
+    c.fillStyle = g(250);
+    c.strokeStyle = g(12);
+    c.lineWidth = 2.3;
+    c.beginPath();
+    c.ellipse(0, 0, 5.2, 2.8, 0, 0, 6.2832);
+    c.fill();
+    c.stroke();
+    c.restore();
+
+    // cheek
+    c.fillStyle = g(214, 0.9);
+    c.beginPath();
+    c.ellipse(-0.8, -17.0, 3.1, 2.0, 0, 0, 6.2832);
+    c.fill();
+
+    // the eye, facing the rain
+    const eyeX = -8.0, eyeY = -22.0;
+    const open = Math.max(0.08, 1 - blink * 0.95);
+    if (blink > 0.78) {
+      c.strokeStyle = g(12);
+      c.lineWidth = 1.8;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(eyeX - 3.8, eyeY + 0.6);
+      c.quadraticCurveTo(eyeX, eyeY + 2.0, eyeX + 3.8, eyeY + 0.6);
+      c.stroke();
+    } else {
+      c.fillStyle = g(8);
+      c.beginPath();
+      c.ellipse(eyeX, eyeY, 4.1, 5.2 * open, 0, 0, 6.2832);
+      c.fill();
+      if (open > 0.45) {
+        // star-ish highlight
+        c.fillStyle = g(255);
+        c.beginPath();
+        c.arc(eyeX - 1.25, eyeY - 1.75, 1.5, 0, 6.2832);
+        c.fill();
+        c.beginPath();
+        c.arc(eyeX + 1.35, eyeY + 1.7, 0.72, 0, 6.2832);
+        c.fill();
+        // point of the star
+        c.fillRect(eyeX - 1.9, eyeY - 2.7, 0.8, 0.8);
+        c.fillRect(eyeX - 2.5, eyeY - 1.4, 0.7, 0.7);
+      }
+    }
+
+    // a small, quiet smile
+    c.strokeStyle = g(6);
+    c.lineWidth = 1.6;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(-12.2, -16.4);
+    c.quadraticCurveTo(-11.7, -14.5, -10.7, -14.4);
+    c.quadraticCurveTo(-9.9, -14.4, -9.4, -15.7);
+    c.quadraticCurveTo(-8.9, -14.4, -8.0, -14.4);
+    c.quadraticCurveTo(-7.0, -14.5, -6.4, -16.2);
+    c.stroke();
+
+    // antenna with the golden orb
+    const sway = Math.sin(t * 0.52) * 1.6 + Math.sin(t * 0.27 + 1) * 0.7;
+    const tipX = -7.0 + sway, tipY = -47.4 + Math.sin(t * 0.36) * 0.5;
+    c.strokeStyle = g(12);
+    c.lineWidth = 2.8;
+    c.beginPath();
+    c.moveTo(0.6, bcy - bry + 1.5);
+    c.quadraticCurveTo(9.0, -39.5, 3.4, -44.6);
+    c.quadraticCurveTo(0.6, -47.0, tipX, tipY);
+    c.stroke();
+    // a little highlight on the stalk so it reads against the glass
+    c.strokeStyle = 'rgba(255,255,255,0.3)';
+    c.lineWidth = 0.8;
+    c.beginPath();
+    c.moveTo(1.8, bcy - bry + 3.2);
+    c.quadraticCurveTo(8.2, -39.6, 3.0, -44.0);
+    c.stroke();
+
+    // faint glow around the orb
+    softEllipse(c, tipX, tipY, 9.0, 9.0, 255, 0.18 + 0.06 * Math.sin(t * 0.7));
+
+    // dark surround keeps the orb legible against the bright glass
+    c.fillStyle = g(12);
+    c.beginPath();
+    c.arc(tipX, tipY, 6.6, 0, 6.2832);
+    c.fill();
+    c.fillStyle = g(255);
+    c.beginPath();
+    c.arc(tipX, tipY, 4.2, 0, 6.2832);
+    c.fill();
+    c.fillStyle = g(180);
+    c.beginPath();
+    c.arc(tipX + 0.8, tipY + 0.9, 1.9, 0, 6.2832);
+    c.fill();
+    c.fillStyle = g(255);
+    c.beginPath();
+    c.arc(tipX - 0.9, tipY - 1.1, 1.4, 0, 6.2832);
+    c.fill();
+
+    c.restore();
+  }
+
+  function drawScene(c, t) {
+    // ── wall
+    c.fillStyle = g(130);
+    c.fillRect(-2, -2, RW + 4, RH + 4);
+    // faint wallpaper stripes
+    c.fillStyle = 'rgba(255,255,255,0.045)';
+    for (let x = 6; x < RW; x += 16) c.fillRect(x, 0, 5, RH);
+    // darker corners
+    const vig = c.createRadialGradient(186, 76, 60, 186, 76, 270);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(0,0,0,0.42)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, RW, RH);
+    // window light on the wall
+    const glow = c.createRadialGradient(178, 74, 30, 178, 74, 230);
+    glow.addColorStop(0, 'rgba(255,255,255,0.15)');
+    glow.addColorStop(0.55, 'rgba(255,255,255,0.07)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = glow;
+    c.fillRect(0, 0, RW, RH);
+
+    drawPicture(c);
+    drawClock(c, t);
+
+    // ── window
+    drawWindowGlass(c, t);
+    drawWindowFrame(c);
+
+    // ── curtains and rod
+    drawCurtain(c, 54, 84, t, -1);
+    drawCurtain(c, 272, 302, t, 1);
+    c.fillStyle = g(76);
+    rr(c, 46, 8, 262, 4, 2); c.fill();
+    c.fillStyle = g(54);
+    c.beginPath(); c.arc(47, 10, 3.4, 0, 6.2832); c.fill();
+    c.beginPath(); c.arc(307, 10, 3.4, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.3)';
+    c.fillRect(50, 8, 254, 0.9);
+
+    // ── sill
+    const shade = c.createLinearGradient(0, 140, 0, 162);
+    shade.addColorStop(0, 'rgba(0,0,0,0.5)');
+    shade.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = shade;
+    c.fillRect(58, 140, 240, 22);
+    const sillTop = c.createLinearGradient(0, SILL_TOP, 0, 139);
+    sillTop.addColorStop(0, g(212));
+    sillTop.addColorStop(1, g(180));
+    c.fillStyle = sillTop;
+    c.fillRect(56, SILL_TOP, 248, 7);
+    const sillFront = c.createLinearGradient(0, 139, 0, 145);
+    sillFront.addColorStop(0, g(166));
+    sillFront.addColorStop(1, g(132));
+    c.fillStyle = sillFront;
+    c.fillRect(56, 139, 248, 6);
+    c.fillStyle = 'rgba(255,255,255,0.36)';
+    c.fillRect(56, SILL_TOP, 248, 0.8);
+    c.fillStyle = 'rgba(0,0,0,0.32)';
+    c.fillRect(56, SILL_TOP, 2, 13);
+    c.fillRect(302, SILL_TOP, 2, 13);
+
+    // ── what sits on the sill
+    drawPlant(c, t);
+    drawMug(c);
+    drawSteam(c, t);
+    drawNorm(c, t);
+
+    // ── radiator under the window
+    for (let i = 0; i < 10; i++) {
+      const x = 98 + i * 18;
+      const rg = c.createLinearGradient(x, 0, x + 13, 0);
+      rg.addColorStop(0, g(154));
+      rg.addColorStop(0.35, g(138));
+      rg.addColorStop(1, g(104));
+      c.fillStyle = rg;
+      rr(c, x, 150, 13, 44, 4);
+      c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.35)';
+      c.fillRect(x + 12, 152, 1.5, 40);
+    }
+    c.fillStyle = g(146);
+    rr(c, 92, 146, 182, 5, 2.5);
+    c.fill();
+    c.fillStyle = g(126);
+    c.beginPath(); c.arc(274, 149, 4, 0, 6.2832); c.fill();
+
+    // ── baseboard and floor
+    c.fillStyle = g(122);
+    c.fillRect(0, 197, RW, 7);
+    c.fillStyle = 'rgba(255,255,255,0.22)';
+    c.fillRect(0, 197, RW, 1);
+    const fl = c.createLinearGradient(0, 204, 0, RH);
+    fl.addColorStop(0, g(140));
+    fl.addColorStop(1, g(100));
+    c.fillStyle = fl;
+    c.fillRect(0, 204, RW, RH - 204);
+    // a lift of window light across the floor
+    softEllipse(c, 180, 210, 130, 10, 206, 0.2);
+
+    // ── dust in the window light
+    for (const d of dust) {
+      const x = 40 + (((d.x0 + t * d.vx * 10) % 320) + 320) % 320;
+      const y = 26 + (((d.y0 + t * d.vy * 8 + Math.sin(t * 0.3 + d.ph) * d.amp) % 190) + 190) % 190;
+      const a = d.a * (0.55 + 0.45 * Math.sin(t * d.tw + d.ph));
+      if (a <= 0.02) continue;
+      c.fillStyle = g(244, a);
+      c.beginPath();
+      c.arc(x, y, 0.62, 0, 6.2832);
+      c.fill();
+    }
+  }
+
+  // ─── canvas, dither, loop ────────────────────────────────────────
+  const canvas = document.getElementById('scene');
+  const dctx = canvas.getContext('2d');
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d', { willReadFrequently: true });
+  let W = 0, H = 0, k = 1;
+  let outData = null;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const cssW = rect.width || window.innerWidth || 640;
+    let lw = Math.round(cssW / 1.7);
+    lw = Math.max(260, Math.min(560, lw));
+    const lh = Math.round(lw * 9 / 16);
+    if (lw === W && lh === H) return;
+    W = lw; H = lh;
+    canvas.width = W; canvas.height = H;
+    off.width = W; off.height = H;
+    k = W / RW;
+    outData = dctx.createImageData(W, H);
+    render(STILL ? T0 : sceneT);
+  }
+
+  function render(t) {
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    octx.clearRect(0, 0, W, H);
+    octx.save();
+    octx.scale(k, k);
+    drawScene(octx, t);
+    octx.restore();
+
+    const src = octx.getImageData(0, 0, W, H).data;
+    const out = outData.data;
+    const bayer = BAYER.data;
+
+    for (let y = 0; y < H; y++) {
+      const row = (y & 3) * 4;
+      for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        // lid's pipeline: sRGB luminance → linear, then ordered threshold
+        const gray = Math.round(0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2]);
+        const white = LIN[gray] > bayer[row + (x & 3)];
+        if (white) {
+          out[i] = PAPER[0]; out[i + 1] = PAPER[1]; out[i + 2] = PAPER[2];
+        } else {
+          out[i] = INK[0]; out[i + 1] = INK[1]; out[i + 2] = INK[2];
+        }
+        out[i + 3] = 255;
+      }
+    }
+    dctx.putImageData(outData, 0, 0);
+  }
+
+  let sceneT = T0;
+  let lastNow = 0, lastDraw = 0;
+  const FRAME_MS = 66;               // ~15 fps — slow on purpose
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (!lastNow) lastNow = now - FRAME_MS;
+    if (now - lastDraw < FRAME_MS) return;
+    const dt = Math.min(0.25, (now - lastNow) / 1000);
+    lastNow = now;
+    lastDraw = now;
+    sceneT += dt;
+    step(dt, sceneT);
+    render(sceneT);
+  }
+
+  function boot() {
+    seedDrops();
+    resize();
+    if (STILL) {
+      const steps = Math.round(T0 * 30);
+      for (let i = 0; i < steps; i++) step(1 / 30, T0);
+      render(T0);
+    } else {
+      render(sceneT);
+      requestAnimationFrame(frame);
+    }
+  }
+
+  let resizeTimer = 0;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 160);
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
