@@ -1,0 +1,269 @@
+{
+  "version": 3,
+  "date": "2026-12-18",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-18",
+      "shot": "high-overhead",
+      "position": "left-third-line",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "High view looking down on the scene, so shapes and lines carry the story.",
+    "position": "on the left vertical thirds line, at mid height",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "rests one stubby hand on a low leaf and tilts his head toward the small speaker",
+    "placement": "sits on the rim of the terracotta pot",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-18",
+    "sentiment": "What fills a house is never only furniture: green leaves climbing toward the light, a hum below hearing, a small paw keeping time.",
+    "subject": "A windowsill crowded with houseplants beside a small speaker humming just below hearing",
+    "moment": "late afternoon, the room holding still in low amber light",
+    "feeling": "companioned quiet — the stillness turns out to be full of company",
+    "mood": "quiet",
+    "setting": "One large leafy houseplant in a terracotta pot on a wide wooden windowsill beside one small table speaker with a woven grille, a sunlit window behind them",
+    "light": "warm low afternoon sunlight from the right through the window, amber on the leaves and long soft shadows across the sill",
+    "focalPoint": "the bright cluster of leaves at the heart of the houseplant",
+    "keyObject": "the large leafy houseplant in the terracotta pot",
+    "normPlacement": "sits on the rim of the terracotta pot",
+    "normAction": "rests one stubby hand on a low leaf and tilts his head toward the small speaker"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.046341
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 6,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.665,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.095824,
+        "pass": true,
+        "detail": "Norm's box is 9.6% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.16999999999999993,
+        "pass": false,
+        "detail": "off-centre 0.17 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.40448066193124343,
+        "pass": true,
+        "detail": "overlap with norm.png 40.4% (silhouette 66.2%, outline 14.7%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.095824,
+      "offCenter": 0.16999999999999993,
+      "thirdsDistance": 0.14487772622303113,
+      "pasteOverlap": 0.40448066193124343,
+      "silhouetteIou": 0.6623516720604099,
+      "outlineIou": 0.14660965180207697,
+      "segmentCoverage": 0.4007352941176471
+    },
+    "bbox": {
+      "x0": 0.472,
+      "y0": 0.241,
+      "x1": 0.698,
+      "y1": 0.665
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm stands beside the pot touching a leaf, warmly lit by the window sunlight.",
+    "subtractionNotes": "Norm adds life and visualizes the small paw beside the sunlit plant and speaker, with intact antenna, two feet, a small back bump, and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.665,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.095824,
+          "pass": true,
+          "detail": "Norm's box is 9.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.16999999999999993,
+          "pass": false,
+          "detail": "off-centre 0.17 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.40448066193124343,
+          "pass": true,
+          "detail": "overlap with norm.png 40.4% (silhouette 66.2%, outline 14.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.095824,
+        "offCenter": 0.16999999999999993,
+        "thirdsDistance": 0.14487772622303113,
+        "pasteOverlap": 0.40448066193124343,
+        "silhouetteIou": 0.6623516720604099,
+        "outlineIou": 0.14660965180207697,
+        "segmentCoverage": 0.4007352941176471
+      },
+      "bbox": {
+        "x0": 0.472,
+        "y0": 0.241,
+        "x1": 0.698,
+        "y1": 0.665
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm stands beside the pot touching a leaf, warmly lit by the window sunlight.",
+      "subtractionNotes": "Norm adds life and visualizes the small paw beside the sunlit plant and speaker, with intact antenna, two feet, a small back bump, and a clear cast shadow.",
+      "error": null
+    }
+  ]
+}

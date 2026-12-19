@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-18",
+  "sentiment": "What fills a house is never only furniture: green leaves climbing toward the light, a hum below hearing, a small paw keeping time.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50914222",
+      "title": "1970s Houseplants",
+      "score": 76,
+      "articleUrl": "https://www.goretro.com/2015/09/its-jungle-in-there-invasion-of-1970s.html",
+      "summary": "In the 1970s homes turned into indoor jungles — spider plants and trailing vines crowding every sill, a whole generation deciding a room was not complete without something alive in it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50915620",
+      "title": "Ultrasonic Investigations in Shopping Centres (2024)",
+      "score": 69,
+      "articleUrl": "https://www.windytan.com/2024/06/ultrasonic-investigations-in-shopping.html",
+      "summary": "Above hearing, PA speakers keep calling out to each other at 20 kHz, their pilot tones bending with passing trains and skateboarders in a spectrogram almost nobody sees."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50956647",
+      "title": "Bongo Cat",
+      "score": 286,
+      "articleUrl": "https://bongo.cat/",
+      "summary": "A small white cat taps a bongo on your keyboard, asking nothing, keeping time."
+    }
+  ]
+}
