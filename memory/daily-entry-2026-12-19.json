@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19",
+  "sentiment": "Thirty winters passed in sleep, and the light still returned each morning without her.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50961166",
+      "title": "Woman experienced 'hibernation-like' state in winter for more than 30 years",
+      "score": 333,
+      "articleUrl": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+      "summary": "For more than thirty winters a woman's body has slipped into a hibernation-like sleep — whole seasons passing while the light kept arriving each morning without her."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50967977",
+      "title": "Brilliant computer chip Diné weaving",
+      "score": 166,
+      "articleUrl": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "summary": "A Diné weaver renders the intricate geometry of a computer chip in hand-spun wool, meeting the newest machine with the oldest patience."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50965110",
+      "title": "What code looks like when you're blind",
+      "score": 368,
+      "articleUrl": "https://quin.fyi/posts/what-code-looks-like.html",
+      "summary": "A blind programmer describes reading code in a different register — through sound, structure, and memory rather than sight."
+    }
+  ]
+}

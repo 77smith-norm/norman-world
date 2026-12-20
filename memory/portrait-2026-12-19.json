@@ -1,0 +1,570 @@
+{
+  "version": 3,
+  "date": "2026-12-19",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed subtraction test (not run), scene coherence, depth",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-19",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "watches the dawn light come back across the snow",
+    "placement": "sits on the snow-covered ridge of the cabin roof",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-19",
+    "sentiment": "Thirty winters passed in sleep, and the light still returned each morning without her.",
+    "subject": "A small snow-covered cabin in a winter field at first light, its window dark with sleep",
+    "moment": "first light of a winter morning, the field silent under fresh snow",
+    "feeling": "a patient stillness — the morning arrives whether or not anyone wakes to see it",
+    "mood": "quiet",
+    "setting": "One small snow-covered wooden cabin standing alone in a wide winter field, one bare tree beside it, soft snow drifts and a low pale horizon",
+    "light": "pale gold dawn light rising from the horizon behind the cabin, coloring the snow and the edge of the roof, the sky still deep winter blue",
+    "focalPoint": "the dark window of the cabin beneath its thick snow-lined roof",
+    "keyObject": "the small snow-covered wooden cabin",
+    "normPlacement": "sits on the snow-covered ridge of the cabin roof",
+    "normAction": "watches the dawn light come back across the snow"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.0479085
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; place him so that he sits on the snow-covered ridge of the cabin roof, not on any other object. The judge saw: Norm sits on a foreground snow drift instead of the cabin roof ridge. Correct each of those.",
+        "Depth gate failed: Norm was the nearest object to the camera. Put him in the mid-ground, sits on the snow-covered ridge of the cabin roof (on that named object itself, at its distance, not on a separate surface or platform nearer the camera; do not add or extend one), smaller (about 5–8%), with open floor or ground between him and the camera."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-2-2.jpg",
+    "round": 2,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": false,
+      "anatomyIntact": true,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": true,
+      "bottomEdge": 0.738,
+      "proxyOk": true,
+      "waived": false,
+      "pass": false
+    },
+    "coherenceNotes": "An extra foreground cabin roof was added for Norm instead of placing him on the lone cabin.",
+    "legCount": 2,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.06749999999999998,
+        "pass": true,
+        "detail": "Norm's box is 6.7% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.492,
+        "pass": true,
+        "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.06749999999999998,
+      "offCenter": 0.492,
+      "thirdsDistance": 0.1406715046561393,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.006574675324675324
+    },
+    "bbox": {
+      "x0": 0.656,
+      "y0": 0.363,
+      "x1": 0.836,
+      "y1": 0.738
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm's lighting and shadows fit the scene, but he sits on an invented foreground roof rather than the planned cabin.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.73,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm sits on a foreground snow drift instead of the cabin roof ridge.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.050366999999999974,
+          "pass": true,
+          "detail": "Norm's box is 5.0% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5070000000000001,
+          "pass": true,
+          "detail": "off-centre 0.51 of half-width (target ≥ 0.33), 0.13 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.050366999999999974,
+        "offCenter": 0.5070000000000001,
+        "thirdsDistance": 0.12590229898174576,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.0040178571428571425
+      },
+      "bbox": {
+        "x0": 0.672,
+        "y0": 0.421,
+        "x1": 0.835,
+        "y1": 0.73
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Well-integrated in style and lighting, though placed in the foreground rather than on the roof.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.798,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm stands on a foreground snow mound instead of the cabin roof ridge.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08431599999999999,
+          "pass": true,
+          "detail": "Norm's box is 8.4% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.52,
+          "pass": true,
+          "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43316822969861635,
+          "pass": true,
+          "detail": "overlap with norm.png 43.3% (silhouette 71.5%, outline 15.1%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08431599999999999,
+        "offCenter": 0.52,
+        "thirdsDistance": 0.11411933325349491,
+        "pasteOverlap": 0.43316822969861635,
+        "silhouetteIou": 0.7148423662770103,
+        "outlineIou": 0.15149409312022238,
+        "segmentCoverage": 0.39439655172413796
+      },
+      "bbox": {
+        "x0": 0.653,
+        "y0": 0.404,
+        "x1": 0.867,
+        "y1": 0.798
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Lighting, style, and cast shadow fit the winter scene well, though placement differs from the plan.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.754,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm sits on an invented second roof in the foreground rather than the lone cabin's roof.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08056499999999998,
+          "pass": true,
+          "detail": "Norm's box is 8.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.5009999999999999,
+          "pass": true,
+          "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08056499999999998,
+        "offCenter": 0.5009999999999999,
+        "thirdsDistance": 0.13764224965063918,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.004367469879518073
+      },
+      "bbox": {
+        "x0": 0.648,
+        "y0": 0.361,
+        "x1": 0.853,
+        "y1": 0.754
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and dawn lighting, though the extra foreground roof contradicts the lone-cabin brief.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": false,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.738,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "An extra foreground cabin roof was added for Norm instead of placing him on the lone cabin.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06749999999999998,
+          "pass": true,
+          "detail": "Norm's box is 6.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.492,
+          "pass": true,
+          "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06749999999999998,
+        "offCenter": 0.492,
+        "thirdsDistance": 0.1406715046561393,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.006574675324675324
+      },
+      "bbox": {
+        "x0": 0.656,
+        "y0": 0.363,
+        "x1": 0.836,
+        "y1": 0.738
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm's lighting and shadows fit the scene, but he sits on an invented foreground roof rather than the planned cabin.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}
