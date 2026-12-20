@@ -237,3 +237,30 @@ describe("feet and arms are described positively (2026-12-09)", () => {
     expect(text).toContain("The judge saw: The main Norm has three legs");
   });
 });
+
+// 2026-12-19: wide-establishing shot of a lone small cabin, placement "sits on the snow-covered ridge of the cabin roof".
+// Round 1 put Norm on a foreground snow drift at the right third; round 2 duplicated the cabin roof into the foreground.
+describe("no foreground drift or duplicate structure (2026-12-19)", () => {
+  const plan = planPortrait(brief());
+  it("forbids a foreground drift/mound or a second copy of the placement object/roof", () => {
+    const prompt = buildPortraitPrompt(plan, "Norm.");
+    expect(prompt).toContain("Do not invent a foreground snow drift, mound, hill, or a second/cropped copy of the named object or roof");
+    expect(prompt).toContain("scaled to fit it, even if smaller");
+    expect(prompt).toContain("second copy of that object or roof there");
+  });
+  it("depth retry feedback is grammatical and forbids duplicating the named object nearer the camera", () => {
+    const score = {
+      failed: [],
+      subtraction: { skipped: true, sceneCarriesPoem: true, normAddsSomething: true, pass: true },
+      coherence: { onPlannedObject: false, sceneMatchesBrief: true, anatomyIntact: true, pass: false },
+      depth: { pass: false, waived: false, proxyOk: true, nearestToCamera: true, bottomEdge: 0.74 },
+      singleNorm: true,
+      styleOk: true,
+      metrics: { frameShare: 0.05 }
+    } as unknown as CandidateScore;
+    const fb = feedbackFor(score, plan).find((f) => f.startsWith("Depth gate failed"));
+    expect(fb).toContain("Put him in the mid-ground so that he sits on the bow railing of the towed hull");
+    expect(fb).toContain("second/cropped copy of that object or roof nearer the camera");
+    expect(fb).toContain("smaller (about 2–6%)");
+  });
+});
