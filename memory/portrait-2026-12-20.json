@@ -1,0 +1,363 @@
+{
+  "version": 3,
+  "date": "2026-12-20",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-20",
+      "shot": "low-angle",
+      "position": "upper-right-third",
+      "role": "helper",
+      "facing": "three-quarter-back"
+    },
+    "shot": "Low camera close to the ground or water line, looking up toward the focal point.",
+    "position": "on the upper-right rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from a three-quarter back angle, turned away from the camera",
+    "expression": "a watchful, attentive expression, eyes on the focal point",
+    "action": "looks toward the feather without touching it",
+    "placement": "sits on the far end of the wooden workbench",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-20",
+    "sentiment": "A single fallen feather holds an entire bird, for the one who gave a lifetime to reading it.",
+    "subject": "A single fallen feather on a forensic ornithologist's workbench, still holding the whole bird it came from",
+    "moment": "late afternoon in a quiet lab, one feather laid out on a white card for examination",
+    "feeling": "careful attention — a whole life legible in one small fallen thing",
+    "mood": "watchful",
+    "setting": "A long wooden workbench beneath a tall window, one barred feather lying on a white card at the center of the desk, a brass magnifying glass beside it, the rest of the room dim",
+    "light": "low winter afternoon light from the tall window on the left, warm and slanting across the desk, the room falling into soft blue shadow",
+    "focalPoint": "the single barred feather on the white card",
+    "keyObject": "the single barred feather on the white card",
+    "normPlacement": "sits on the far end of the wooden workbench",
+    "normAction": "looks toward the feather without touching it"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 4,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.067206
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.523,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.06511999999999997,
+        "pass": true,
+        "detail": "Norm's box is 6.5% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.4990000000000001,
+        "pass": true,
+        "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.45464985401565183,
+        "pass": true,
+        "detail": "overlap with norm.png 45.5% (silhouette 71.3%, outline 19.7%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.06511999999999997,
+      "offCenter": 0.4990000000000001,
+      "thirdsDistance": 0.0839531946318239,
+      "pasteOverlap": 0.45464985401565183,
+      "silhouetteIou": 0.7125984251968503,
+      "outlineIou": 0.19670128283445326,
+      "segmentCoverage": 0.43787202380952384
+    },
+    "bbox": {
+      "x0": 0.657,
+      "y0": 0.171,
+      "x1": 0.842,
+      "y1": 0.523
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits at the far end of the workbench, looking toward the feather in matching directional light.",
+    "subtractionNotes": "The feather and magnifying glass carry the poem well, Norm adds quiet curiosity, and his anatomy and cast shadow are intact.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.576,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm has three separate foot-like stubs visible along his underside.",
+      "legCount": 3,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05745999999999997,
+          "pass": true,
+          "detail": "Norm's box is 5.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4950000000000001,
+          "pass": true,
+          "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42856237524466245,
+          "pass": true,
+          "detail": "overlap with norm.png 42.9% (silhouette 70.0%, outline 15.8%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05745999999999997,
+        "offCenter": 0.4950000000000001,
+        "thirdsDistance": 0.1086943983019467,
+        "pasteOverlap": 0.42856237524466245,
+        "silhouetteIou": 0.6995372018511926,
+        "outlineIou": 0.1575875486381323,
+        "segmentCoverage": 0.44171875
+      },
+      "bbox": {
+        "x0": 0.663,
+        "y0": 0.236,
+        "x1": 0.832,
+        "y1": 0.576
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm is well-integrated into the flat 2D sunlit workbench scene and looks toward the feather and magnifying glass.",
+      "subtractionNotes": "The scene conveys the poem well and Norm adds a clear point of view, though he is drawn with three feet instead of two.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.523,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06511999999999997,
+          "pass": true,
+          "detail": "Norm's box is 6.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4990000000000001,
+          "pass": true,
+          "detail": "off-centre 0.50 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.45464985401565183,
+          "pass": true,
+          "detail": "overlap with norm.png 45.5% (silhouette 71.3%, outline 19.7%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06511999999999997,
+        "offCenter": 0.4990000000000001,
+        "thirdsDistance": 0.0839531946318239,
+        "pasteOverlap": 0.45464985401565183,
+        "silhouetteIou": 0.7125984251968503,
+        "outlineIou": 0.19670128283445326,
+        "segmentCoverage": 0.43787202380952384
+      },
+      "bbox": {
+        "x0": 0.657,
+        "y0": 0.171,
+        "x1": 0.842,
+        "y1": 0.523
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits at the far end of the workbench, looking toward the feather in matching directional light.",
+      "subtractionNotes": "The feather and magnifying glass carry the poem well, Norm adds quiet curiosity, and his anatomy and cast shadow are intact.",
+      "error": null
+    }
+  ]
+}

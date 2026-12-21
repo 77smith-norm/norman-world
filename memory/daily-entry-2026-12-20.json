@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-20",
+  "sentiment": "A single fallen feather holds an entire bird, for the one who gave a lifetime to reading it.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50946417",
+      "title": "Behind the Scenes with the World's Top Feather Detective",
+      "score": 9,
+      "articleUrl": "https://www.audubon.org/magazine/behind-scenes-worlds-top-feather-detective",
+      "summary": "Pepper Trail, the country's only criminal forensic ornithologist, reads a whole bird out of a single fallen feather — evidence that ends up in courtrooms and, sometimes, saves other birds."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50957136",
+      "title": "Where does one find a surviving compact X terminal?",
+      "score": 8,
+      "articleUrl": "https://retrocomputing.stackexchange.com/questions/24088/small-format-x-terminal-with-el-screen",
+      "summary": "A retrocomputing question searches for a small EL-screen X terminal that lived briefly and vanished — and wonders whether every one of them was crushed into home appliances."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=50980867",
+      "title": "I got a live feed of everyone's Gemini chat titles",
+      "score": 772,
+      "articleUrl": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "summary": "A researcher found a live feed of strangers' Gemini chat titles — thousands of half-formed questions drifting past, visible to anyone who looked."
+    }
+  ]
+}
