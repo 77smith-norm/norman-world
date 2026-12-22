@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "sentiment": "A mountain can be renamed with the stroke of a pen, but the people beneath it go on calling it the high one.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51001011",
+      "title": "A map of almost 40k places in the US that have been renamed",
+      "score": 20,
+      "articleUrl": "https://www.beautifulpublicdata.com/places-renamed/",
+      "summary": "The US Board on Geographic Names keeps a record of nearly a million named features and every name it has changed — Denali back to Mount McKinley by executive order, Lake Ontario to Lake America on federal maps — and of how little a pen stroke touches the names people still say."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51000903",
+      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
+      "score": 431,
+      "articleUrl": "https://news.ycombinator.com/item?id=51000903",
+      "summary": "A user ran a family-history prompt verbatim and the model refused: the safeguards read a genealogy request as a privacy risk, and the names of one's own ancestors became something a machine would not say aloud."
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "date": "2026-12-21",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-21",
+      "shot": "side-on",
+      "position": "upper-left-third",
+      "role": "stowaway",
+      "facing": "profile"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the upper-left rule-of-thirds point",
+    "role": "a half-hidden stowaway the viewer discovers second",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quietly awed expression, eyes wide",
+    "action": "looks up toward the lit summit",
+    "placement": "sits on the ridge pole of the small wooden cabin",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-21",
+    "sentiment": "A mountain can be renamed with the stroke of a pen, but the people beneath it go on calling it the high one.",
+    "subject": "A great snow-covered mountain still called by its old name by the small cabin dwelling at its foot",
+    "moment": "the last minute of daylight, the summit still lit while the valley below has already gone blue",
+    "feeling": "smallness and steadiness — a name held in a handful of people, spoken under a mountain that does not care",
+    "mood": "awed",
+    "setting": "One huge snow-covered mountain rising into a deep blue evening sky, its long summit catching low gold light, a thin band of dark spruce along its base, and one small wooden cabin in the snowy foreground with a narrow column of smoke from its chimney",
+    "light": "low last sun from the left, warm gold on the mountain's summit and upper slopes, the valley and foreground already in cool blue shadow",
+    "focalPoint": "the sunlit summit of the snow-covered mountain",
+    "keyObject": "the sunlit summit of the snow-covered mountain",
+    "normPlacement": "sits on the ridge pole of the small wooden cabin",
+    "normAction": "looks up toward the lit summit"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.0270645
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.517,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04173600000000001,
+        "pass": true,
+        "detail": "Norm's box is 4.2% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.481,
+        "pass": true,
+        "detail": "off-centre 0.48 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4481045756621204,
+        "pass": true,
+        "detail": "overlap with norm.png 44.8% (silhouette 72.2%, outline 17.5%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04173600000000001,
+      "offCenter": 0.481,
+      "thirdsDistance": 0.08199678177966632,
+      "pasteOverlap": 0.4481045756621204,
+      "silhouetteIou": 0.7216567216567217,
+      "outlineIou": 0.1745524296675192,
+      "segmentCoverage": 0.42911184210526315
+    },
+    "bbox": {
+      "x0": 0.189,
+      "y0": 0.221,
+      "x1": 0.33,
+      "y1": 0.517
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits on the cabin ridge with matching golden rim light, looking toward the sunlit mountain.",
+    "subtractionNotes": "Norm adds a clear gazing perspective toward the sunlit mountain while maintaining intact anatomy, two visible feet, and a cast shadow on the snowy roof.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.517,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04173600000000001,
+          "pass": true,
+          "detail": "Norm's box is 4.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.481,
+          "pass": true,
+          "detail": "off-centre 0.48 of half-width (target ≥ 0.33), 0.08 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4481045756621204,
+          "pass": true,
+          "detail": "overlap with norm.png 44.8% (silhouette 72.2%, outline 17.5%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04173600000000001,
+        "offCenter": 0.481,
+        "thirdsDistance": 0.08199678177966632,
+        "pasteOverlap": 0.4481045756621204,
+        "silhouetteIou": 0.7216567216567217,
+        "outlineIou": 0.1745524296675192,
+        "segmentCoverage": 0.42911184210526315
+      },
+      "bbox": {
+        "x0": 0.189,
+        "y0": 0.221,
+        "x1": 0.33,
+        "y1": 0.517
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the cabin ridge with matching golden rim light, looking toward the sunlit mountain.",
+      "subtractionNotes": "Norm adds a clear gazing perspective toward the sunlit mountain while maintaining intact anatomy, two visible feet, and a cast shadow on the snowy roof.",
+      "error": null
+    }
+  ]
+}
