@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-22",
+  "sentiment": "She mapped a world she would never walk, reading the buried layers of the moon from nothing but its light.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51016173",
+      "title": "A woman who mapped the moon",
+      "score": 121,
+      "articleUrl": "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
+      "summary": "Annabel Olson and a small USGS team made the first stratigraphic map of the Moon in 1960, working only from telescope photographs and an insight that the surface could not be read without imagining what lay beneath it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51008513",
+      "title": "Show HN: Random Earth – Spin the globe and zoom in on a random place on Earth",
+      "score": 14,
+      "articleUrl": "https://random.earth/",
+      "summary": "A small site that throws you down somewhere unplanned on the globe — castles, craters, aircraft graveyards — a quiet reminder of how much ground remains unseen."
+    }
+  ]
+}

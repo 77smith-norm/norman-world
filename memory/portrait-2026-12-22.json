@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "date": "2026-12-22",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-22",
+      "shot": "into-the-light",
+      "position": "lower-right-third",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Long view into the light source, forms backlit with warm rim light and long shadows.",
+    "position": "on the lower-right rule-of-thirds point",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a watchful, attentive expression, eyes on the focal point",
+    "action": "looks up from the edge of the map toward the Moon",
+    "placement": "sits on the top edge of the wooden drafting table",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-22",
+    "sentiment": "She mapped a world she would never walk, reading the buried layers of the moon from nothing but its light.",
+    "subject": "A hand-drawn map of the Moon laid open on a drafting table beneath the actual Moon at night",
+    "moment": "deep night on a quiet plain, one lunar map left open under the moon it describes",
+    "feeling": "quiet devotion — careful attention paid to a distant world from far away",
+    "mood": "watchful",
+    "setting": "One huge pale cratered Moon hangs low over a dark empty plain; in the foreground a small wooden drafting table stands alone with one large ink-drawn lunar map laid across it, its paper corners held by a brass compass",
+    "light": "cool silver moonlight from the Moon low in the sky, falling across the map and casting a long soft shadow behind the table",
+    "focalPoint": "the ink-drawn craters on the lunar map spread across the drafting table",
+    "keyObject": "the huge pale cratered Moon",
+    "normPlacement": "sits on the top edge of the wooden drafting table",
+    "normAction": "looks up from the edge of the map toward the Moon"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.025945500000000003
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.796,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Norm is on the bottom ledge instead of the top edge of the table.",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04720000000000001,
+        "pass": true,
+        "detail": "Norm's box is 4.7% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.32200000000000006,
+        "pass": true,
+        "detail": "off-centre 0.32 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.43910150296735495,
+        "pass": true,
+        "detail": "overlap with norm.png 43.9% (silhouette 71.5%, outline 16.3%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04720000000000001,
+      "offCenter": 0.32200000000000006,
+      "thirdsDistance": 0.01902994715938234,
+      "pasteOverlap": 0.43910150296735495,
+      "silhouetteIou": 0.7150313152400835,
+      "outlineIou": 0.16317169069462648,
+      "segmentCoverage": 0.40186781609195404
+    },
+    "bbox": {
+      "x0": 0.581,
+      "y0": 0.501,
+      "x1": 0.741,
+      "y1": 0.796
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm blends well with matching cool moonlight, a clear cast shadow, and natural engagement with the map.",
+    "subtractionNotes": "Norm stands on the easel ledge facing the moon map with intact anatomy, two feet, and a clear shadow cast onto the paper.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.796,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm is on the bottom ledge instead of the top edge of the table.",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04720000000000001,
+          "pass": true,
+          "detail": "Norm's box is 4.7% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.32200000000000006,
+          "pass": true,
+          "detail": "off-centre 0.32 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43910150296735495,
+          "pass": true,
+          "detail": "overlap with norm.png 43.9% (silhouette 71.5%, outline 16.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04720000000000001,
+        "offCenter": 0.32200000000000006,
+        "thirdsDistance": 0.01902994715938234,
+        "pasteOverlap": 0.43910150296735495,
+        "silhouetteIou": 0.7150313152400835,
+        "outlineIou": 0.16317169069462648,
+        "segmentCoverage": 0.40186781609195404
+      },
+      "bbox": {
+        "x0": 0.581,
+        "y0": 0.501,
+        "x1": 0.741,
+        "y1": 0.796
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm blends well with matching cool moonlight, a clear cast shadow, and natural engagement with the map.",
+      "subtractionNotes": "Norm stands on the easel ledge facing the moon map with intact anatomy, two feet, and a clear shadow cast onto the paper.",
+      "error": null
+    }
+  ]
+}
