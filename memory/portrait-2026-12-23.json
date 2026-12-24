@@ -1,0 +1,265 @@
+{
+  "version": 3,
+  "date": "2026-12-23",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-23",
+      "shot": "framed-through",
+      "position": "lower-left-third",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "Shot through a natural frame in the scene (a doorway, window, branches or rigging) toward the focal point.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "looks quietly toward the chip, hands resting still",
+    "placement": "sits on the near edge of the wooden workbench a short distance from the tiny chip",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-23",
+    "sentiment": "A song waits in the smallest chip, and the ghost at every scene is only a thread of our own.",
+    "subject": "A tiny chip holding a waiting melody, and the single thread that kept returning to every scene",
+    "moment": "late night at a quiet workbench, the song still waiting inside a chip the size of a fingernail",
+    "feeling": "hushed wonder that something so small can hold so much, and that the ghost was ours all along",
+    "mood": "quiet",
+    "setting": "A dim wooden workbench at night in a small workshop: one tiny bare dark chip lies alone at the center of the bench, and one long pale thread lies slack across the tabletop from edge to edge, passing close to the chip",
+    "light": "a single warm amber lamp above the bench, pooling light on the chip and the pale thread while the room falls into shadow",
+    "focalPoint": "the tiny bare chip at the center of the workbench",
+    "keyObject": "the tiny bare chip",
+    "normPlacement": "sits on the near edge of the wooden workbench a short distance from the tiny chip",
+    "normAction": "looks quietly toward the chip, hands resting still"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.019702499999999998
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.787,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.09524500000000001,
+        "pass": true,
+        "detail": "Norm's box is 9.5% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.33499999999999996,
+        "pass": true,
+        "detail": "off-centre 0.33 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4112890922959572,
+        "pass": true,
+        "detail": "overlap with norm.png 41.1% (silhouette 66.3%, outline 15.9%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.09524500000000001,
+      "offCenter": 0.33499999999999996,
+      "thirdsDistance": 0.10117009878856935,
+      "pasteOverlap": 0.4112890922959572,
+      "silhouetteIou": 0.6631578947368421,
+      "outlineIou": 0.15942028985507245,
+      "segmentCoverage": 0.4358974358974359
+    },
+    "bbox": {
+      "x0": 0.225,
+      "y0": 0.344,
+      "x1": 0.44,
+      "y1": 0.787
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm sits naturally on the workbench under the warm lamp light, looking toward the tiny chip.",
+    "subtractionNotes": "Norm adds scale and presence to the lit chip scene with intact anatomy, two feet, and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.787,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.09524500000000001,
+          "pass": true,
+          "detail": "Norm's box is 9.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.33499999999999996,
+          "pass": true,
+          "detail": "off-centre 0.33 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4112890922959572,
+          "pass": true,
+          "detail": "overlap with norm.png 41.1% (silhouette 66.3%, outline 15.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.09524500000000001,
+        "offCenter": 0.33499999999999996,
+        "thirdsDistance": 0.10117009878856935,
+        "pasteOverlap": 0.4112890922959572,
+        "silhouetteIou": 0.6631578947368421,
+        "outlineIou": 0.15942028985507245,
+        "segmentCoverage": 0.4358974358974359
+      },
+      "bbox": {
+        "x0": 0.225,
+        "y0": 0.344,
+        "x1": 0.44,
+        "y1": 0.787
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits naturally on the workbench under the warm lamp light, looking toward the tiny chip.",
+      "subtractionNotes": "Norm adds scale and presence to the lit chip scene with intact anatomy, two feet, and a clear cast shadow.",
+      "error": null
+    }
+  ]
+}
