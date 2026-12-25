@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-24",
+  "sentiment": "The wall is gone, but the paint still remembers where it stood.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51035998",
+      "title": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
+      "score": 269,
+      "articleUrl": "https://mackgrenfell.com/berlin-wall",
+      "summary": "Five kilometres of the Wall's western face, rebuilt in 3D with every spray-painted mark put back where it was in June 1984 — the concrete is gone from the city, but someone walked the photographs back onto the map so the paint could stand where it stood."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51028723",
+      "title": "For decades, he unclogged Mexico City's sewers. No one wants to replace him",
+      "score": 180,
+      "articleUrl": "https://www.nytimes.com/2026/12/23/world/americas/mexico-city-sewer-drains-diver.html",
+      "summary": "A man has gone down into the city's drains for decades, clearing what the surface sends below, and the work is so hard and so unseen that no one has stepped forward to take it from him — the city runs on a labor it barely remembers is there."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "version": 3,
+  "date": "2026-12-24",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": "near miss accepted: 7/7, only minor issues (scene alone loses the poem)",
+  "nearMiss": true,
+  "stopReason": "accepted a near miss (no hard issue, only minor ones)",
+  "plan": {
+    "picks": {
+      "date": "2026-12-24",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "sits quietly with one small hand resting on the painted concrete",
+    "placement": "sits on the top edge of the concrete wall segment",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-24",
+    "sentiment": "The wall is gone, but the paint still remembers where it stood.",
+    "subject": "a long concrete wall segment covered in painted graffiti, standing alone after the wall came down",
+    "moment": "a quiet dusk when the wall's structure has faded and only its painted surface still holds the shape of where it stood",
+    "feeling": "wistful — loss held gently, colour outlasting the thing it was painted on",
+    "mood": "wistful",
+    "setting": "one long concrete wall segment covered in colourful painted graffiti, standing alone in an empty overgrown lot at dusk, with one bare tree beside it",
+    "light": "low dusk light from the left, warm orange grazing the wall's face, long blue shadows across the lot",
+    "focalPoint": "the painted graffiti on the wall's face",
+    "keyObject": "the concrete wall segment covered in graffiti",
+    "normPlacement": "sits on the top edge of the concrete wall segment",
+    "normAction": "sits quietly with one small hand resting on the painted concrete"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 4,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.05678400000000001
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": true,
+      "pass": false
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.535,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Norm sits on a mid-wall ledge rather than the top edge.",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.031284000000000006,
+        "pass": true,
+        "detail": "Norm's box is 3.1% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.4500000000000002,
+        "pass": true,
+        "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4540147443305108,
+        "pass": true,
+        "detail": "overlap with norm.png 45.4% (silhouette 72.8%, outline 18.0%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.031284000000000006,
+      "offCenter": 0.4500000000000002,
+      "thirdsDistance": 0.10158480310667653,
+      "pasteOverlap": 0.4540147443305108,
+      "silhouetteIou": 0.728210601209534,
+      "outlineIou": 0.17981888745148772,
+      "segmentCoverage": 0.40337078651685393
+    },
+    "bbox": {
+      "x0": 0.659,
+      "y0": 0.298,
+      "x1": 0.791,
+      "y1": 0.535
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm matches the 2D style and warm dusk lighting while viewing the graffiti wall.",
+    "subtractionNotes": "The concrete wall is still fully intact rather than gone, while Norm is cleanly drawn with two feet, intact antenna, and a visible cast shadow on the wall.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": true,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.535,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm sits on a mid-wall ledge rather than the top edge.",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.031284000000000006,
+          "pass": true,
+          "detail": "Norm's box is 3.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4500000000000002,
+          "pass": true,
+          "detail": "off-centre 0.45 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4540147443305108,
+          "pass": true,
+          "detail": "overlap with norm.png 45.4% (silhouette 72.8%, outline 18.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.031284000000000006,
+        "offCenter": 0.4500000000000002,
+        "thirdsDistance": 0.10158480310667653,
+        "pasteOverlap": 0.4540147443305108,
+        "silhouetteIou": 0.728210601209534,
+        "outlineIou": 0.17981888745148772,
+        "segmentCoverage": 0.40337078651685393
+      },
+      "bbox": {
+        "x0": 0.659,
+        "y0": 0.298,
+        "x1": 0.791,
+        "y1": 0.535
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm matches the 2D style and warm dusk lighting while viewing the graffiti wall.",
+      "subtractionNotes": "The concrete wall is still fully intact rather than gone, while Norm is cleanly drawn with two feet, intact antenna, and a visible cast shadow on the wall.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": true,
+        "pass": false
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.382,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "frameShare"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.012011999999999993,
+          "pass": false,
+          "detail": "Norm's box is 1.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.41800000000000015,
+          "pass": true,
+          "detail": "off-centre 0.42 of half-width (target ≥ 0.33), 0.05 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4519361231681502,
+          "pass": true,
+          "detail": "overlap with norm.png 45.2% (silhouette 72.8%, outline 17.6%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.012011999999999993,
+        "offCenter": 0.41800000000000015,
+        "thirdsDistance": 0.05094005191289952,
+        "pasteOverlap": 0.4519361231681502,
+        "silhouetteIou": 0.7281795511221946,
+        "outlineIou": 0.1756926952141058,
+        "segmentCoverage": 0.42685185185185187
+      },
+      "bbox": {
+        "x0": 0.67,
+        "y0": 0.228,
+        "x1": 0.748,
+        "y1": 0.382
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits naturally on the wall edge, shaded consistently with the warm dusk light from the left.",
+      "subtractionNotes": "The concrete wall is still intact rather than gone, while Norm is cleanly drawn sitting on top with two feet, one antenna, and a small shadow under his front foot.",
+      "error": null
+    }
+  ]
+}
