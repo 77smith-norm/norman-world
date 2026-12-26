@@ -1,0 +1,364 @@
+{
+  "version": 3,
+  "date": "2026-12-25",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": "near miss accepted: 7/7, only minor issues (placement, anatomy)",
+  "nearMiss": true,
+  "stopReason": "accepted a near miss (no hard issue, only minor ones)",
+  "plan": {
+    "picks": {
+      "date": "2026-12-25",
+      "shot": "high-overhead",
+      "position": "upper-right-third",
+      "role": "stowaway",
+      "facing": "profile"
+    },
+    "shot": "High view looking down on the scene, so shapes and lines carry the story.",
+    "position": "on the upper-right rule-of-thirds point",
+    "role": "a half-hidden stowaway the viewer discovers second",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a watchful, attentive expression, eyes on the focal point",
+    "action": "sits quietly with both hands resting on the railing, looking up",
+    "placement": "sits on the catwalk railing of the observatory dome",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-25",
+    "sentiment": "A line stays stuck above the earth; a great eye turns toward a sky it will only see years from now.",
+    "subject": "an enormous observatory dome turning slowly under a starry night sky, its slit opening toward light that arrives late",
+    "moment": "the middle of the night when the dome has just begun its half-turn and the stars are still far off",
+    "feeling": "watchful patience — unfinished work held in the cold, kept for a future that will come",
+    "mood": "watchful",
+    "setting": "one enormous white observatory dome on a bare desert ridge at night, its tall slit half open, a narrow catwalk with a railing around its base",
+    "light": "cool starlight from above and one small warm lamp glowing on the catwalk railing",
+    "focalPoint": "the open slit of the dome and the dark star-filled sky beyond it",
+    "keyObject": "the enormous observatory dome",
+    "normPlacement": "sits on the catwalk railing of the observatory dome",
+    "normAction": "sits quietly with both hands resting on the railing, looking up"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 3,
+    "visionCallsSkipped": 1,
+    "reportedCostUsd": 0.044976
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.818,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Norm stands on an added ramp instead of sitting on the railing and has three legs.",
+    "legCount": 3,
+    "detailLegCount": 3,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.044239999999999995,
+        "pass": true,
+        "detail": "Norm's box is 4.4% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.3740000000000001,
+        "pass": true,
+        "detail": "off-centre 0.37 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.39400295409149677,
+        "pass": true,
+        "detail": "overlap with norm.png 39.4% (silhouette 66.4%, outline 12.4%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.044239999999999995,
+      "offCenter": 0.3740000000000001,
+      "thirdsDistance": 0.021398338460938814,
+      "pasteOverlap": 0.39400295409149677,
+      "silhouetteIou": 0.664410402565016,
+      "outlineIou": 0.12359550561797752,
+      "segmentCoverage": 0.43045774647887325
+    },
+    "bbox": {
+      "x0": 0.617,
+      "y0": 0.502,
+      "x1": 0.757,
+      "y1": 0.818
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Consistent 2D style and lighting, though Norm has three legs and walks on a ramp rather than sitting on the railing.",
+    "subtractionNotes": "The observatory scene and Norm's sense of scale work well, with a clear cast shadow, though Norm has an extra third foot.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.843,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm stands on an invented foreground walkway instead of sitting on the catwalk railing.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.10040500000000004,
+          "pass": true,
+          "detail": "Norm's box is 10.0% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.40900000000000003,
+          "pass": true,
+          "detail": "off-centre 0.41 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.38083614006736166,
+          "pass": true,
+          "detail": "overlap with norm.png 38.1% (silhouette 64.1%, outline 12.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.10040500000000004,
+        "offCenter": 0.40900000000000003,
+        "thirdsDistance": 0.06855208887327137,
+        "pasteOverlap": 0.38083614006736166,
+        "silhouetteIou": 0.641213389121339,
+        "outlineIou": 0.12045889101338432,
+        "segmentCoverage": 0.4693412162162162
+      },
+      "bbox": {
+        "x0": 0.597,
+        "y0": 0.376,
+        "x1": 0.812,
+        "y1": 0.843
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style, lighting, and cast shadow, though placement differs from the brief.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.818,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm stands on an added ramp instead of sitting on the railing and has three legs.",
+      "legCount": 3,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.044239999999999995,
+          "pass": true,
+          "detail": "Norm's box is 4.4% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3740000000000001,
+          "pass": true,
+          "detail": "off-centre 0.37 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.39400295409149677,
+          "pass": true,
+          "detail": "overlap with norm.png 39.4% (silhouette 66.4%, outline 12.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.044239999999999995,
+        "offCenter": 0.3740000000000001,
+        "thirdsDistance": 0.021398338460938814,
+        "pasteOverlap": 0.39400295409149677,
+        "silhouetteIou": 0.664410402565016,
+        "outlineIou": 0.12359550561797752,
+        "segmentCoverage": 0.43045774647887325
+      },
+      "bbox": {
+        "x0": 0.617,
+        "y0": 0.502,
+        "x1": 0.757,
+        "y1": 0.818
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Consistent 2D style and lighting, though Norm has three legs and walks on a ramp rather than sitting on the railing.",
+      "subtractionNotes": "The observatory scene and Norm's sense of scale work well, with a clear cast shadow, though Norm has an extra third foot.",
+      "error": null
+    }
+  ]
+}
