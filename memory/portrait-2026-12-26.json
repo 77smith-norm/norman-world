@@ -1,0 +1,361 @@
+{
+  "version": 3,
+  "date": "2026-12-26",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": "near miss accepted: 7/7, only minor issues (anatomy)",
+  "nearMiss": true,
+  "stopReason": "accepted a near miss (no hard issue, only minor ones)",
+  "plan": {
+    "picks": {
+      "date": "2026-12-26",
+      "shot": "side-on",
+      "position": "lower-right-third",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the lower-right rule-of-thirds point",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "sits still, listening to the stones",
+    "placement": "sits on the top edge of the low weathered stone wall beside the mosaic",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-26",
+    "sentiment": "Pebbles were gathered and laid as flowers, so the lesson could outlast the teacher.",
+    "subject": "an ancient pebble mosaic floor of pale flowers set into dark stone, uncovered in an open-air Greek gymnasium",
+    "moment": "late afternoon, when the low sun rakes across the stones and the flowers seem to open",
+    "feeling": "a quiet persistence — the teacher is gone, the flowers remain",
+    "mood": "quiet",
+    "setting": "an excavated ancient pebble mosaic floor showing a large pale flower with a golden center inside a geometric border; one low weathered stone wall along its edge; dry grass around the site",
+    "light": "low warm afternoon sun from the side, raking across the pebbles and casting long soft shadows",
+    "focalPoint": "the large pale flower at the center of the pebble mosaic floor",
+    "keyObject": "the pebble mosaic floor",
+    "normPlacement": "sits on the top edge of the low weathered stone wall beside the mosaic",
+    "normAction": "sits still, listening to the stones"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 3,
+    "visionCallsSkipped": 1,
+    "reportedCostUsd": 0.045063
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.74,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "Norm has three distinct foot-like stubs along his underside.",
+    "legCount": 3,
+    "detailLegCount": 3,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04804799999999997,
+        "pass": true,
+        "detail": "Norm's box is 4.8% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.516,
+        "pass": true,
+        "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.12 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04804799999999997,
+      "offCenter": 0.516,
+      "thirdsDistance": 0.12318910485735159,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.021835443037974682
+    },
+    "bbox": {
+      "x0": 0.681,
+      "y0": 0.428,
+      "x1": 0.835,
+      "y1": 0.74
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "The mosaic scene and warm directional light work well, aside from Norm's extra foot.",
+    "subtractionNotes": "The scene conveys the poem well and Norm adds a contemplative observer with a clear cast shadow, but he has three feet visible at the bottom.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.74,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Norm has three distinct foot-like stubs along his underside.",
+      "legCount": 3,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04804799999999997,
+          "pass": true,
+          "detail": "Norm's box is 4.8% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.516,
+          "pass": true,
+          "detail": "off-centre 0.52 of half-width (target ≥ 0.33), 0.12 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04804799999999997,
+        "offCenter": 0.516,
+        "thirdsDistance": 0.12318910485735159,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.021835443037974682
+      },
+      "bbox": {
+        "x0": 0.681,
+        "y0": 0.428,
+        "x1": 0.835,
+        "y1": 0.74
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The mosaic scene and warm directional light work well, aside from Norm's extra foot.",
+      "subtractionNotes": "The scene conveys the poem well and Norm adds a contemplative observer with a clear cast shadow, but he has three feet visible at the bottom.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.716,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.036279,
+          "pass": true,
+          "detail": "Norm's box is 3.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.4670000000000001,
+          "pass": true,
+          "detail": "off-centre 0.47 of half-width (target ≥ 0.33), 0.11 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.036279,
+        "offCenter": 0.4670000000000001,
+        "thirdsDistance": 0.10514143912949937,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.00463235294117647
+      },
+      "bbox": {
+        "x0": 0.664,
+        "y0": 0.455,
+        "x1": 0.803,
+        "y1": 0.716
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the stone wall facing the sunlit pebble mosaic with consistent lighting and cast shadow.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}

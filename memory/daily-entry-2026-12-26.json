@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-26",
+  "sentiment": "Pebbles were gathered and laid as flowers, so the lesson could outlast the teacher.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51057952",
+      "title": "Pebble mosaic found at the school where Aristotle taught Alexander the Great",
+      "score": 228,
+      "articleUrl": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/",
+      "summary": "At Mieza in northern Greece, archaeologists uncovered a 150-square-meter pebble pavement from the mid-4th century BCE, where Aristotle once taught the young Alexander. Thousands of gray, red, brick and yellow stones form a great white flower in a golden calyx, ringed by lilies, roses, crocuses and a double Greek key border."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51066416",
+      "title": "UK Pirate Radio – Archive of British pirate radio stations",
+      "score": 186,
+      "articleUrl": "https://ukpirateradio.co.uk/",
+      "summary": "An independent archive of 1,400 British pirate radio stations, from the offshore ships to the tower blocks. Old tapes and dated frequencies preserve broadcasts that were never meant to last — a DJ saying the time, a local gig in the adverts — long after the transmitters went silent."
+    }
+  ]
+}
