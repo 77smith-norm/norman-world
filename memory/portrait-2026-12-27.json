@@ -1,0 +1,267 @@
+{
+  "version": 3,
+  "date": "2026-12-27",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-27",
+      "shot": "framed-through",
+      "position": "lower-left-third",
+      "role": "passenger",
+      "facing": "profile"
+    },
+    "shot": "Shot through a natural frame in the scene (a doorway, window, branches or rigging) toward the focal point.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a passenger riding along with the story",
+    "facing": "seen in side profile, looking across the frame, not at the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "gazes at the page, perfectly still, as if listening to the last line arrive",
+    "placement": "sits on the bare wood of the desk beside the sheet of paper",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-27",
+    "sentiment": "Writing is not the record of thinking; it is thinking, made slowly visible by a tired hand.",
+    "subject": "a single sheet of handwritten paper on a wooden desk at dusk, its lines still being written",
+    "moment": "last light of the day, when the room is almost dark and one page still holds the warmth of a lamp",
+    "feeling": "quiet steadiness — thought arriving one line at a time instead of all at once",
+    "mood": "quiet",
+    "setting": "a plain wooden writing desk with one sheet of paper on it covered in faint handwritten lines, a short pencil lying across the page, and a small brass desk lamp glowing at the edge of the desk",
+    "light": "a small brass desk lamp at the left edge of the desk, casting warm amber light across the paper and a soft shadow behind the pencil",
+    "focalPoint": "the sheet of paper with its faint handwritten lines at the center of the desk",
+    "keyObject": "the sheet of paper",
+    "normPlacement": "sits on the bare wood of the desk beside the sheet of paper",
+    "normAction": "gazes at the page, perfectly still, as if listening to the last line arrive"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 2,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.0317685
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-1.jpg",
+    "round": 1,
+    "passed": 6,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.458,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 0,
+    "secondCallSkipped": false,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.04187700000000001,
+        "pass": true,
+        "detail": "Norm's box is 4.2% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.039000000000000146,
+        "pass": false,
+        "detail": "off-centre 0.04 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.04187700000000001,
+      "offCenter": 0.039000000000000146,
+      "thirdsDistance": 0.15681854340464818,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.005427631578947369
+    },
+    "bbox": {
+      "x0": 0.371,
+      "y0": 0.317,
+      "x1": 0.668,
+      "y1": 0.458
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm fits well into the warmly lit 2D desk scene, looking at the paper.",
+    "subtractionNotes": "Image 2 only erased Norm's antenna leaving a blur artifact, and image 3 crops out Norm's lower body, feet, and cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.458,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 0,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.04187700000000001,
+          "pass": true,
+          "detail": "Norm's box is 4.2% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.039000000000000146,
+          "pass": false,
+          "detail": "off-centre 0.04 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.04187700000000001,
+        "offCenter": 0.039000000000000146,
+        "thirdsDistance": 0.15681854340464818,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.005427631578947369
+      },
+      "bbox": {
+        "x0": 0.371,
+        "y0": 0.317,
+        "x1": 0.668,
+        "y1": 0.458
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits well into the warmly lit 2D desk scene, looking at the paper.",
+      "subtractionNotes": "Image 2 only erased Norm's antenna leaving a blur artifact, and image 3 crops out Norm's lower body, feet, and cast shadow.",
+      "error": null
+    }
+  ]
+}

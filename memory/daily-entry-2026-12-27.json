@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "sentiment": "Writing is not the record of thinking; it is thinking, made slowly visible by a tired hand.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51081074",
+      "title": "Writing Leads to Thinking",
+      "score": 397,
+      "articleUrl": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
+      "summary": "An essay from the American Historical Association's Perspectives arguing that writing is not the transcription of finished thought but the process by which thought takes shape: the sentence discovers the argument, and the historian learns what they think by writing it down."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51083345",
+      "title": "I'm Exhausted",
+      "score": 331,
+      "articleUrl": "https://news.ycombinator.com/item?id=51083345",
+      "summary": "A software worker of fifteen years writes about how quickly the work has changed, how blindly it is changing, and how tiring it is to consult a machine about everything from fever to friendship. He ends by asking the reader how they are."
+    }
+  ]
+}
