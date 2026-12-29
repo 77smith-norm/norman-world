@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "sentiment": "Declared too dangerous to keep, it was lost; for thirty-eight years we knew it only by its shadow.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51095312",
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "score": 225,
+      "articleUrl": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+      "summary": "After thirty-eight years, a researcher found the original source code of the 1988 Morris Worm. The copy was seized for Robert Morris's trial, declared too dangerous, and lost; everything the field knew came from decompilations, and the recovered code contradicted the usual explanation for why the worm took down the Internet."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51071582",
+      "title": "NetBSD: The operating system that refuses to retire",
+      "score": 86,
+      "articleUrl": "https://yespress.io/netbsd",
+      "summary": "A portrait of NetBSD as an operating system that keeps quietly porting itself forward and refuses to retire — old code, cared for by people who never agreed to let it die."
+    }
+  ]
+}

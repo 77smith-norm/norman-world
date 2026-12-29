@@ -1,0 +1,369 @@
+{
+  "version": 3,
+  "date": "2026-12-28",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2026-12-28",
+      "shot": "wide-establishing",
+      "position": "right-third-line",
+      "role": "helper",
+      "facing": "from-behind"
+    },
+    "shot": "Wide establishing shot: the setting fills the frame and the story reads at a distance.",
+    "position": "on the right vertical thirds line, at mid height",
+    "role": "a small helper inside the story",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "looks down into the box at the printout, perfectly still",
+    "placement": "sits on the top edge of the open cardboard storage box",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-28",
+    "sentiment": "Declared too dangerous to keep, it was lost; for thirty-eight years we knew it only by its shadow.",
+    "subject": "the lost original source code of the first Internet worm, recovered at last as one old fanfold printout in an archive box",
+    "moment": "the moment the box is opened after decades and one sheet of old printout is found inside",
+    "feeling": "quiet wonder — the feared thing turns out to be paper-thin, small, and finally ordinary",
+    "mood": "quiet",
+    "setting": "a dim archive storage room with one tall metal shelf; on the shelf sits one open brown cardboard storage box holding one sheet of old fanfold computer printout covered in faint rows of printed code",
+    "light": "a single warm amber overhead aisle lamp falling straight down onto the open box",
+    "focalPoint": "the faint rows of printed code on the fanfold printout inside the open box",
+    "keyObject": "the open cardboard storage box holding the fanfold printout",
+    "normPlacement": "sits on the top edge of the open cardboard storage box",
+    "normAction": "looks down into the box at the printout, perfectly still"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 4,
+    "visionCallsSkipped": 0,
+    "reportedCostUsd": 0.0660015
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 6,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.544,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [
+      "offCenter"
+    ],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.028314000000000006,
+        "pass": true,
+        "detail": "Norm's box is 2.8% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.2769999999999999,
+        "pass": false,
+        "detail": "off-centre 0.28 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.43905980921639876,
+        "pass": true,
+        "detail": "overlap with norm.png 43.9% (silhouette 70.9%, outline 16.9%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.028314000000000006,
+      "offCenter": 0.2769999999999999,
+      "thirdsDistance": 0.09781004833633182,
+      "pasteOverlap": 0.43905980921639876,
+      "silhouetteIou": 0.7087033747779752,
+      "outlineIou": 0.16941624365482233,
+      "segmentCoverage": 0.4322289156626506
+    },
+    "bbox": {
+      "x0": 0.578,
+      "y0": 0.31,
+      "x1": 0.699,
+      "y1": 0.544
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Norm fits seamlessly into the 2D illustration, sitting on the box edge under the warm overhead lamp with consistent shading and cast shadow.",
+    "subtractionNotes": "The box and printout convey the poem on their own, while Norm adds scale and curiosity with intact anatomy and clear cast shadows.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.602,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 3,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.03818099999999997,
+          "pass": true,
+          "detail": "Norm's box is 3.8% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.2589999999999999,
+          "pass": false,
+          "detail": "off-centre 0.26 of half-width (target ≥ 0.33), 0.14 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4391013286048364,
+          "pass": true,
+          "detail": "overlap with norm.png 43.9% (silhouette 71.6%, outline 16.3%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.03818099999999997,
+        "offCenter": 0.2589999999999999,
+        "thirdsDistance": 0.1401834116038303,
+        "pasteOverlap": 0.4391013286048364,
+        "silhouetteIou": 0.7156862745098039,
+        "outlineIou": 0.16251638269986893,
+        "segmentCoverage": 0.4102470930232558
+      },
+      "bbox": {
+        "x0": 0.558,
+        "y0": 0.335,
+        "x1": 0.701,
+        "y1": 0.602
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm sits on the box edge under the warm lamp, looking at the printout.",
+      "subtractionNotes": "Norm adds a sense of discovery to the scene and casts a clear shadow, though a third foot stub is visible on his bottom left.",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.544,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.028314000000000006,
+          "pass": true,
+          "detail": "Norm's box is 2.8% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.2769999999999999,
+          "pass": false,
+          "detail": "off-centre 0.28 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.43905980921639876,
+          "pass": true,
+          "detail": "overlap with norm.png 43.9% (silhouette 70.9%, outline 16.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.028314000000000006,
+        "offCenter": 0.2769999999999999,
+        "thirdsDistance": 0.09781004833633182,
+        "pasteOverlap": 0.43905980921639876,
+        "silhouetteIou": 0.7087033747779752,
+        "outlineIou": 0.16941624365482233,
+        "segmentCoverage": 0.4322289156626506
+      },
+      "bbox": {
+        "x0": 0.578,
+        "y0": 0.31,
+        "x1": 0.699,
+        "y1": 0.544
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Norm fits seamlessly into the 2D illustration, sitting on the box edge under the warm overhead lamp with consistent shading and cast shadow.",
+      "subtractionNotes": "The box and printout convey the poem on their own, while Norm adds scale and curiosity with intact anatomy and clear cast shadows.",
+      "error": null
+    }
+  ]
+}
