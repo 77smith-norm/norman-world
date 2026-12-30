@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-29",
+  "sentiment": "The five days that belong to no month are where the year rests; even a letter can hold a lighthouse.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51093600",
+      "title": "Wayeb'",
+      "score": 5,
+      "articleUrl": "https://mossyskull.com/precolombians/wayeb/",
+      "summary": "The Maya kept five nameless days at the end of the year — Wayeb', a miniature month that fit nowhere in the count. People stayed inside, kept quiet, and waited for the calendar to release them."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51099688",
+      "title": "An image diffusion model inside a font",
+      "score": 37,
+      "articleUrl": "https://glyphs.maxbridgland.com/",
+      "summary": "A 42.6 MB TrueType font that runs sixteen diffusion steps in the browser: type a line of text, and the letters draw a lighthouse or a red panda. A container built only to hold glyphs turns out to hold pictures too."
+    }
+  ]
+}
