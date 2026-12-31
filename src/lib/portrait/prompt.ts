@@ -97,7 +97,7 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
       `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground so that he ${plan.placement} (directly on that single named object at its distance, scaled to fit it — never on a foreground drift, mound, platform, or a second/cropped copy of that object or roof nearer the camera; do not add or extend one), smaller (about 2–6%), with open floor or ground between him and the camera.`
     );
   }
-  if (!score.singleNorm) out.push("Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm.");
+  if (!score.singleNorm) out.push(`Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm, the one who ${plan.placement}, and remove every other Norm, above all a larger one nearer the camera or on a nearer roof, wall or ledge; a small, distant Norm on the right object is correct.`);
   if (!score.styleOk) out.push("Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills.");
   return out;
 }

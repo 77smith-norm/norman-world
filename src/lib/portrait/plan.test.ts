@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXPRESSIONS, MOODS, NORM_FACINGS, NORM_POSITIONS, NORM_ROLES, ROTATION_WINDOW, SHOT_TYPES, fnv1a, planPortrait, rotatePick, rotationPicks, validateSceneBrief, normalizePlacement, type RotationPicks } from "./plan";
+import { EXPRESSIONS, MOODS, NORM_FACINGS, NORM_POSITIONS, NORM_ROLES, ROTATION_WINDOW, SHOT_TYPES, fnv1a, planPortrait, rotatePick, rotationPicks, validateSceneBrief, normalizePlacement, positionOptionsFor, type RotationPicks } from "./plan";
 import { brief } from "./testkit";
 
 describe("validateSceneBrief", () => {
@@ -92,5 +92,22 @@ describe("planPortrait", () => {
   it("uses the brief's action or the role's default tied to the key object", () => {
     expect(planPortrait(brief({ normAction: "sitting on the bow railing" })).action).toBe("sitting on the bow railing");
     expect(planPortrait(brief()).action).toContain("the towline");
+  });
+});
+
+// 2026-12-30: "into-the-light" long view, position lower-left-third, placement "sits on the roof ridge of the brick studio house".
+// All 4 candidates drew Norm on the distant roof plus a second, larger Norm on an invented foreground roof at the lower-left point.
+describe("elevated placements skip the lower thirds points (2026-12-30)", () => {
+  it("never pairs a roof/ridge/chimney placement with a lower position", () => {
+    const placement = "sits on the roof ridge of the brick studio house, just above the lit window";
+    for (let d = 1; d <= 28; d++) {
+      const date = `2027-01-${String(d).padStart(2, "0")}`;
+      const plan = planPortrait(brief({ date, normPlacement: placement }), [{ date: "2026-12-31", shot: "into-the-light", position: "upper-left-third", role: "witness", facing: "profile" }]);
+      expect(plan.position.y).toBeLessThan(2 / 3);
+    }
+    expect(positionOptionsFor("sits beside the chimney on the slate roof").every((p) => p.y < 2 / 3)).toBe(true);
+  });
+  it("keeps every position for ground-level placements", () => {
+    expect(positionOptionsFor("sits on the bow railing of the tug")).toBe(NORM_POSITIONS);
   });
 });

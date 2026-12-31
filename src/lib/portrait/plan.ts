@@ -183,10 +183,23 @@ export function normalizePlacement(text: string): string {
   return text.trim().replace(/^norm\s+/i, "").replace(/[.\s]+$/, "");
 }
 
+/**
+ * Placements high on a structure (a roof ridge, chimney, tower...) sit high in the
+ * frame. Pairing them with a lower thirds point made the generator invent a nearer
+ * roof at that point and draw a second, larger Norm on it (2026-12-19, 2026-12-30),
+ * so those placements only rotate through the upper and mid-height positions.
+ */
+export const ELEVATED_PLACEMENT = /\b(roofs?|rooftops?|ridge|chimneys?|gables?|eaves|steeples?|spires?|towers?|belfry|weathervane)\b/i;
+
+export function positionOptionsFor(placement: string): readonly PositionOption[] {
+  if (!ELEVATED_PLACEMENT.test(placement)) return NORM_POSITIONS;
+  return NORM_POSITIONS.filter((p) => p.y < 2 / 3);
+}
+
 export function planPortrait(brief: SceneBrief, recent: readonly RotationPicks[] = []): PortraitPlan {
   const date = brief.date;
   const shot = rotatePick("shot", SHOT_TYPES, date, recent);
-  const position = rotatePick("position", NORM_POSITIONS, date, recent);
+  const position = rotatePick("position", positionOptionsFor(brief.normPlacement), date, recent);
   const role = rotatePick("role", NORM_ROLES, date, recent);
   const facing = rotatePick("facing", NORM_FACINGS, date, recent);
   const action = brief.normAction?.trim() || role.action.replaceAll("{key}", brief.keyObject);

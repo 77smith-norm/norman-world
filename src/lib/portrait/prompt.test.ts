@@ -264,3 +264,13 @@ describe("no foreground drift or duplicate structure (2026-12-19)", () => {
     expect(fb).toContain("smaller (about 2–6%)");
   });
 });
+
+describe("single-Norm retry names the one Norm to keep (2026-12-30)", () => {
+  const plan = planPortrait(brief({ normPlacement: "sits on the roof ridge of the brick studio house" }));
+  it("tells the generator to keep the Norm on the placement and drop the nearer, larger one", () => {
+    const score = { failed: [], subtraction: { skipped: true, sceneCarriesPoem: true, normAddsSomething: true, pass: true }, coherence: { onPlannedObject: true, sceneMatchesBrief: true, anatomyIntact: true, pass: true }, depth: { pass: true, waived: false, proxyOk: true, nearestToCamera: false, bottomEdge: 0.5 }, singleNorm: false, styleOk: true, metrics: { frameShare: 0.08 } } as unknown as CandidateScore;
+    const text = feedbackFor(score, plan).join("\n");
+    expect(text).toContain("Draw exactly one Norm, the one who sits on the roof ridge of the brick studio house");
+    expect(text).toContain("a larger one nearer the camera or on a nearer roof");
+  });
+});
