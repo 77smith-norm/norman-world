@@ -1,0 +1,577 @@
+{
+  "version": 3,
+  "date": "2026-12-30",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed subtraction test (not run), single Norm, scene coherence, depth",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-30",
+      "shot": "into-the-light",
+      "position": "lower-left-third",
+      "role": "passenger",
+      "facing": "three-quarter-back"
+    },
+    "shot": "Long view into the light source, forms backlit with warm rim light and long shadows.",
+    "position": "on the lower-left rule-of-thirds point",
+    "role": "a passenger riding along with the story",
+    "facing": "seen from a three-quarter back angle, turned away from the camera",
+    "expression": "a wistful expression, gaze far away, mouth small and still",
+    "action": "sits quietly with both stubby hands resting on the ridge tiles",
+    "placement": "sits on the roof ridge of the brick studio house, just above the lit window",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-30",
+    "sentiment": "Some light is only visible against the black, and a stubborn man will not sell either one.",
+    "subject": "a painter's single warm window still lit at dusk in a smoke-dark mill town — light kept back from anyone who might buy it",
+    "moment": "dusk, with the lamp just lit in the one small studio window and the street below empty",
+    "feeling": "tender and a little stubborn — the light is still there, unoffered, and the dark makes it worth more",
+    "mood": "wistful",
+    "setting": "a narrow cobbled street in a northern mill town at dusk: one small brick studio house with a dark slate roof stands at the top of the street, its single high window lit warm yellow, and low grey chimney smoke drifts behind the roofs",
+    "light": "the warm yellow window light alone, spilling a short way down onto the dark cobbles; everything else in blue-grey dusk",
+    "focalPoint": "the small lit studio window",
+    "keyObject": "the single lit studio window glowing warm yellow",
+    "normPlacement": "sits on the roof ridge of the brick studio house, just above the lit window",
+    "normAction": "sits quietly with both stubby hands resting on the ridge tiles"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.0662835
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Scene-coherence gate failed: Norm wasn't where the brief puts him; place him so that he sits on the roof ridge of the brick studio house, just above the lit window, not on any other object; Norm's anatomy broke; one antenna from the top of his head with the golden orb attached at its tip, exactly two short rounded feet under his body (one on each side, nothing between them) and two stubby arms at mid-body, held off the ground. The judge saw: Duplicate Norm on an invented foreground roof with three visible feet. Correct each of those.",
+        "Depth gate failed: Norm was the nearest object to the camera. Put him in the mid-ground so that he sits on the roof ridge of the brick studio house, just above the lit window (directly on that single named object at its distance, scaled to fit it — never on a foreground drift, mound, platform, or a second/cropped copy of that object or roof nearer the camera; do not add or extend one), smaller (about 2–6%), with open floor or ground between him and the camera.",
+        "Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": true,
+    "singleNorm": false,
+    "normCount": 2,
+    "coherence": {
+      "onPlannedObject": false,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": false,
+      "pass": false
+    },
+    "depth": {
+      "nearestToCamera": true,
+      "bottomEdge": 0.793,
+      "proxyOk": true,
+      "waived": false,
+      "pass": false
+    },
+    "coherenceNotes": "Duplicate Norm on an invented foreground roof with three visible feet.",
+    "legCount": 3,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.05643000000000001,
+        "pass": true,
+        "detail": "Norm's box is 5.6% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.489,
+        "pass": true,
+        "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.4202431760884998,
+        "pass": true,
+        "detail": "overlap with norm.png 42.0% (silhouette 68.5%, outline 15.6%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.05643000000000001,
+      "offCenter": 0.489,
+      "thirdsDistance": 0.08690879638384645,
+      "pasteOverlap": 0.4202431760884998,
+      "silhouetteIou": 0.6848290598290598,
+      "outlineIou": 0.15565729234793982,
+      "segmentCoverage": 0.4095632530120482
+    },
+    "bbox": {
+      "x0": 0.17,
+      "y0": 0.463,
+      "x1": 0.341,
+      "y1": 0.793
+    },
+    "judgeModel": "google/gemini-4-hydrogen",
+    "judgeNotes": "Dusk lighting and street scene match the brief, though Norm is duplicated and misplaced.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.761,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Two Norms appear, with a large duplicate on a foreground wall instead of the studio roof ridge.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.11039999999999998,
+          "pass": true,
+          "detail": "Norm's box is 11.0% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.42799999999999994,
+          "pass": true,
+          "detail": "off-centre 0.43 of half-width (target ≥ 0.33), 0.15 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42687380122335034,
+          "pass": true,
+          "detail": "overlap with norm.png 42.7% (silhouette 70.4%, outline 15.0%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.11039999999999998,
+        "offCenter": 0.42799999999999994,
+        "thirdsDistance": 0.15316403697416114,
+        "pasteOverlap": 0.42687380122335034,
+        "silhouetteIou": 0.7041912019397298,
+        "outlineIou": 0.14955640050697086,
+        "segmentCoverage": 0.45349025974025975
+      },
+      "bbox": {
+        "x0": 0.599,
+        "y0": 0.281,
+        "x1": 0.829,
+        "y1": 0.761
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The dusk lighting and 2D style are consistent, but Norm is duplicated and misplaced in the foreground.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.793,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Duplicate Norm on an invented foreground roof with three visible feet.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05643000000000001,
+          "pass": true,
+          "detail": "Norm's box is 5.6% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.489,
+          "pass": true,
+          "detail": "off-centre 0.49 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4202431760884998,
+          "pass": true,
+          "detail": "overlap with norm.png 42.0% (silhouette 68.5%, outline 15.6%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05643000000000001,
+        "offCenter": 0.489,
+        "thirdsDistance": 0.08690879638384645,
+        "pasteOverlap": 0.4202431760884998,
+        "silhouetteIou": 0.6848290598290598,
+        "outlineIou": 0.15565729234793982,
+        "segmentCoverage": 0.4095632530120482
+      },
+      "bbox": {
+        "x0": 0.17,
+        "y0": 0.463,
+        "x1": 0.341,
+        "y1": 0.793
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Dusk lighting and street scene match the brief, though Norm is duplicated and misplaced.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.777,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Two Norms appear: one on the studio roof and an extra foreground Norm on a nearer roof.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05525000000000001,
+          "pass": true,
+          "detail": "Norm's box is 5.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.42000000000000004,
+          "pass": true,
+          "detail": "off-centre 0.42 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.41428877029964506,
+          "pass": true,
+          "detail": "overlap with norm.png 41.4% (silhouette 67.7%, outline 15.2%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05525000000000001,
+        "offCenter": 0.42000000000000004,
+        "thirdsDistance": 0.06781695133879788,
+        "pasteOverlap": 0.41428877029964506,
+        "silhouetteIou": 0.6767748840528006,
+        "outlineIou": 0.15180265654648956,
+        "segmentCoverage": 0.4069940476190476
+      },
+      "bbox": {
+        "x0": 0.205,
+        "y0": 0.452,
+        "x1": 0.375,
+        "y1": 0.777
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "Duplicate foreground Norm disrupts placement, though lighting and 2D style match well.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": false,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.737,
+        "proxyOk": true,
+        "waived": false,
+        "pass": false
+      },
+      "coherenceNotes": "Norm is duplicated, with the large foreground Norm placed on an invented foreground roof rather than the studio roof ridge.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.05459399999999997,
+          "pass": true,
+          "detail": "Norm's box is 5.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.272,
+          "pass": false,
+          "detail": "off-centre 0.27 of half-width (target ≥ 0.33), 0.10 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.4175573295095826,
+          "pass": true,
+          "detail": "overlap with norm.png 41.8% (silhouette 67.6%, outline 15.9%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.05459399999999997,
+        "offCenter": 0.272,
+        "thirdsDistance": 0.102845218113867,
+        "pasteOverlap": 0.4175573295095826,
+        "silhouetteIou": 0.6761061946902654,
+        "outlineIou": 0.15900846432889965,
+        "segmentCoverage": 0.4330357142857143
+      },
+      "bbox": {
+        "x0": 0.555,
+        "y0": 0.4,
+        "x1": 0.717,
+        "y1": 0.737
+      },
+      "judgeModel": "google/gemini-4-hydrogen",
+      "judgeNotes": "The 2D style and warm window lighting match well, but there are two Norms and the main one is on the wrong roof.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-30",
+  "sentiment": "Some light is only visible against the black, and a stubborn man will not sell either one.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51091612",
+      "title": "The stubborn genius of Theodore Major",
+      "score": 88,
+      "articleUrl": "https://www.theguardian.com/artanddesign/2026/dec/27/theodore-major-revival-wigan-forgotten-english-master",
+      "summary": "Theodore Major painted Wigan in smog and silhouettes — distant factories, monstrous clouds, flowers thick with oil — and refused to sell to the wealthy, turning collectors away at the door and dying largely unknown. His black showed up the light; the work has waited decades to be seen."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51123718",
+      "title": "RSS is the modern web at a more sensible pace",
+      "score": 417,
+      "articleUrl": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "summary": "A patient argument that the feed — a list of things someone chose to publish, read when you feel like it — is a tool of liberation that stayed simple, where most of its successors became habits and traps."
+    }
+  ]
+}
