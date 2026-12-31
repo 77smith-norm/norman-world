@@ -4,7 +4,7 @@
  *
  * - Generation stays on `xai/grok-imagine-image` (edit/reference mode with the
  *   character sheet), pinned to aspect ratio 1:1 and resolution 1K.
- * - The judge uses the agents.defaults.imageModel chain: Gemini 4 Hydrogen,
+ * - The judge uses the agents.defaults.imageModel chain: Gemini Helium,
  *   falling back to Gemini 3.1 Pro Preview, thinking high. No xAI in the
  *   judge chain.
  */
@@ -13,7 +13,7 @@ import { existsSync } from "node:fs";
 import type { ImageGenerator, VisionJudge } from "./pipeline";
 
 export const PORTRAIT_IMAGE_MODEL = "xai/grok-imagine-image";
-export const JUDGE_MODEL_CHAIN = ["google/gemini-4-hydrogen", "google/gemini-3.1-pro-preview"] as const;
+export const JUDGE_MODEL_CHAIN = ["google/gemini-helium", "google/gemini-3.1-pro-preview"] as const;
 
 export function openclawBin(): string {
   if (process.env.OPENCLAW_BIN) return process.env.OPENCLAW_BIN;
