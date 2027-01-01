@@ -97,9 +97,26 @@ export function feedbackFor(score: CandidateScore, plan: PortraitPlan, coherence
       `Depth gate failed: Norm was the nearest object to the camera${score.depth.proxyOk ? "" : " (his feet were at the bottom edge of the frame)"}. Put him in the mid-ground so that he ${plan.placement} (directly on that single named object at its distance, scaled to fit it — never on a foreground drift, mound, platform, or a second/cropped copy of that object or roof nearer the camera; do not add or extend one), smaller (about 2–6%), with open floor or ground between him and the camera.`
     );
   }
-  if (!score.singleNorm) out.push(`Single-Norm gate failed: the picture showed more than one Norm. Draw exactly one Norm, the one who ${plan.placement}, and remove every other Norm, above all a larger one nearer the camera or on a nearer roof, wall or ledge; a small, distant Norm on the right object is correct.`);
-  if (!score.styleOk) out.push("Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills.");
+  if (!score.singleNorm) out.push(singleNormFeedback(plan));
+  if (!score.styleOk) out.push(`Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, ${b.keyObject}, the whole setting and Norm alike, as a flat 2D storybook illustration with clean dark outlines and flat colour fills: no photographic textures, glossy 3D shading or depth-of-field blur.`);
   return out;
+}
+
+const SINGLE_NORM_PREFIX = "Single-Norm gate failed";
+
+export function singleNormFeedback(plan: PortraitPlan): string {
+  return `${SINGLE_NORM_PREFIX}: the picture showed more than one Norm. Draw exactly one Norm, the one who ${plan.placement}, and remove every other Norm, above all a larger one nearer the camera or on a nearer roof, wall or ledge, or an extra one filling an empty rule-of-thirds point; a small, distant Norm on the right object is correct.`;
+}
+
+/**
+ * 2026-12-31: retry feedback came only from the best candidate, so a round where another
+ * candidate drew two Norms gave no single-Norm warning and the next round drew two Norms.
+ * Add the single-Norm line when any candidate scored in the round had more than one Norm.
+ */
+export function withRoundSingleNormGuard(feedback: string[], roundScores: CandidateScore[], plan: PortraitPlan): string[] {
+  if (feedback.some((f) => f.startsWith(SINGLE_NORM_PREFIX))) return feedback;
+  if (!roundScores.some((s) => !s.singleNorm)) return feedback;
+  return [...feedback, singleNormFeedback(plan)];
 }
 
 export function buildJudgePrompt(plan: PortraitPlan): string {

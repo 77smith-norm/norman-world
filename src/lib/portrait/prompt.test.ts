@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { planPortrait } from "./plan";
-import { ANATOMY_LINE, INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { ANATOMY_LINE, INTEGRATION_BLOCK, SHEET_LABEL, buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, extractJsonObject, feedbackFor, parseBox, parseJudgeReply, parseSubtractionReply, withRoundSingleNormGuard } from "./prompt";
 import { computeAutoMetrics, scoreCandidate, type CandidateScore } from "./score";
 import { brief } from "./testkit";
 
@@ -272,5 +272,31 @@ describe("single-Norm retry names the one Norm to keep (2026-12-30)", () => {
     const text = feedbackFor(score, plan).join("\n");
     expect(text).toContain("Draw exactly one Norm, the one who sits on the roof ridge of the brick studio house");
     expect(text).toContain("a larger one nearer the camera or on a nearer roof");
+  });
+});
+
+describe("retry feedback fixes (2026-12-31)", () => {
+  const plan = planPortrait(brief({ keyObject: "the gold-mended bowl", normPlacement: "stands on the bare wood of the workbench beside the bowl" }));
+  const mk = (o: Partial<Record<string, unknown>>) => ({ failed: [], subtraction: { skipped: true, sceneCarriesPoem: true, normAddsSomething: true, pass: true }, coherence: { onPlannedObject: true, sceneMatchesBrief: true, anatomyIntact: true, pass: true }, depth: { pass: true, waived: false, proxyOk: true, nearestToCamera: false, bottomEdge: 0.5 }, singleNorm: true, styleOk: true, metrics: { frameShare: 0.08 }, ...o }) as unknown as CandidateScore;
+  it("style feedback names today's key object instead of boats, water and sky", () => {
+    const text = feedbackFor(mk({ styleOk: false }), plan).join("\n");
+    expect(text).toContain("Style failed");
+    expect(text).toContain("the gold-mended bowl");
+    expect(text).not.toContain("boats");
+  });
+  it("adds the single-Norm line when another candidate in the round had two Norms", () => {
+    const best = mk({ styleOk: false });
+    const fb = feedbackFor(best, plan);
+    const merged = withRoundSingleNormGuard(fb, [mk({ singleNorm: false }), best], plan);
+    expect(merged.some((f) => f.startsWith("Single-Norm gate failed"))).toBe(true);
+    expect(merged.join("\n")).toContain("the one who stands on the bare wood of the workbench beside the bowl");
+    expect(merged.join("\n")).toContain("an extra one filling an empty rule-of-thirds point");
+  });
+  it("does not add or duplicate the single-Norm line otherwise", () => {
+    const best = mk({});
+    expect(withRoundSingleNormGuard(feedbackFor(best, plan), [best], plan)).toEqual(feedbackFor(best, plan));
+    const dup = mk({ singleNorm: false });
+    const fb = feedbackFor(dup, plan);
+    expect(withRoundSingleNormGuard(fb, [dup, dup], plan).filter((f) => f.startsWith("Single-Norm")).length).toBe(1);
   });
 });

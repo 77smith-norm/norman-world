@@ -20,7 +20,7 @@ import path from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import type { Box, FigureMasks } from "./mask";
 import type { PortraitPlan } from "./plan";
-import { buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, feedbackFor, parseJudgeReply, parseSubtractionReply } from "./prompt";
+import { buildJudgePrompt, buildPortraitPrompt, buildSubtractionPrompt, feedbackFor, parseJudgeReply, parseSubtractionReply, withRoundSingleNormGuard } from "./prompt";
 import { acceptanceIssues, compareScores, computeAutoMetrics, isNearMiss, scoreCandidate, worthSecondCall, type CandidateScore, type JudgeVerdict, type SubtractionVerdict } from "./score";
 
 export interface GenerateResult {
@@ -276,6 +276,10 @@ export async function runPortraitPipeline(options: PipelineOptions, deps: Pipeli
       break;
     }
     feedback = best.score ? feedbackFor(best.score, options.plan, best.judge?.coherenceNotes) : [];
+    if (best.score) {
+      const roundScores = candidates.filter((c) => c.round === round && c.score).map((c) => c.score!);
+      feedback = withRoundSingleNormGuard(feedback, roundScores, options.plan);
+    }
     log(`round ${round}: best ${best.score ? `${best.score.passed}/7` : "unscored"}; feedback ${feedback.length}`);
   }
 
