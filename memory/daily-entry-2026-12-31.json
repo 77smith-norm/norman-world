@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "sentiment": "The jaguar crosses a line we drew, and the bowl holds gold where it broke.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51114427",
+      "title": "Another jaguar spotted in Arizona, raising hope for species in US",
+      "score": 68,
+      "articleUrl": "https://apnews.com/article/jaguar-cat-arizona-mexico-habitat-wildlife-e240d2941b9e2d561b449fbe5e732c91",
+      "summary": "A jaguar has been photographed in southern Arizona again, the latest sign that the big cats are drifting back into country they once held. The border the animal keeps crossing exists only on paper; the mountains do not know about it."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51142878",
+      "title": "The Joy of Kintsugi",
+      "score": 66,
+      "articleUrl": "https://www.autodidacts.io/the-joy-of-kintsugi/",
+      "summary": "Broken things usually read as sadness — the accident, the missing piece, the cost of replacing it. Kintsugi offers another reading: repair the pot with gold lacquer and let the mended seams show, so the break stays visible and becomes the strongest, brightest part of the vessel."
+    }
+  ]
+}

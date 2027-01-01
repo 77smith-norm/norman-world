@@ -1,0 +1,574 @@
+{
+  "version": 3,
+  "date": "2026-12-31",
+  "status": "flagged",
+  "flagged": true,
+  "flagReason": "best candidate missed the publish bar: 7/7; failed subtraction test (not run), style",
+  "nearMiss": false,
+  "stopReason": "round budget used",
+  "plan": {
+    "picks": {
+      "date": "2026-12-31",
+      "shot": "side-on",
+      "position": "upper-left-third",
+      "role": "witness",
+      "facing": "from-behind"
+    },
+    "shot": "Side-on view across the scene, layered in depth like a stage seen from the wings.",
+    "position": "on the upper-left rule-of-thirds point",
+    "role": "a quiet witness to the moment",
+    "facing": "seen from behind, the back of his round body toward the camera",
+    "expression": "a quiet, soft expression with lowered eyes, no big smile",
+    "action": "leans toward the bowl and studies the bright seam, antenna tipped forward",
+    "placement": "stands on the bare wood of the workbench beside the bowl",
+    "foregroundWitness": false
+  },
+  "brief": {
+    "date": "2026-12-31",
+    "sentiment": "The jaguar crosses a line we drew, and the bowl holds gold where it broke.",
+    "subject": "a broken bowl mended with gold seams, whole again and not hiding the break",
+    "moment": "just after the last seam was filled, the gold still bright and not yet cooled",
+    "feeling": "that a break can be kept and lit rather than hidden",
+    "mood": "quiet",
+    "setting": "a bare wooden workbench in a dim workshop, one dark glazed bowl mended with bright gold seams, and one small open pot of gold lacquer beside it, fine dust hanging in the air",
+    "light": "low warm window light from the left, raking across the bowl so the gold seams catch it",
+    "focalPoint": "the brightest gold seam running down the bowl's near side",
+    "keyObject": "the gold-mended bowl",
+    "normPlacement": "stands on the bare wood of the workbench beside the bowl",
+    "normAction": "leans toward the bowl and studies the bright seam, antenna tipped forward"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 2,
+    "imagesGenerated": 4,
+    "visionCalls": 4,
+    "visionCallsSkipped": 4,
+    "reportedCostUsd": 0.0614055
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    },
+    {
+      "round": 2,
+      "promptFile": "round-2-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": [
+        "Style failed: the scene drifted toward photoreal or 3D painting. Draw everything, boats, water and sky included, as a flat 2D storybook illustration with clean outlines and flat colour fills."
+      ]
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": false,
+    "subtraction": {
+      "sceneCarriesPoem": false,
+      "normAddsSomething": false,
+      "pass": false,
+      "skipped": true
+    },
+    "styleOk": false,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.686,
+      "proxyOk": true,
+      "waived": false,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 2,
+    "detailLegCount": null,
+    "secondCallSkipped": true,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.08474400000000003,
+        "pass": true,
+        "detail": "Norm's box is 8.5% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.43799999999999994,
+        "pass": true,
+        "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "pass": true,
+        "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.08474400000000003,
+      "offCenter": 0.43799999999999994,
+      "thirdsDistance": 0.1632806037334366,
+      "pasteOverlap": null,
+      "silhouetteIou": null,
+      "outlineIou": null,
+      "segmentCoverage": 0.008908045977011494
+    },
+    "bbox": {
+      "x0": 0.174,
+      "y0": 0.29,
+      "x1": 0.388,
+      "y1": 0.686
+    },
+    "judgeModel": "google/gemini-helium",
+    "judgeNotes": "Norm is well integrated with matching warm side light, a cast shadow, and a subtle reflection in the bowl.",
+    "subtractionNotes": "skipped: cannot clear the bar on the first call",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": false,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.74,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "A duplicate small Norm floats on the left, and the main Norm appears to have three feet.",
+      "legCount": 3,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.11283800000000001,
+          "pass": true,
+          "detail": "Norm's box is 11.3% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.251,
+          "pass": false,
+          "detail": "off-centre 0.25 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.11283800000000001,
+        "offCenter": 0.251,
+        "thirdsDistance": 0.1552250158819626,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.008516483516483516
+      },
+      "bbox": {
+        "x0": 0.248,
+        "y0": 0.294,
+        "x1": 0.501,
+        "y1": 0.74
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "Warm directional light and cast shadows integrate the main Norm well despite the duplicate figure and extra foot.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": false,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.686,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08474400000000003,
+          "pass": true,
+          "detail": "Norm's box is 8.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.43799999999999994,
+          "pass": true,
+          "detail": "off-centre 0.44 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08474400000000003,
+        "offCenter": 0.43799999999999994,
+        "thirdsDistance": 0.1632806037334366,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.008908045977011494
+      },
+      "bbox": {
+        "x0": 0.174,
+        "y0": 0.29,
+        "x1": 0.388,
+        "y1": 0.686
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "Norm is well integrated with matching warm side light, a cast shadow, and a subtle reflection in the bowl.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-1.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.586,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Duplicate Norm appears behind the main Norm beside the bowl.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.06916,
+          "pass": true,
+          "detail": "Norm's box is 6.9% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.22599999999999998,
+          "pass": false,
+          "detail": "off-centre 0.23 of half-width (target ≥ 0.33), 0.09 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.06916,
+        "offCenter": 0.22599999999999998,
+        "thirdsDistance": 0.08873493612376633,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.04412202380952381
+      },
+      "bbox": {
+        "x0": 0.292,
+        "y0": 0.222,
+        "x1": 0.482,
+        "y1": 0.586
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "Lighting, style, and scene match well, but two Norms appear.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-2-2.jpg",
+      "round": 2,
+      "passed": 6,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.62,
+        "proxyOk": true,
+        "waived": false,
+        "pass": true
+      },
+      "coherenceNotes": "Two Norm figures appear instead of one.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [
+        "offCenter"
+      ],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.061178000000000024,
+          "pass": true,
+          "detail": "Norm's box is 6.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.125,
+          "pass": false,
+          "detail": "off-centre 0.13 of half-width (target ≥ 0.33), 0.16 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "pass": true,
+          "detail": "no crisp reference-style outline could be segmented, so it is not a paste of norm.png"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.061178000000000024,
+        "offCenter": 0.125,
+        "thirdsDistance": 0.1571500521440858,
+        "pasteOverlap": null,
+        "silhouetteIou": null,
+        "outlineIou": null,
+        "segmentCoverage": 0.009229651162790698
+      },
+      "bbox": {
+        "x0": 0.347,
+        "y0": 0.282,
+        "x1": 0.528,
+        "y1": 0.62
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "Good lighting, shadows, and scene match, but Norm is duplicated.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    }
+  ]
+}
