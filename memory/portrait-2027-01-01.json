@@ -1,0 +1,364 @@
+{
+  "version": 3,
+  "date": "2027-01-01",
+  "status": "passed",
+  "flagged": false,
+  "flagReason": null,
+  "nearMiss": false,
+  "stopReason": "a candidate cleared the publish bar",
+  "plan": {
+    "picks": {
+      "date": "2027-01-01",
+      "shot": "from-behind",
+      "position": "upper-right-third",
+      "role": "helper",
+      "facing": "three-quarter-back"
+    },
+    "shot": "Over-the-shoulder witness shot: the camera sits just behind Norm, who is small at the frame's lower edge, looking past him toward the focal point.",
+    "position": "on the upper-right rule-of-thirds point",
+    "role": "a small helper inside the story",
+    "facing": "seen from a three-quarter back angle, turned away from the camera",
+    "expression": "a tender, gentle expression with a small soft smile",
+    "action": "sits still beside the two mugs, looking down at the lamplit wood with antenna tipped forward",
+    "placement": "sits on the top surface of the long wooden table",
+    "foregroundWitness": true
+  },
+  "brief": {
+    "date": "2027-01-01",
+    "sentiment": "Two hundred hours is all it takes to become someone's friend, and every one of them is spent at the same table.",
+    "subject": "a long worn kitchen table under a low lamp, the same table where two people have sat for years",
+    "moment": "late in the evening, two mugs half cold, neither chair pushed back, the lamp still on",
+    "feeling": "that long friendship is only time spent beside someone at the same ordinary table",
+    "mood": "tender",
+    "setting": "a plain kitchen at night with one long worn wooden table, two mismatched chairs pulled up to it, and two warm mugs near the middle of the table; a low hanging lamp with a simple shade, everything past its circle of light in shadow",
+    "light": "one warm lamp hanging low over the middle of the table, light pooling on the wood and falling away into dark at the edges of the room",
+    "focalPoint": "the warm pool of lamplight on the wood between the two mugs",
+    "keyObject": "the long worn wooden table",
+    "normPlacement": "sits on the top surface of the long wooden table",
+    "normAction": "sits still beside the two mugs, looking down at the lamplit wood with antenna tipped forward"
+  },
+  "sheet": "portrait/norm-character-sheet.png",
+  "reference": "portrait/norm-reference.png",
+  "budget": {
+    "initialCount": 2,
+    "retryCount": 2,
+    "maxRounds": 2,
+    "maxImages": 4,
+    "maxImageCalls": 2,
+    "maxVisionCalls": 8,
+    "maxWallMs": 300000
+  },
+  "calls": {
+    "imageCalls": 1,
+    "imagesGenerated": 2,
+    "visionCalls": 3,
+    "visionCallsSkipped": 1,
+    "reportedCostUsd": 0.08262749999999999
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "promptFile": "round-1-prompt.txt",
+      "requested": 2,
+      "generated": 2,
+      "feedback": []
+    }
+  ],
+  "chosen": {
+    "file": "round-1-2.jpg",
+    "round": 1,
+    "passed": 7,
+    "publishable": true,
+    "subtraction": {
+      "sceneCarriesPoem": true,
+      "normAddsSomething": true,
+      "pass": true
+    },
+    "styleOk": true,
+    "singleNorm": true,
+    "normCount": 1,
+    "coherence": {
+      "onPlannedObject": true,
+      "sceneMatchesBrief": true,
+      "anatomyIntact": true,
+      "pass": true
+    },
+    "depth": {
+      "nearestToCamera": false,
+      "bottomEdge": 0.869,
+      "proxyOk": true,
+      "waived": true,
+      "pass": true
+    },
+    "coherenceNotes": "ok",
+    "legCount": 1,
+    "detailLegCount": 2,
+    "secondCallSkipped": false,
+    "failed": [],
+    "checks": [
+      {
+        "id": "frameShare",
+        "number": 1,
+        "value": 0.09095100000000003,
+        "pass": true,
+        "detail": "Norm's box is 9.1% of the frame (target 1.5–15%)"
+      },
+      {
+        "id": "offCenter",
+        "number": 2,
+        "value": 0.361,
+        "pass": true,
+        "detail": "off-centre 0.36 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+      },
+      {
+        "id": "notAPaste",
+        "number": 3,
+        "value": 0.406784863197664,
+        "pass": true,
+        "detail": "overlap with norm.png 40.7% (silhouette 68.0%, outline 13.4%; target < 70%)"
+      },
+      {
+        "id": "notFacing",
+        "number": 4,
+        "pass": true,
+        "detail": "Norm is turned away or at an angle"
+      },
+      {
+        "id": "action",
+        "number": 5,
+        "pass": true,
+        "detail": "Norm is doing something with the scene"
+      },
+      {
+        "id": "lightMatch",
+        "number": 6,
+        "pass": true,
+        "detail": "scene light tints Norm and his shadow fits"
+      },
+      {
+        "id": "notBlocking",
+        "number": 7,
+        "pass": true,
+        "detail": "the key object stays visible"
+      }
+    ],
+    "metrics": {
+      "frameShare": 0.09095100000000003,
+      "offCenter": 0.361,
+      "thirdsDistance": 0.017777951388041204,
+      "pasteOverlap": 0.406784863197664,
+      "silhouetteIou": 0.6800274066461117,
+      "outlineIou": 0.1335423197492163,
+      "segmentCoverage": 0.458203125
+    },
+    "bbox": {
+      "x0": 0.574,
+      "y0": 0.442,
+      "x1": 0.787,
+      "y1": 0.869
+    },
+    "judgeModel": "google/gemini-helium",
+    "judgeNotes": "Norm sits on the table with matching lighting and a clear shadow.",
+    "subtractionNotes": "The table scene conveys the poem on its own, and Norm adds warmth with intact anatomy, two foot stubs, and a clear cast shadow.",
+    "error": null
+  },
+  "candidates": [
+    {
+      "file": "round-1-1.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": false,
+      "subtraction": {
+        "sceneCarriesPoem": false,
+        "normAddsSomething": false,
+        "pass": false,
+        "skipped": true
+      },
+      "styleOk": true,
+      "singleNorm": false,
+      "normCount": 2,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": false
+      },
+      "depth": {
+        "nearestToCamera": true,
+        "bottomEdge": 0.593,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "A duplicate second Norm appears in the foreground in front of the table.",
+      "legCount": 2,
+      "detailLegCount": null,
+      "secondCallSkipped": true,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.08463000000000002,
+          "pass": true,
+          "detail": "Norm's box is 8.5% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.3959999999999999,
+          "pass": true,
+          "detail": "off-centre 0.40 of half-width (target ≥ 0.33), 0.07 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.42969608516483515,
+          "pass": true,
+          "detail": "overlap with norm.png 43.0% (silhouette 68.6%, outline 17.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.08463000000000002,
+        "offCenter": 0.3959999999999999,
+        "thirdsDistance": 0.06606919773153663,
+        "pasteOverlap": 0.42969608516483515,
+        "silhouetteIou": 0.6857142857142857,
+        "outlineIou": 0.1736778846153846,
+        "segmentCoverage": 0.4784970238095238
+      },
+      "bbox": {
+        "x0": 0.593,
+        "y0": 0.19,
+        "x1": 0.803,
+        "y1": 0.593
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "The table Norm fits the lighting and placement well, but an extra Norm appears in the foreground.",
+      "subtractionNotes": "skipped: cannot clear the bar on the first call",
+      "error": null
+    },
+    {
+      "file": "round-1-2.jpg",
+      "round": 1,
+      "passed": 7,
+      "publishable": true,
+      "subtraction": {
+        "sceneCarriesPoem": true,
+        "normAddsSomething": true,
+        "pass": true
+      },
+      "styleOk": true,
+      "singleNorm": true,
+      "normCount": 1,
+      "coherence": {
+        "onPlannedObject": true,
+        "sceneMatchesBrief": true,
+        "anatomyIntact": true,
+        "pass": true
+      },
+      "depth": {
+        "nearestToCamera": false,
+        "bottomEdge": 0.869,
+        "proxyOk": true,
+        "waived": true,
+        "pass": true
+      },
+      "coherenceNotes": "ok",
+      "legCount": 1,
+      "detailLegCount": 2,
+      "secondCallSkipped": false,
+      "failed": [],
+      "checks": [
+        {
+          "id": "frameShare",
+          "number": 1,
+          "value": 0.09095100000000003,
+          "pass": true,
+          "detail": "Norm's box is 9.1% of the frame (target 1.5–15%)"
+        },
+        {
+          "id": "offCenter",
+          "number": 2,
+          "value": 0.361,
+          "pass": true,
+          "detail": "off-centre 0.36 of half-width (target ≥ 0.33), 0.02 from nearest thirds point"
+        },
+        {
+          "id": "notAPaste",
+          "number": 3,
+          "value": 0.406784863197664,
+          "pass": true,
+          "detail": "overlap with norm.png 40.7% (silhouette 68.0%, outline 13.4%; target < 70%)"
+        },
+        {
+          "id": "notFacing",
+          "number": 4,
+          "pass": true,
+          "detail": "Norm is turned away or at an angle"
+        },
+        {
+          "id": "action",
+          "number": 5,
+          "pass": true,
+          "detail": "Norm is doing something with the scene"
+        },
+        {
+          "id": "lightMatch",
+          "number": 6,
+          "pass": true,
+          "detail": "scene light tints Norm and his shadow fits"
+        },
+        {
+          "id": "notBlocking",
+          "number": 7,
+          "pass": true,
+          "detail": "the key object stays visible"
+        }
+      ],
+      "metrics": {
+        "frameShare": 0.09095100000000003,
+        "offCenter": 0.361,
+        "thirdsDistance": 0.017777951388041204,
+        "pasteOverlap": 0.406784863197664,
+        "silhouetteIou": 0.6800274066461117,
+        "outlineIou": 0.1335423197492163,
+        "segmentCoverage": 0.458203125
+      },
+      "bbox": {
+        "x0": 0.574,
+        "y0": 0.442,
+        "x1": 0.787,
+        "y1": 0.869
+      },
+      "judgeModel": "google/gemini-helium",
+      "judgeNotes": "Norm sits on the table with matching lighting and a clear shadow.",
+      "subtractionNotes": "The table scene conveys the poem on its own, and Norm adds warmth with intact anatomy, two foot stubs, and a clear cast shadow.",
+      "error": null
+    }
+  ]
+}

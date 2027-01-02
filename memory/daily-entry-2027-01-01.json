@@ -1,0 +1,24 @@
+{
+  "date": "2027-01-01",
+  "sentiment": "Two hundred hours is all it takes to become someone's friend, and every one of them is spent at the same table.",
+  "models": {
+    "text": "opencode-go/deepseek-v4.1-flash",
+    "image": "xai/grok-imagine-image"
+  },
+  "stories": [
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51130398",
+      "title": "How many hours does it take to make a friend?",
+      "score": 46,
+      "articleUrl": "https://journals.sagepub.com/doi/epub/10.1177/0265407518761225",
+      "summary": "A study puts numbers on something nobody counts: roughly fifty hours to go from acquaintance to casual friend, ninety to call someone a friend, two hundred or more to become close. The feeling is the last thing to arrive. What comes first is simply the time, spent again and again in the same place."
+    },
+    {
+      "hnItemUrl": "https://news.ycombinator.com/item?id=51151577",
+      "title": "The 1931 Joy of Cooking's ePub is ready for your phone or e-reader",
+      "score": 229,
+      "articleUrl": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "summary": "The Internet Archive has produced a careful EPUB of the original 1931 Joy of Cooking, keeping its illustrations and its page numbers and working with no wifi at all. A kitchen book close to a century old now fits in a pocket. The recipes did not change; only the hands holding them did."
+    }
+  ]
+}
